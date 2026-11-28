@@ -1,5 +1,5 @@
 import GebLang.Constructive.DataStructures.SlicePolyFunc.Container
-import GebLang.Classical.Basic
+import GebLang.Classical.DataStructures.SlicePolyFunc.Container
 
 /-!
 
