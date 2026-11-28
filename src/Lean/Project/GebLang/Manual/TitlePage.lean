@@ -10,7 +10,7 @@ Title page of Geb reference manual.
 
 We can refer to Lean code such as {name}`ClassicalTest.classicalProp`,
 including by unqualified names such as
-{name (full := ConstructiveTest.constructiveHello)}`constructiveHello`.
+{name (full := SPF.Cont)}`Cont`.
 
 We can also write our own Lean code:
 -/
