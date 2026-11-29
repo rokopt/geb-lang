@@ -5,13 +5,16 @@ defaultTargets = ["GebLang"]
 lintDriver = "batteries/runLinter"
 builtinLint = true
 
-[leanOptions]
-pp.unicode.fun = true # pretty-prints `fun a ↦ b`
-relaxedAutoImplicit = false
-weak.linter.mathlibStandardSet = true
-maxSynthPendingDepth = 3
-linter.missingDocs = true
-warningAsError = true
+leanOptions = [
+  { name = "doc.verso", value = true },
+  { name = "doc.verso.suggestions", value = true },
+  { name = "pp.unicode.fun", value = true }, # pretty-prints `fun a ↦ b`
+  { name = "relaxedAutoImplicit", value = false },
+  { name = "weak.linter.mathlibStandardSet", value = true },
+  { name = "maxSynthPendingDepth", value = 3 },
+  { name = "linter.missingDocs", value = true },
+  { name = "warningAsError", value = true },
+]
 
 [[require]]
 name = "cslib"
