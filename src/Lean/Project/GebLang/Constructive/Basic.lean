@@ -1,7 +1,5 @@
 module
 
-set_option doc.verso true
-
 /-! # Initial constructive test module -/
 
 namespace ConstructiveTest
