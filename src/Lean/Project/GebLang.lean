@@ -1,6 +1,6 @@
 module
 
-public import GebLang.Constructive.Basic
+public import GebLang.Constructive.DataStructures.SlicePolyFunc.Container
 public import GebLang.Classical.Basic
 
 /-! # Root module
