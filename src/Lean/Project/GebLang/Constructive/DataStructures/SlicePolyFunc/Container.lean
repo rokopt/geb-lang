@@ -148,6 +148,27 @@ public def PF.hom {W X Y Z : Skeleton} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
       DS.hom (X := Y) (Y := Z) (A := RA.obj f g A) (B := RA.obj f g B) h <|
       RA.hom (X := W) (Y := X) (Z := Y) f g j
 
+/-- Explicit form of {lean}`PF.obj`, for documentation and rewriting. -/
+public theorem PF.obj_eq {W X Y Z : Skeleton} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+  (A : FinSl.Obj W) (z : Fin Z.len) :
+    PF.obj (W := W) (X := X) (Y := Y) (Z := Z) f g h A z =
+    Σ s : { s' : Fin Y.len // h (ULift.up s') = ULift.up z },
+      ((d : Fin X.len) → g (ULift.up d) = ULift.up s → A (ULift.down <| f (ULift.up d)))
+        :=
+    rfl
+
+/-- Curried form of {lean}`PF.obj`. -/
+public structure PF.cobj {W X Y Z : Skeleton} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+  (A : FinSl.Obj W) (z : Fin Z.len) : Type 0 where
+    /-- A choice of shape. -/
+    pfs : Fin Y.len
+    /-- A proof that {lean}`cobj.pfs` has the expected codomain. -/
+    pfs_prop : h (ULift.up pfs) = ULift.up z
+    /-- An assignment of a domain element to each direction at the chosen shape. -/
+    pfd :
+      (d : Fin X.len) → (dir_prop : g (ULift.up d) = ULift.up pfs) →
+      A (ULift.down <| f (ULift.up d))
+
 end Adj
 
 /-! ## Finitary slice polynomial functors as containers -/
@@ -176,10 +197,47 @@ slices of {lean}`Type` over {lean}`Fin` types. -/
 public def obj {W Z : Skeleton} (C : Cont W Z) : FinSl.Obj W → FinSl.Obj Z :=
   Adj.PF.obj (W := W) (X := C.dir) (Y := C.shape) (Z := Z) C.bc C.dprod C.dsum
 
+/-- Explicit form of {lean}`obj`, for documentation and rewriting. -/
+public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : FinSl.Obj W) (z : Fin Z.len) :
+  obj C A z =
+  Σ s : { s' : Fin C.shape.len // C.dsum (ULift.up s') = ULift.up z },
+    ((d : Fin C.dir.len) → C.dprod (ULift.up d) = ULift.up s →
+      A (ULift.down <| C.bc (ULift.up d)))
+        :=
+    Adj.PF.obj_eq (W := W) (X := C.dir) (Y := C.shape) (Z := Z) C.bc C.dprod C.dsum A z
+
+/-- Curried form of {lean}`obj`. -/
+public def cobj {W Z : Skeleton} (C : Cont W Z) : FinSl.Obj W → FinSl.Obj Z :=
+  Adj.PF.cobj (W := W) (X := C.dir) (Y := C.shape) (Z := Z) C.bc C.dprod C.dsum
+
 /-- The morphism-map component of the induced polynomial functor across
 slices of {lean}`Type` over {lean}`Fin` types. -/
 public def hom {W Z : Skeleton} (C : Cont W Z)
   {A B : FinSl.Obj W} : (A ⟶ B) → (obj C A ⟶ obj C B) :=
     Adj.PF.hom (W := W) (X := C.dir) (Y := C.shape) (Z := Z) C.bc C.dprod C.dsum
+
+/-- The least fixpoint, or object component of the initial algebra, of a polynomial
+endofunctor on a slice of {lean}`Type 0` over a finite type. -/
+public inductive Fix (W : Skeleton.{0}) (C : Cont W W) : FinSl.Obj W where
+  | mk (w : Fin W.len)
+    (s : Fin C.shape.len)
+    (shape_prop : C.dsum (ULift.up s) = ULift.up w)
+    (cf :
+      (d : Fin C.dir.len) → (dir_prop : C.dprod (ULift.up d) = ULift.up s) →
+      Fix W C (ULift.down <| C.bc (ULift.up d))) :
+    Fix W C w
+
+/-- The morphism component of the initial algebra of the functor induced
+by a {lean}`Cont`. -/
+public def fIn {W : Skeleton.{0}} {C : Cont W W} :
+  FinSl.Hom (X := W) (obj C (Fix W C)) (Fix W C) :=
+    fun w el ↦ Fix.mk w el.1.val el.1.property el.2
+
+/-- The inverse of the morphism component of the initial algebra of the functor induced
+by a {lean}`Cont`. -/
+public def fOut {W : Skeleton.{0}} {C : Cont W W} :
+  FinSl.Hom (X := W) (Fix W C) (obj C (Fix W C)) :=
+    fun w el ↦ match el with
+      | Fix.mk w s shape_prop cf => ⟨ ⟨ s , shape_prop ⟩ , cf ⟩
 
 end SPF
