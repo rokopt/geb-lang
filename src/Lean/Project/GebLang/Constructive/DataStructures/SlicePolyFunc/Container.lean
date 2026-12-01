@@ -169,6 +169,24 @@ public structure PF.cobj {W X Y Z : Skeleton} (f : X ⟶ W) (g : X ⟶ Y) (h : Y
       (d : Fin X.len) → (dir_prop : g (ULift.up d) = ULift.up pfs) →
       A (ULift.down <| f (ULift.up d))
 
+/-- Curry {lean}`PF.obj`. -/
+public def PF.curryObj {W X Y Z : Skeleton} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+  (A : FinSl.Obj W) : FinSl.Hom (PF.obj f g h A) (PF.cobj f g h A) :=
+    fun _ el ↦ { pfs := el.1.val , pfs_prop := el.1.property , pfd := el.2 }
+
+/-- Uncurry {lean}`PF.obj`. -/
+public def PF.uncurryObj {W X Y Z : Skeleton} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+  (A : FinSl.Obj W) : FinSl.Hom (X := Z) (PF.cobj f g h A) (PF.obj f g h A) :=
+    fun _ el ↦ ⟨ ⟨ el.pfs, el.pfs_prop ⟩ , el.pfd ⟩
+
+/-- {lean}`PF.obj` and {lean}`PF.cobj` are isomorphic. -/
+public def PF.curryObjIso {W X Y Z : Skeleton} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+  (A : FinSl.Obj W) : Iso (C := FinSl.Obj Z) (PF.obj f g h A) (PF.cobj f g h A) :=
+    {
+      hom := PF.curryObj f g h A
+      inv := PF.uncurryObj f g h A
+    }
+
 end Adj
 
 /-! ## Finitary slice polynomial functors as containers -/
