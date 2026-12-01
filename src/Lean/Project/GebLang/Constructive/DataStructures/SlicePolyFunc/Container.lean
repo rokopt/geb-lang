@@ -15,117 +15,120 @@ For an extensive reference on polynomial functors, see
 [niu2023polynomial]: https://arxiv.org/abs/2312.00990
 -/
 
-open FintypeCat
 open CategoryTheory
 
-namespace FinSl
+universe u
 
-/-- A slice object of {lean}`Type 0` over a finite type. -/
+/-! ## Families of {lean}`Type u` -/
+
+namespace FamSl
+
+/-- A slice object of {lean}`Type u` as a type family. -/
 @[expose]
-public def Obj (X : Skeleton.{0}) : Type 1 := Fin X.len → Type 0
+public def Obj (X : Type u) : Type (u + 1) := X → Type u
 
-/-- A slice morphism of {lean}`Type 0` over a finite type. -/
+/-- A slice morphism of {lean}`Type u` as a type family. -/
 @[expose]
-public def Hom {X : Skeleton.{0}} (A B : Obj X) : Type 0 := (x : Fin X.len) → A x → B x
+public def Hom {X : Type u} (A B : Obj X) : Type u := (x : X) → A x → B x
 
-/-- The identity of a {lean}`FinSl.Obj`. -/
-public def id {X : Skeleton} (A : Obj X) : Hom A A := fun x ↦ _root_.id (α := A x)
+/-- The identity of a {lean}`FamSl.Obj`. -/
+public def id {X : Type u} (A : Obj X) : Hom A A := fun x ↦ _root_.id (α := A x)
 
-/-- The composition of a {lean}`FinSl.Obj`. -/
-public def comp {X : Skeleton} {A B C : Obj X} (f : Hom A B) (g : Hom B C) : Hom A C :=
+/-- The composition of a {lean}`FamSl.Obj`. -/
+public def comp {X : Type u} {A B C : Obj X} (f : Hom A B) (g : Hom B C) : Hom A C :=
   fun x ↦ g x ∘ f x
 
-/-- Underlying quiver for {lit}`FinSl`. -/
-public instance FinSlQuiv (X : Skeleton) : Quiver (Obj X) where
+/-- Underlying quiver for {lit}`FamSl`. -/
+public instance FamSlQuiv (X : Type u) : Quiver (Obj X) where
   Hom := Hom
 
-/-- Category data for {lit}`FinSl`. -/
-public instance FinSlCStr (X : Skeleton) : CategoryStruct.{0, 1} (Obj X) where
+/-- Category data for {lit}`FamSl`. -/
+public instance FamSlCStr (X : Type u) : CategoryStruct.{u, u + 1} (Obj X) where
   id := id
   comp := comp
 
-/-- Right-identity for {lit}`FinSl`. -/
-public theorem id_comp {X : Skeleton} {A B : Obj X} (f : A ⟶ B) : comp (𝟙 A) f = f :=
+/-- Right-identity for {lit}`FamSl`. -/
+public theorem id_comp {X : Type u} {A B : Obj X} (f : A ⟶ B) : comp (𝟙 A) f = f :=
   funext <| fun _ ↦ rfl
 
-/-- Left-identity for {lit}`FinSl`. -/
-public theorem comp_id {X : Skeleton} {A B : Obj X} (f : A ⟶ B) : comp f (𝟙 B) = f :=
+/-- Left-identity for {lit}`FamSl`. -/
+public theorem comp_id {X : Type u} {A B : Obj X} (f : A ⟶ B) : comp f (𝟙 B) = f :=
   funext <| fun _ ↦ rfl
 
-/-- Associativity for {lit}`FinSl`. -/
-public theorem assoc {X : Skeleton} {A B C D : Obj X} (f : A ⟶ B) (g : B ⟶ C) (h : C ⟶ D) :
+/-- Associativity for {lit}`FamSl`. -/
+public theorem assoc {X : Type u} {A B C D : Obj X} (f : A ⟶ B) (g : B ⟶ C) (h : C ⟶ D) :
   (f ≫ g) ≫ h = f ≫ g ≫ h :=
     funext <| fun _ ↦ rfl
 
-/-- Category instance for {lit}`FinSl`. -/
-public instance FinSlCat (X : Skeleton) : LargeCategory.{0} (Obj X) where
+/-- Category instance for {lit}`FamSl`. -/
+public instance FamSlCat (X : Type u) : LargeCategory.{u} (Obj X) where
   id_comp := id_comp
   comp_id := comp_id
   assoc := assoc
 
-end FinSl
+end FamSl
 
-/-! ## Base change and adjoints induced by {lean}`FintypeCat.Skeleton` morphisms -/
+/-! ## Base change and adjoints induced by {lean}`Type` morphisms -/
 
 namespace Adj
 
 open CategoryTheory
-open FinSl
+open FamSl
 
 /-- The object-map component of the base-change functor across
-slices of {lean}`Type` induced by a finitary morphism.
+slices of {lean}`Type` induced by a morphism.
 -/
 @[expose]
-public def BC.obj {X Y : Skeleton} (f : Y ⟶ X) : FinSl.Obj X → FinSl.Obj Y :=
-  fun A y ↦ A (ULift.down <| f (ULift.up y))
+public def BC.obj {X Y : Type u} (f : Y ⟶ X) : FamSl.Obj X → FamSl.Obj Y :=
+  fun A y ↦ A (f y)
 
 /-- The morphism-map component of the base-change functor across
-slices of {lean}`Type` induced by a finitary morphism.
+slices of {lean}`Type` induced by a morphism.
 -/
-public def BC.hom {X Y : Skeleton} (f : Y ⟶ X) {A B : FinSl.Obj X} :
+public def BC.hom {X Y : Type u} (f : Y ⟶ X) {A B : FamSl.Obj X} :
   (A ⟶ B) → (BC.obj f A ⟶ BC.obj f B) :=
-    fun g q ↦ g (ULift.down <| (f <| ULift.up q))
+    fun g q ↦ g (f q)
 
 /-- The object-map component of the dependent-sum functor across
-slices of {lean}`Type` induced by a finitary morphism.
+slices of {lean}`Type` induced by a morphism.
 -/
 @[expose]
-public def DS.obj {X Y : Skeleton} (f : X ⟶ Y) : FinSl.Obj X → FinSl.Obj Y :=
-  fun A y ↦ Σ (x : { x' : Fin X.len // f (ULift.up x') = ULift.up y }), A x
+public def DS.obj {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X → FamSl.Obj Y :=
+  fun A y ↦ Σ (x : { x' : X // f x' = y }), A x
 
 /-- The morphism-map component of the dependent-sum functor across
-slices of {lean}`Type` induced by a finitary morphism.
+slices of {lean}`Type` induced by a morphism.
 -/
-public def DS.hom {X Y : Skeleton} (f : X ⟶ Y) {A B : FinSl.Obj X} :
+public def DS.hom {X Y : Type u} (f : X ⟶ Y) {A B : FamSl.Obj X} :
   (A ⟶ B) → (DS.obj f A ⟶ DS.obj f B) :=
     fun g _ a ↦ ⟨ ⟨ a.1.val , a.1.property ⟩ , g a.1.val a.2 ⟩
 
 /-- The object-map component of the dependent-product functor across
-slices of {lean}`Type` induced by a finitary morphism.
+slices of {lean}`Type u` induced by a morphism.
 -/
 @[expose]
-public def DP.obj {X Y : Skeleton} (f : X ⟶ Y) : FinSl.Obj X → FinSl.Obj Y :=
-  fun A y ↦ (x : Fin X.len) → f (ULift.up x) = ULift.up y → A x
+public def DP.obj {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X → FamSl.Obj Y :=
+  fun A y ↦ (x : X) → f x = y → A x
 
 /-- The morphism-map component of the dependent-product functor across
-slices of {lean}`Type` induced by a finitary morphism.
+slices of {lean}`Type` induced by a morphism.
 -/
-public def DP.hom {X Y : Skeleton} (f : X ⟶ Y) {A B : FinSl.Obj X} :
+public def DP.hom {X Y : Type u} (f : X ⟶ Y) {A B : FamSl.Obj X} :
   (A ⟶ B) → (DP.obj f A ⟶ DP.obj f B) :=
     fun g _ a x in_image ↦ g x <| a x in_image
 
 /-- Dependent product following base change -- the object-map
 component of the right-adjoint component of a polynomial functor across
-slices of {lean}`Type` induced by finitary morphisms. -/
+slices of {lean}`Type` induced by morphisms. -/
 @[expose]
-public def RA.obj {X Y Z : Skeleton} (f : Y ⟶ X) (g : Y ⟶ Z) :
-  FinSl.Obj X → FinSl.Obj Z :=
+public def RA.obj {X Y Z : Type u} (f : Y ⟶ X) (g : Y ⟶ Z) :
+  FamSl.Obj X → FamSl.Obj Z :=
     DP.obj g ∘ BC.obj f
 
 /-- Dependent product following base change -- the morphism-map
 component of the right-adjoint component of a polynomial functor across
-slices of {lean}`Type` induced by finitary morphisms. -/
-public def RA.hom {X Y Z : Skeleton} (f : Y ⟶ X) (g : Y ⟶ Z) {A B : FinSl.Obj X} :
+slices of {lean}`Type` induced by morphisms. -/
+public def RA.hom {X Y Z : Type u} (f : Y ⟶ X) (g : Y ⟶ Z) {A B : FamSl.Obj X} :
   (A ⟶ B) → (RA.obj f g A ⟶ RA.obj f g B) :=
     fun h ↦
       DP.hom (X := Y) (Y := Z) (A := BC.obj f A) (B := BC.obj f B) g <|
@@ -133,55 +136,55 @@ public def RA.hom {X Y Z : Skeleton} (f : Y ⟶ X) (g : Y ⟶ Z) {A B : FinSl.Ob
 
 /-- Dependent sum following dependent product following base change --
 the object-map component of the polynomial functor across slices of {lean}`Type`
-induced by finitary morphisms. -/
+induced by morphisms. -/
 @[expose]
-public def PF.obj {W X Y Z : Skeleton} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z) :
-  FinSl.Obj W → FinSl.Obj Z :=
+public def PF.obj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z) :
+  FamSl.Obj W → FamSl.Obj Z :=
     DS.obj h ∘ RA.obj f g
 
 /-- Dependent sum following dependent product following base change --
 the morphism-map component of the polynomial functor across slices of {lean}`Type`
-induced by finitary morphisms. -/
-public def PF.hom {W X Y Z : Skeleton} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
-  {A B : FinSl.Obj W} : (A ⟶ B) → (PF.obj f g h A ⟶ PF.obj f g h B) :=
+induced by morphisms. -/
+public def PF.hom {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+  {A B : FamSl.Obj W} : (A ⟶ B) → (PF.obj f g h A ⟶ PF.obj f g h B) :=
     fun j ↦
       DS.hom (X := Y) (Y := Z) (A := RA.obj f g A) (B := RA.obj f g B) h <|
       RA.hom (X := W) (Y := X) (Z := Y) f g j
 
 /-- Explicit form of {lean}`PF.obj`, for documentation and rewriting. -/
-public theorem PF.obj_eq {W X Y Z : Skeleton} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
-  (A : FinSl.Obj W) (z : Fin Z.len) :
+public theorem PF.obj_eq {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+  (A : FamSl.Obj W) (z : Z) :
     PF.obj (W := W) (X := X) (Y := Y) (Z := Z) f g h A z =
-    Σ s : { s' : Fin Y.len // h (ULift.up s') = ULift.up z },
-      ((d : Fin X.len) → g (ULift.up d) = ULift.up s → A (ULift.down <| f (ULift.up d)))
+    Σ s : { s' : Y // h s' = z },
+      ((d : X) → g d = s → A (f d))
         :=
     rfl
 
 /-- Curried form of {lean}`PF.obj`. -/
-public structure PF.cobj {W X Y Z : Skeleton} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
-  (A : FinSl.Obj W) (z : Fin Z.len) : Type 0 where
+public structure PF.cobj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+  (A : FamSl.Obj W) (z : Z) : Type u where
     /-- A choice of shape. -/
-    pfs : Fin Y.len
+    pfs : Y
     /-- A proof that {lean}`cobj.pfs` has the expected codomain. -/
-    pfs_prop : h (ULift.up pfs) = ULift.up z
+    pfs_prop : h pfs = z
     /-- An assignment of a domain element to each direction at the chosen shape. -/
     pfd :
-      (d : Fin X.len) → (dir_prop : g (ULift.up d) = ULift.up pfs) →
-      A (ULift.down <| f (ULift.up d))
+      (d : X) → (dir_prop : g d = pfs) →
+      A (f d)
 
 /-- Curry {lean}`PF.obj`. -/
-public def PF.curryObj {W X Y Z : Skeleton} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
-  (A : FinSl.Obj W) : FinSl.Hom (PF.obj f g h A) (PF.cobj f g h A) :=
+public def PF.curryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+  (A : FamSl.Obj W) : FamSl.Hom (PF.obj f g h A) (PF.cobj f g h A) :=
     fun _ el ↦ { pfs := el.1.val , pfs_prop := el.1.property , pfd := el.2 }
 
 /-- Uncurry {lean}`PF.obj`. -/
-public def PF.uncurryObj {W X Y Z : Skeleton} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
-  (A : FinSl.Obj W) : FinSl.Hom (X := Z) (PF.cobj f g h A) (PF.obj f g h A) :=
+public def PF.uncurryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+  (A : FamSl.Obj W) : FamSl.Hom (X := Z) (PF.cobj f g h A) (PF.obj f g h A) :=
     fun _ el ↦ ⟨ ⟨ el.pfs, el.pfs_prop ⟩ , el.pfd ⟩
 
 /-- {lean}`PF.obj` and {lean}`PF.cobj` are isomorphic. -/
-public def PF.curryObjIso {W X Y Z : Skeleton} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
-  (A : FinSl.Obj W) : Iso (C := FinSl.Obj Z) (PF.obj f g h A) (PF.cobj f g h A) :=
+public def PF.curryObjIso {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+  (A : FamSl.Obj W) : Iso (C := FamSl.Obj Z) (PF.obj f g h A) (PF.cobj f g h A) :=
     {
       hom := PF.curryObj f g h A
       inv := PF.uncurryObj f g h A
@@ -189,9 +192,49 @@ public def PF.curryObjIso {W X Y Z : Skeleton} (f : X ⟶ W) (g : X ⟶ Y) (h : 
 
 end Adj
 
+/-! ## Inclusion of {lean}`Skeleton.{0}` into {lean}`Type 0` -/
+
+namespace SkelType
+
+open FintypeCat
+
+/-- {lean}`Fin` type of the cardinality of a {lean}`FintypeCat.Skeleton` object.
+This is the object-map component of an inclusion of {lean}`FintypeCat.Skeleton.{0}`
+into {lean}`Type 0`. -/
+@[expose]
+public def obj (S : Skeleton.{0}) : Type 0 := Fin S.len
+
+/-- Morphism-map component which makes {lean}`obj` into a functor. -/
+@[expose]
+public def map {S S' : Skeleton.{0}} (f : S ⟶ S') : obj S ⟶ obj S' :=
+  ↾ (ULift.down ∘ f ∘ ULift.up)
+
+/-- Identity law for {lit}`SkelType` inclusion. -/
+public theorem map_id (S : Skeleton.{0}) : map (S := S) (S' := S) (𝟙 S) = 𝟙 (obj S) :=
+  Eq.refl (↾(ULift.down ∘ 𝟙 S ∘ ULift.up))
+
+/-- Composition law for {lit}`SkelType` inclusion. -/
+public theorem map_comp {S T U : Skeleton.{0}} (f : S ⟶ T) (g : T ⟶ U) :
+  map (f ≫ g) = map f ≫ map g :=
+    Eq.refl (map (f ≫ g))
+
+/-- Inclusion of {lean}`FintypeCat.Skeleton` into {lean}`Type 0`. -/
+@[expose]
+public def incl : Skeleton.{0} ⥤ Type 0 where
+  obj := obj
+  map := map
+
+/-- Object of a slice of {lean}`Type` over a {lean}`Fin` type. -/
+@[expose]
+public def Obj (X : Skeleton) : Type 1 := FamSl.Obj (SkelType.obj X)
+
+end SkelType
+
 /-! ## Finitary slice polynomial functors as containers -/
 
 namespace SPF
+
+open FintypeCat
 
 /-- Container for a polynomial functor internal to {lean}`FintypeCat.Skeleton`,
 in category-theoretic style with two objects (directions and shapes)
@@ -212,49 +255,62 @@ public structure Cont (W Z : Skeleton.{0}) : Type 0 where
 /-- The object-map component of the induced polynomial functor across
 slices of {lean}`Type` over {lean}`Fin` types. -/
 @[expose]
-public def obj {W Z : Skeleton} (C : Cont W Z) : FinSl.Obj W → FinSl.Obj Z :=
-  Adj.PF.obj (W := W) (X := C.dir) (Y := C.shape) (Z := Z) C.bc C.dprod C.dsum
+public def obj {W Z : Skeleton} (C : Cont W Z) : SkelType.Obj W → SkelType.Obj Z :=
+  Adj.PF.obj
+    (W := SkelType.obj W) (X := SkelType.obj C.dir)
+    (Y := SkelType.obj C.shape) (Z := SkelType.obj Z)
+    (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)
 
 /-- Explicit form of {lean}`obj`, for documentation and rewriting. -/
-public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : FinSl.Obj W) (z : Fin Z.len) :
+public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : SkelType.Obj W) (z : Fin Z.len) :
   obj C A z =
-  Σ s : { s' : Fin C.shape.len // C.dsum (ULift.up s') = ULift.up z },
-    ((d : Fin C.dir.len) → C.dprod (ULift.up d) = ULift.up s →
+  Σ s : { s' : Fin C.shape.len // ULift.down (C.dsum (ULift.up s')) = z },
+    ((d : Fin C.dir.len) → ULift.down (C.dprod (ULift.up d)) = s →
       A (ULift.down <| C.bc (ULift.up d)))
         :=
-    Adj.PF.obj_eq (W := W) (X := C.dir) (Y := C.shape) (Z := Z) C.bc C.dprod C.dsum A z
+  Adj.PF.obj_eq
+    (W := SkelType.obj W) (X := SkelType.obj C.dir)
+    (Y := SkelType.obj C.shape) (Z := SkelType.obj Z)
+    (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)
+    A z
 
 /-- Curried form of {lean}`obj`. -/
-public def cobj {W Z : Skeleton} (C : Cont W Z) : FinSl.Obj W → FinSl.Obj Z :=
-  Adj.PF.cobj (W := W) (X := C.dir) (Y := C.shape) (Z := Z) C.bc C.dprod C.dsum
+public def cobj {W Z : Skeleton} (C : Cont W Z) : SkelType.Obj W → SkelType.Obj Z :=
+  Adj.PF.cobj
+    (W := SkelType.obj W) (X := SkelType.obj C.dir)
+    (Y := SkelType.obj C.shape) (Z := SkelType.obj Z)
+    (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)
 
 /-- The morphism-map component of the induced polynomial functor across
 slices of {lean}`Type` over {lean}`Fin` types. -/
 public def hom {W Z : Skeleton} (C : Cont W Z)
-  {A B : FinSl.Obj W} : (A ⟶ B) → (obj C A ⟶ obj C B) :=
-    Adj.PF.hom (W := W) (X := C.dir) (Y := C.shape) (Z := Z) C.bc C.dprod C.dsum
+  {A B : SkelType.Obj W} : FamSl.Hom A B → FamSl.Hom (obj C A) (obj C B) :=
+    Adj.PF.hom
+      (W := SkelType.obj W) (X := SkelType.obj C.dir)
+      (Y := SkelType.obj C.shape) (Z := SkelType.obj Z)
+    ( SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)
 
 /-- The least fixpoint, or object component of the initial algebra, of a polynomial
 endofunctor on a slice of {lean}`Type 0` over a finite type. -/
-public inductive Fix (W : Skeleton.{0}) (C : Cont W W) : FinSl.Obj W where
+public inductive Fix (W : Skeleton.{0}) (C : Cont W W) : SkelType.Obj W where
   | mk (w : Fin W.len)
     (s : Fin C.shape.len)
-    (shape_prop : C.dsum (ULift.up s) = ULift.up w)
+    (shape_prop : ULift.down (C.dsum (ULift.up s)) = w)
     (cf :
-      (d : Fin C.dir.len) → (dir_prop : C.dprod (ULift.up d) = ULift.up s) →
+      (d : Fin C.dir.len) → (dir_prop : ULift.down (C.dprod (ULift.up d)) = s) →
       Fix W C (ULift.down <| C.bc (ULift.up d))) :
     Fix W C w
 
 /-- The morphism component of the initial algebra of the functor induced
 by a {lean}`Cont`. -/
 public def fIn {W : Skeleton.{0}} {C : Cont W W} :
-  FinSl.Hom (X := W) (obj C (Fix W C)) (Fix W C) :=
+  FamSl.Hom (X := SkelType.obj W) (obj C (Fix W C)) (Fix W C) :=
     fun w el ↦ Fix.mk w el.1.val el.1.property el.2
 
 /-- The inverse of the morphism component of the initial algebra of the functor induced
 by a {lean}`Cont`. -/
 public def fOut {W : Skeleton.{0}} {C : Cont W W} :
-  FinSl.Hom (X := W) (Fix W C) (obj C (Fix W C)) :=
+  FamSl.Hom (X := SkelType.obj W) (Fix W C) (obj C (Fix W C)) :=
     fun w el ↦ match el with
       | Fix.mk w s shape_prop cf => ⟨ ⟨ s , shape_prop ⟩ , cf ⟩
 
