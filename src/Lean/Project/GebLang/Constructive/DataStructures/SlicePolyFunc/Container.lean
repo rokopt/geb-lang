@@ -192,6 +192,106 @@ public def PF.curryObjIso {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y 
 
 end Adj
 
+/-! ## Base change and adjoints induced by {lean}`Type` families -/
+
+namespace FamAdj
+
+open CategoryTheory
+open FamSl
+open Sigma
+
+/-- Shorthand for spelled-out {lit}`Σ` -- the category of elements of
+a type family viewed as a presheaf over the underlying type viewed as
+a discrete category. -/
+@[expose]
+public def FamEl {X : Type u} : FamSl.Obj.{u} X → Type u := Sigma
+
+/-- First projection of {lean}`FamEl`. -/
+public def FE1 {X : Type u} {Y : FamSl.Obj.{u} X} : FamEl Y ⟶ X := TypeCat.ofHom fst
+
+/-- The object-map component of the base-change functor across
+slices of {lean}`Type` induced by a type family.
+-/
+@[expose]
+public def BC.obj (X : Type u) (Y : FamSl.Obj.{u} X) :
+  FamSl.Obj.{u} X → FamSl.Obj.{u} (FamEl Y) :=
+    Adj.BC.obj (X := X) (Y := FamEl Y) FE1
+
+/-- The morphism-map component of the base-change functor across
+slices of {lean}`Type` induced by a morphism.
+-/
+public def BC.hom {X : Type u} {Y : FamSl.Obj X} {A B : FamSl.Obj X} :
+  (A ⟶ B) → (BC.obj X Y A ⟶ BC.obj X Y B) :=
+    Adj.BC.hom (X := X) (Y := FamEl Y) FE1
+
+/-- The object-map component of the dependent-sum functor across
+slices of {lean}`Type` induced by a morphism.
+-/
+@[expose]
+public def DS.obj (Y : Type u) (X : FamSl.Obj.{u} Y) : FamSl.Obj (FamEl X) → FamSl.Obj Y :=
+  fun A y ↦ Σ x : X y, A ⟨ y , x ⟩
+
+/-- The morphism-map component of the dependent-sum functor across
+slices of {lean}`Type` induced by a morphism.
+-/
+public def DS.hom {Y : Type u} {X : FamSl.Obj.{u} Y} {A B : FamSl.Obj (FamEl X)} :
+  (A ⟶ B) → (DS.obj Y X A ⟶ DS.obj Y X B) :=
+    fun g y a ↦ ⟨ a.1 , g ⟨ y, a.1 ⟩ a.2 ⟩
+
+/-- The object-map component of the dependent-product functor across
+slices of {lean}`Type u` induced by a morphism.
+-/
+@[expose]
+public def DP.obj (Y : Type u) (X : FamSl.Obj.{u} Y) : FamSl.Obj (FamEl X) → FamSl.Obj Y :=
+  fun A y ↦ (x : X y) → A ⟨ y, x ⟩
+
+/-- The morphism-map component of the dependent-product functor across
+slices of {lean}`Type` induced by a morphism.
+-/
+public def DP.hom {Y : Type u} {X : FamSl.Obj.{u} Y} {A B : FamSl.Obj (FamEl X)} :
+  (A ⟶ B) → (DP.obj Y X A ⟶ DP.obj Y X B) :=
+    fun g y a x ↦ g ⟨ y, x ⟩ (a x)
+
+/-- Dependent product following base change -- the object-map
+component of the right-adjoint component of a polynomial functor across
+slices of {lean}`Type` induced by morphisms. -/
+@[expose]
+public def RA.obj {X Z : Type u} (E : Z → FamSl.Obj X) :
+  FamSl.Obj X → FamSl.Obj Z :=
+    fun A z ↦ (x : X) → E z x → A x
+
+/-- Dependent product following base change -- the morphism-map
+component of the right-adjoint component of a polynomial functor across
+slices of {lean}`Type` induced by morphisms. -/
+public def RA.hom {X Z : Type u} (E : Z → FamSl.Obj X)
+  {A B : FamSl.Obj X} :
+    (A ⟶ B) → (RA.obj E A ⟶ RA.obj E B) :=
+      fun f _ a x ↦ f x ∘ a x
+
+/-- Dependent sum following dependene product following base change --
+the object-map component of the polynomial functor across slices of {lean}`Type`
+induced by morphisms. -/
+@[expose]
+public def PF.obj {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W) :
+  FamSl.Obj W → FamSl.Obj Z :=
+    DS.obj Z T1 ∘ RA.obj E_T
+
+/-- Dependent sum following dependent product following base change --
+the morphism-map component of the polynomial functor across slices of {lean}`Type`
+induced by morphisms. -/
+public def PF.hom {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
+  {A B : FamSl.Obj W} : (A ⟶ B) → (PF.obj T1 E_T A ⟶ PF.obj T1 E_T B) :=
+    fun f _ a ↦ ⟨ a.1 , fun w e ↦ f w (a.2 w e) ⟩
+
+/-- Explicit form of {lean}`PF.obj`, for documentation and rewriting. -/
+public theorem PF.obj_eq {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
+  (A : FamSl.Obj W) (z : Z) :
+    PF.obj (W := W) (Z := Z) T1 E_T A z =
+    Σ s : T1 z, (w : W) → E_T ⟨ z, s ⟩ w → A w :=
+      rfl
+
+end FamAdj
+
 /-! ## Inclusion of {lean}`Skeleton.{0}` into {lean}`Type 0` -/
 
 namespace SkelType
