@@ -332,7 +332,7 @@ end SkelType
 
 /-! ## Finitary slice polynomial functors as containers -/
 
-namespace SPF
+namespace HomSPF
 
 open FintypeCat
 
@@ -414,4 +414,28 @@ public def fOut {W : Skeleton.{0}} {C : Cont W W} :
     fun w el ↦ match el with
       | Fix.mk w s shape_prop cf => ⟨ ⟨ s , shape_prop ⟩ , cf ⟩
 
-end SPF
+end HomSPF
+
+namespace FamSPF
+
+open FintypeCat
+
+/-- Container for a polynomial functor internal to {lean}`FintypeCat.Skeleton`,
+in discrete-presheaf style with a (finite) slice of the codomain (the
+type of shapes) and a mapping from its sigma type to a (finite) slice of the
+domain (the type of directions). -/
+public structure Cont (W Z : Skeleton.{0}) : Type 0 where
+  /-- Number of shapes per codomain element -/
+  shape : SkelType.obj Z → Skeleton.{0}
+  /-- Number of directions per shape and codomain element -/
+  dir : (z : SkelType.obj Z) → SkelType.obj (shape z) → SkelType.obj W → Skeleton.{0}
+
+/-- The object-map component of the induced polynomial functor across
+slices of {lean}`Type` over {lean}`Fin` types. -/
+@[expose]
+public def obj {W Z : Skeleton} (C : Cont W Z) : SkelType.Obj W → SkelType.Obj Z :=
+  FamAdj.PF.obj
+    (W := SkelType.obj W) (Z := SkelType.obj Z)
+    (SkelType.obj ∘ C.shape) (fun s w ↦ SkelType.obj <| C.dir s.1 s.2 w)
+
+end FamSPF
