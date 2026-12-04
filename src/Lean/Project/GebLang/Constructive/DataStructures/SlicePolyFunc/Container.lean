@@ -70,7 +70,7 @@ end FamSl
 
 /-! ## Base change and adjoints induced by {lean}`Type` morphisms -/
 
-namespace Adj
+namespace HomAdj
 
 open CategoryTheory
 open FamSl
@@ -190,7 +190,7 @@ public def PF.curryObjIso {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y 
       inv := PF.uncurryObj f g h A
     }
 
-end Adj
+end HomAdj
 
 /-! ## Base change and adjoints induced by {lean}`Type` families -/
 
@@ -215,14 +215,14 @@ slices of {lean}`Type` induced by a type family.
 @[expose]
 public def BC.obj (X : Type u) (Y : FamSl.Obj.{u} X) :
   FamSl.Obj.{u} X → FamSl.Obj.{u} (FamEl Y) :=
-    Adj.BC.obj (X := X) (Y := FamEl Y) FE1
+    HomAdj.BC.obj (X := X) (Y := FamEl Y) FE1
 
 /-- The morphism-map component of the base-change functor across
 slices of {lean}`Type` induced by a morphism.
 -/
 public def BC.hom {X : Type u} {Y : FamSl.Obj X} {A B : FamSl.Obj X} :
   (A ⟶ B) → (BC.obj X Y A ⟶ BC.obj X Y B) :=
-    Adj.BC.hom (X := X) (Y := FamEl Y) FE1
+    HomAdj.BC.hom (X := X) (Y := FamEl Y) FE1
 
 /-- The object-map component of the dependent-sum functor across
 slices of {lean}`Type` induced by a morphism.
@@ -356,7 +356,7 @@ public structure Cont (W Z : Skeleton.{0}) : Type 0 where
 slices of {lean}`Type` over {lean}`Fin` types. -/
 @[expose]
 public def obj {W Z : Skeleton} (C : Cont W Z) : SkelType.Obj W → SkelType.Obj Z :=
-  Adj.PF.obj
+  HomAdj.PF.obj
     (W := SkelType.obj W) (X := SkelType.obj C.dir)
     (Y := SkelType.obj C.shape) (Z := SkelType.obj Z)
     (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)
@@ -368,7 +368,7 @@ public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : SkelType.Obj W) (z : 
     ((d : Fin C.dir.len) → ULift.down (C.dprod (ULift.up d)) = s →
       A (ULift.down <| C.bc (ULift.up d)))
         :=
-  Adj.PF.obj_eq
+  HomAdj.PF.obj_eq
     (W := SkelType.obj W) (X := SkelType.obj C.dir)
     (Y := SkelType.obj C.shape) (Z := SkelType.obj Z)
     (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)
@@ -376,7 +376,7 @@ public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : SkelType.Obj W) (z : 
 
 /-- Curried form of {lean}`obj`. -/
 public def cobj {W Z : Skeleton} (C : Cont W Z) : SkelType.Obj W → SkelType.Obj Z :=
-  Adj.PF.cobj
+  HomAdj.PF.cobj
     (W := SkelType.obj W) (X := SkelType.obj C.dir)
     (Y := SkelType.obj C.shape) (Z := SkelType.obj Z)
     (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)
@@ -385,7 +385,7 @@ public def cobj {W Z : Skeleton} (C : Cont W Z) : SkelType.Obj W → SkelType.Ob
 slices of {lean}`Type` over {lean}`Fin` types. -/
 public def hom {W Z : Skeleton} (C : Cont W Z)
   {A B : SkelType.Obj W} : FamSl.Hom A B → FamSl.Hom (obj C A) (obj C B) :=
-    Adj.PF.hom
+    HomAdj.PF.hom
       (W := SkelType.obj W) (X := SkelType.obj C.dir)
       (Y := SkelType.obj C.shape) (Z := SkelType.obj Z)
     ( SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)
