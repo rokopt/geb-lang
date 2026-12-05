@@ -436,6 +436,6 @@ slices of {lean}`Type` over {lean}`Fin` types. -/
 public def obj {W Z : Skeleton} (C : Cont W Z) : SkelType.Obj W → SkelType.Obj Z :=
   FamAdj.PF.obj
     (W := SkelType.obj W) (Z := SkelType.obj Z)
-    (SkelType.obj ∘ C.shape) (fun s w ↦ SkelType.obj <| C.dir s.1 s.2 w)
+    (SkelType.obj ∘ C.shape) (fun s ↦ SkelType.obj ∘ C.dir s.1 s.2)
 
 end FamSPF
