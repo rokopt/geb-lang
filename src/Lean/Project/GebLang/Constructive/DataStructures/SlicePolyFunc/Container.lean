@@ -365,7 +365,7 @@ public def obj {W Z : Skeleton} (C : Cont W Z) : SkelType.Obj W → SkelType.Obj
 public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : SkelType.Obj W) (z : Fin Z.len) :
   obj C A z =
   Σ s : { s' : Fin C.shape.len // ULift.down (C.dsum (ULift.up s')) = z },
-    ((d : Fin C.dir.len) → ULift.down (C.dprod (ULift.up d)) = s →
+    ((d : SkelType.obj C.dir) → ULift.down (C.dprod (ULift.up d)) = s →
       A (ULift.down <| C.bc (ULift.up d)))
         :=
   HomAdj.PF.obj_eq
@@ -393,11 +393,11 @@ public def hom {W Z : Skeleton} (C : Cont W Z)
 /-- The least fixpoint, or object component of the initial algebra, of a polynomial
 endofunctor on a slice of {lean}`Type 0` over a finite type. -/
 public inductive Fix (W : Skeleton.{0}) (C : Cont W W) : SkelType.Obj W where
-  | mk (w : Fin W.len)
-    (s : Fin C.shape.len)
+  | mk (w : SkelType.obj W)
+    (s : SkelType.obj C.shape)
     (shape_prop : ULift.down (C.dsum (ULift.up s)) = w)
     (cf :
-      (d : Fin C.dir.len) → (dir_prop : ULift.down (C.dprod (ULift.up d)) = s) →
+      (d : SkelType.obj C.dir) → (ULift.down (C.dprod (ULift.up d)) = s) →
       Fix W C (ULift.down <| C.bc (ULift.up d))) :
     Fix W C w
 
