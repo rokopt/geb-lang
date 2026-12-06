@@ -438,4 +438,41 @@ public def obj {W Z : Skeleton} (C : Cont W Z) : SkelType.Obj W → SkelType.Obj
     (W := SkelType.obj W) (Z := SkelType.obj Z)
     (SkelType.obj ∘ C.shape) (fun s ↦ SkelType.obj ∘ C.dir s.1 s.2)
 
+/-- Explicit form of {lean}`obj`, for documentation and rewriting. -/
+public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : SkelType.Obj W) (z : SkelType.obj Z) :
+  obj C A z =
+    Σ s : SkelType.obj (C.shape z), (w : SkelType.obj W) → SkelType.obj (C.dir z s w) → A w :=
+  FamAdj.PF.obj_eq
+    (W := SkelType.obj W) (Z := SkelType.obj Z)
+    (SkelType.obj ∘ C.shape) (fun s ↦ SkelType.obj ∘ C.dir s.1 s.2)
+    A z
+
+/-- The morphism-map component of the induced polynomial functor across
+slices of {lean}`Type` over {lean}`Fin` types. -/
+public def hom {W Z : Skeleton} (C : Cont W Z)
+  {A B : SkelType.Obj W} : FamSl.Hom A B → FamSl.Hom (obj C A) (obj C B) :=
+    FamAdj.PF.hom
+      (W := SkelType.obj W) (Z := SkelType.obj Z)
+      (SkelType.obj ∘ C.shape) (fun s ↦ SkelType.obj ∘ C.dir s.1 s.2)
+
+/-- The least fixpoint, or object component of the initial algebra, of a polynomial
+endofunctor on a slice of {lean}`Type 0` over a finite type. -/
+public inductive Fix (W : Skeleton.{0}) (C : Cont W W) : SkelType.Obj W where
+  | mk (w : SkelType.obj W)
+    (s : SkelType.obj <| C.shape w)
+    (cf : (d : SkelType.obj W) → (SkelType.obj <| C.dir w s d) → Fix W C d) :
+    Fix W C w
+
+/-- The morphism component of the initial algebra of the functor induced
+by a {lean}`Cont`. -/
+public def fIn {W : Skeleton.{0}} {C : Cont W W} :
+  FamSl.Hom (X := SkelType.obj W) (obj C (Fix W C)) (Fix W C) :=
+    fun w el ↦ Fix.mk w el.1 el.2
+
+/-- The inverse of the morphism component of the initial algebra of the functor induced
+by a {lean}`Cont`. -/
+public def fOut {W : Skeleton.{0}} {C : Cont W W} :
+  FamSl.Hom (X := SkelType.obj W) (Fix W C) (obj C (Fix W C)) :=
+    fun w el ↦ match el with | Fix.mk w s cf => ⟨ s, cf ⟩
+
 end FamSPF
