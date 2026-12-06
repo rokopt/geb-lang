@@ -89,6 +89,21 @@ public def BC.hom {X Y : Type u} (f : Y ⟶ X) {A B : FamSl.Obj X} :
   (A ⟶ B) → (BC.obj f A ⟶ BC.obj f B) :=
     fun g q ↦ g (f q)
 
+/-- Functoriality of {lean}`BC.hom`. -/
+public def BCFunc {X Y : Type u} (f : Y ⟶ X) : FamSl.Obj X ⥤ FamSl.Obj Y where
+  obj := BC.obj f
+  map := BC.hom f
+
+/-- Identity law for {lean}`BC.hom`. -/
+public theorem BC.map_id {X Y : Type u} (f : Y ⟶ X) :
+  ∀ (A : FamSl.Obj X), BC.hom f (𝟙 A) = 𝟙 (BC.obj f A) :=
+    CategoryTheory.Functor.map_id (BCFunc f)
+
+/-- Composition law for {lean}`BC.hom`. -/
+public theorem BC.map_comp {X Y : Type u} (f : Y ⟶ X) {A B C : FamSl.Obj X} :
+  ∀ (g : A ⟶ B) (h : B ⟶ C), BC.hom f (g ≫ h) = BC.hom f g ≫ BC.hom f h :=
+    CategoryTheory.Functor.map_comp (BCFunc f)
+
 /-- The object-map component of the dependent-sum functor across
 slices of {lean}`Type` induced by a morphism.
 -/
@@ -103,6 +118,21 @@ public def DS.hom {X Y : Type u} (f : X ⟶ Y) {A B : FamSl.Obj X} :
   (A ⟶ B) → (DS.obj f A ⟶ DS.obj f B) :=
     fun g _ a ↦ ⟨ ⟨ a.1.val , a.1.property ⟩ , g a.1.val a.2 ⟩
 
+/-- Functoriality of {lean}`DS.hom`. -/
+public def DSFunc {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X ⥤ FamSl.Obj Y where
+  obj := DS.obj f
+  map := DS.hom f
+
+/-- Identity law for {lean}`DS.hom`. -/
+public theorem DS.map_id {X Y : Type u} (f : X ⟶ Y) :
+  ∀ (A : FamSl.Obj X), DS.hom f (𝟙 A) = 𝟙 (DS.obj f A) :=
+    CategoryTheory.Functor.map_id (DSFunc f)
+
+/-- Composition law for {lean}`DS.hom`. -/
+public theorem DS.map_comp {X Y : Type u} (f : X ⟶ Y) {A B C : FamSl.Obj X} :
+  ∀ (g : A ⟶ B) (h : B ⟶ C), DS.hom f (g ≫ h) = DS.hom f g ≫ DS.hom f h :=
+    CategoryTheory.Functor.map_comp (DSFunc f)
+
 /-- The object-map component of the dependent-product functor across
 slices of {lean}`Type u` induced by a morphism.
 -/
@@ -116,6 +146,21 @@ slices of {lean}`Type` induced by a morphism.
 public def DP.hom {X Y : Type u} (f : X ⟶ Y) {A B : FamSl.Obj X} :
   (A ⟶ B) → (DP.obj f A ⟶ DP.obj f B) :=
     fun g _ a x in_image ↦ g x <| a x in_image
+
+/-- Functoriality of {lean}`DP.hom`. -/
+public def DPFunc {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X ⥤ FamSl.Obj Y where
+  obj := DP.obj f
+  map := DP.hom f
+
+/-- Identity law for {lean}`DP.hom`. -/
+public theorem DP.map_id {X Y : Type u} (f : X ⟶ Y) :
+  ∀ (A : FamSl.Obj X), DP.hom f (𝟙 A) = 𝟙 (DP.obj f A) :=
+    CategoryTheory.Functor.map_id (DPFunc f)
+
+/-- Composition law for {lean}`DP.hom`. -/
+public theorem DP.map_comp {X Y : Type u} (f : X ⟶ Y) {A B C : FamSl.Obj X} :
+  ∀ (g : A ⟶ B) (h : B ⟶ C), DP.hom f (g ≫ h) = DP.hom f g ≫ DP.hom f h :=
+    CategoryTheory.Functor.map_comp (DPFunc f)
 
 /-- Dependent product following base change -- the object-map
 component of the right-adjoint component of a polynomial functor across
@@ -134,6 +179,21 @@ public def RA.hom {X Y Z : Type u} (f : Y ⟶ X) (g : Y ⟶ Z) {A B : FamSl.Obj 
       DP.hom (X := Y) (Y := Z) (A := BC.obj f A) (B := BC.obj f B) g <|
       BC.hom (X := X) (Y := Y) (A := A) (B := B) f h
 
+/-- Functoriality of {lean}`RA.hom`. -/
+public def RAFunc {X Y Z : Type u} (f : Y ⟶ X) (g : Y ⟶ Z) : FamSl.Obj X ⥤ FamSl.Obj Z where
+  obj := RA.obj f g
+  map := RA.hom f g
+
+/-- Identity law for {lean}`RA.hom`. -/
+public theorem RA.map_id {X Y Z : Type u} (f : Y ⟶ X) (g : Y ⟶ Z) :
+  ∀ (A : FamSl.Obj X), RA.hom f g (𝟙 A) = 𝟙 (RA.obj f g A) :=
+    CategoryTheory.Functor.map_id (RAFunc f g)
+
+/-- Composition law for {lean}`RA.hom`. -/
+public theorem RA.map_comp {X Y Z : Type u} (f : Y ⟶ X) (g : Y ⟶ Z) {A B C : FamSl.Obj X} :
+  ∀ (h : A ⟶ B) (j : B ⟶ C), RA.hom f g (h ≫ j) = RA.hom f g h ≫ RA.hom f g j :=
+    CategoryTheory.Functor.map_comp (RAFunc f g)
+
 /-- Dependent sum following dependent product following base change --
 the object-map component of the polynomial functor across slices of {lean}`Type`
 induced by morphisms. -/
@@ -150,6 +210,23 @@ public def PF.hom {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     fun j ↦
       DS.hom (X := Y) (Y := Z) (A := RA.obj f g A) (B := RA.obj f g B) h <|
       RA.hom (X := W) (Y := X) (Z := Y) f g j
+
+/-- Functoriality of {lean}`PF.hom`. -/
+public def PFFunc {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z) :
+  FamSl.Obj W ⥤ FamSl.Obj Z where
+    obj := PF.obj f g h
+    map := PF.hom f g h
+
+/-- Identity law for {lean}`PF.hom`. -/
+public theorem PF.map_id {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z) :
+  ∀ (A : FamSl.Obj W), PF.hom f g h (𝟙 A) = 𝟙 (PF.obj f g h A) :=
+    CategoryTheory.Functor.map_id (PFFunc f g h)
+
+/-- Composition law for {lean}`PF.hom`. -/
+public theorem PF.map_comp {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+  {A B C : FamSl.Obj W} :
+    ∀ (j : A ⟶ B) (k : B ⟶ C), PF.hom f g h (j ≫ k) = PF.hom f g h j ≫ PF.hom f g h k :=
+      CategoryTheory.Functor.map_comp (PFFunc f g h)
 
 /-- Explicit form of {lean}`PF.obj`, for documentation and rewriting. -/
 public theorem PF.obj_eq {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
