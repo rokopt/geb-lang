@@ -6,6 +6,7 @@ Authors: Terence Rokop
 module
 
 public import Mathlib.CategoryTheory.FintypeCat
+public import GebLang.Constructive.Category.Cat
 
 /-! # Finitary slice polynomial functors
 
@@ -16,6 +17,7 @@ For an extensive reference on polynomial functors, see
 -/
 
 open CategoryTheory
+open ConstructiveCat
 
 universe u
 
@@ -286,6 +288,49 @@ public def FamEl {X : Type u} : FamSl.Obj.{u} X → Type u := Sigma
 /-- First projection of {lean}`FamEl`. -/
 public def FE1 {X : Type u} {Y : FamSl.Obj.{u} X} : FamEl Y ⟶ X := TypeCat.ofHom fst
 
+/-- Swap between representations of a parameterized {lean}`FamSl.Obj` as
+a {lean}`FamSl.Obj` of a dependent-sum type. -/
+@[expose]
+public def FamElSwap {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
+  FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x)) ⥤
+  FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x)) :=
+    {
+      obj := fun e f ↦ e ⟨ f.2.1 , f.1 , f.2.2 ⟩
+      map := fun e f ↦ e ⟨ f.2.1 , f.1 , f.2.2 ⟩
+    }
+
+/-- Invert {lean}`FamElSwap`. -/
+@[expose]
+public def FamElSwapInv {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
+  FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x)) ⥤
+  FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x)) :=
+    {
+      obj := fun e f ↦ e ⟨ f.2.1 , f.1 , f.2.2 ⟩
+      map := fun e f ↦ e ⟨ f.2.1 , f.1 , f.2.2 ⟩
+    }
+
+/-- {lean}`FamElSwap` as a morphis in the category of categories. -/
+public def FamElSwapIsoHom {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
+  Cat.of (FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x))) ⟶
+  Cat.of (FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x))) :=
+    Functor.toCatHom <| FamElSwap E
+
+/-- {lean}`FamElSwapInv` as a morphis in the category of categories. -/
+public def FamElSwapIsoInv {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
+  Cat.of (FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x))) ⟶
+  Cat.of (FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x))) :=
+    Functor.toCatHom <| FamElSwapInv E
+
+/-- {lean}`FamElSwap` and {lean}`FamElSwapInv` form an isomorphism in {lean}`Cat`. -/
+public def FamElSwapIso {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
+  @CategoryTheory.Iso Cat ConstructiveCat.constructiveCategory
+    (Cat.of (FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x))))
+    (Cat.of (FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x)))) :=
+    {
+      hom := FamElSwapIsoHom E
+      inv := FamElSwapIsoInv E
+    }
+
 /-- The object-map component of the base-change functor across
 slices of {lean}`Type` induced by a type family.
 -/
@@ -302,6 +347,7 @@ public def BC.hom {X : Type u} {Y : FamSl.Obj X} {A B : FamSl.Obj X} :
     HomAdj.BC.hom (X := X) (Y := FamEl Y) FE1
 
 /-- Functoriality of {lean}`BC.hom`. -/
+@[expose]
 public def BCFunc (X : Type u) (Y : FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj (FamEl Y) where
   obj := BC.obj X Y
   map := BC.hom (X := X) (Y := Y)
@@ -357,11 +403,13 @@ public def DP.obj (Y : Type u) (X : FamSl.Obj.{u} Y) : FamSl.Obj (FamEl X) → F
 /-- The morphism-map component of the dependent-product functor across
 slices of {lean}`Type` induced by a morphism.
 -/
+@[expose]
 public def DP.hom {Y : Type u} {X : FamSl.Obj.{u} Y} {A B : FamSl.Obj (FamEl X)} :
   (A ⟶ B) → (DP.obj Y X A ⟶ DP.obj Y X B) :=
     fun g y a x ↦ g ⟨ y, x ⟩ (a x)
 
 /-- Functoriality of {lean}`DP.hom`. -/
+@[expose]
 public def DPFunc (Y : Type u) (X : FamSl.Obj Y) : FamSl.Obj (FamEl X) ⥤ FamSl.Obj Y where
   obj := DP.obj Y X
   map := DP.hom (Y := Y) (X := X)
@@ -388,12 +436,14 @@ public def RA.obj {X Z : Type u} (E : Z → FamSl.Obj X) :
 /-- Dependent product following base change -- the morphism-map
 component of the right-adjoint component of a polynomial functor across
 slices of {lean}`Type` induced by morphisms. -/
+@[expose]
 public def RA.hom {X Z : Type u} (E : Z → FamSl.Obj X)
   {A B : FamSl.Obj X} :
     (A ⟶ B) → (RA.obj E A ⟶ RA.obj E B) :=
       fun f _ a x ↦ f x ∘ a x
 
 /-- Functoriality of {lean}`RA.hom`. -/
+@[expose]
 public def RAFunc {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj Z where
   obj := RA.obj E
   map := RA.hom E
@@ -409,7 +459,22 @@ public theorem RA.map_comp {X Z : Type u} {E : Z → FamSl.Obj.{u} X} {A B C : F
     RA.hom E (g ≫ h) = RA.hom E g ≫ RA.hom E h :=
       CategoryTheory.Functor.map_comp (RAFunc E)
 
-/-- Dependent sum following dependene product following base change --
+/-- Compose {lean}`DPFunc` and {lean}`BCFunc` (connected by an isomorphism of
+{lean}`FamSl.Obj` categories given by {lean}`FamElSwap`). -/
+@[expose]
+public def DPcompBC {X Z : Type u} (E : Z → FamSl.Obj X) : Obj X ⥤ Obj Z :=
+  fcomp
+    (X := Cat.of (Obj X))
+    (Y := Cat.of (Obj (FamEl fun x ↦ (z : Z) × E z x)))
+    (Z := Cat.of (Obj Z))
+    (BCFunc X (fun x ↦ Σ z : Z, E z x))
+  <| fcomp
+    (X := Cat.of (Obj (FamEl fun x ↦ (z : Z) × E z x)))
+    (Y := Cat.of (Obj (FamEl fun z ↦ (x : X) × E z x)))
+    (FamElSwap E)
+    (DPFunc Z (fun z ↦ Σ x : X, E z x))
+
+/-- Dependent sum following dependent product following base change --
 the object-map component of the polynomial functor across slices of {lean}`Type`
 induced by morphisms. -/
 @[expose]
