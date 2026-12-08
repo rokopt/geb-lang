@@ -42,7 +42,7 @@ rev = "3d18a0211cd9aee5de457ef0945bae06b70b86e8"
 name = "Canonical"
 scope = "rokopt"
 git = "https://github.com/rokopt/CanonicalLean"
-rev = "2bf513ba320c895f9feb1223557f50898f227f33"
+rev = "9e0167ea60b27d5c2695b0947f85ea128b3786c7"
 
 [[require]]
 name = "verso"
