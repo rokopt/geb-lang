@@ -7,6 +7,7 @@ module
 
 public import Mathlib.CategoryTheory.FintypeCat
 public import GebLang.Constructive.Category.Cat
+public import GebLang.Constructive.Category.Functor
 
 /-! # Finitary slice polynomial functors
 
@@ -473,6 +474,23 @@ public def DPcompBC {X Z : Type u} (E : Z → FamSl.Obj X) : Obj X ⥤ Obj Z :=
     (Y := Cat.of (Obj (FamEl fun z ↦ (x : X) × E z x)))
     (FamElSwap E)
     (DPFunc Z (fun z ↦ Σ x : X, E z x))
+
+/-- {lean}`RAFunc` is (naturally isomorphic to) a composite of
+{lean}`DPFunc` and {lean}`BCFunc` (connected by an isomorphism of
+{lean}`FamSl.Obj` categories given by {lean}`FamElSwap`). -/
+public def RAisoDPcompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
+  @CategoryTheory.Iso (Obj X ⥤ Obj Z) ConstructiveFunctorCat.constructiveCategory
+    (RAFunc (X := X) (Z := Z) E) (DPcompBC (X := X) (Z := Z) E) :=
+    {
+      hom := {
+        app A z f e := f e.1 e.2
+        naturality A B f := rfl
+      }
+      inv := {
+        app A z f x e := f ⟨ x , e ⟩
+        naturality A B f := rfl
+      }
+    }
 
 /-- Dependent sum following dependent product following base change --
 the object-map component of the polynomial functor across slices of {lean}`Type`
