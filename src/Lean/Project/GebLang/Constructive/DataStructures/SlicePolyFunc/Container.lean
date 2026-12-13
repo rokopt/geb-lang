@@ -178,9 +178,8 @@ component of the right-adjoint component of a polynomial functor across
 slices of {lean}`Type` induced by morphisms. -/
 public def RA.hom {X Y Z : Type u} (f : Y ⟶ X) (g : Y ⟶ Z) {A B : FamSl.Obj X} :
   (A ⟶ B) → (RA.obj f g A ⟶ RA.obj f g B) :=
-    fun h ↦
-      DP.hom (X := Y) (Y := Z) (A := BC.obj f A) (B := BC.obj f B) g <|
-      BC.hom (X := X) (Y := Y) (A := A) (B := B) f h
+    DP.hom (X := Y) (Y := Z) (A := BC.obj f A) (B := BC.obj f B) g ∘
+    BC.hom (X := X) (Y := Y) (A := A) (B := B) f
 
 /-- Functoriality of {lean}`RA.hom`. -/
 public def RAFunc {X Y Z : Type u} (f : Y ⟶ X) (g : Y ⟶ Z) : FamSl.Obj X ⥤ FamSl.Obj Z where
@@ -210,9 +209,8 @@ the morphism-map component of the polynomial functor across slices of {lean}`Typ
 induced by morphisms. -/
 public def PF.hom {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
   {A B : FamSl.Obj W} : (A ⟶ B) → (PF.obj f g h A ⟶ PF.obj f g h B) :=
-    fun j ↦
-      DS.hom (X := Y) (Y := Z) (A := RA.obj f g A) (B := RA.obj f g B) h <|
-      RA.hom (X := W) (Y := X) (Z := Y) f g j
+    DS.hom (X := Y) (Y := Z) (A := RA.obj f g A) (B := RA.obj f g B) h ∘
+    RA.hom (X := W) (Y := X) (Z := Y) f g
 
 /-- Functoriality of {lean}`PF.hom`. -/
 public def PFFunc {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z) :
@@ -505,7 +503,7 @@ the morphism-map component of the polynomial functor across slices of {lean}`Typ
 induced by morphisms. -/
 public def PF.hom {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
   {A B : FamSl.Obj W} : (A ⟶ B) → (PF.obj T1 E_T A ⟶ PF.obj T1 E_T B) :=
-    fun f _ a ↦ ⟨ a.1 , fun w e ↦ f w (a.2 w e) ⟩
+    DS.hom (Y := Z) (X := T1) ∘ RA.hom (X := W) (Z := FamEl T1) E_T
 
 /-- Functoriality of {lean}`PF.hom`. -/
 public def PFFunc {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W) :
