@@ -463,13 +463,13 @@ public theorem RA.map_comp {X Z : Type u} {E : Z → FamSl.Obj.{u} X} {A B C : F
 @[expose]
 public def DPcompBC {X Z : Type u} (E : Z → FamSl.Obj X) : Obj X ⥤ Obj Z :=
   fcomp
-    (X := Cat.of (Obj X))
-    (Y := Cat.of (Obj (FamEl fun x ↦ (z : Z) × E z x)))
-    (Z := Cat.of (Obj Z))
+    (C := Cat.of (Obj X))
+    (D := Cat.of (Obj (FamEl fun x ↦ (z : Z) × E z x)))
+    (E := Cat.of (Obj Z))
     (BCFunc X (fun x ↦ Σ z : Z, E z x))
   <| fcomp
-    (X := Cat.of (Obj (FamEl fun x ↦ (z : Z) × E z x)))
-    (Y := Cat.of (Obj (FamEl fun z ↦ (x : X) × E z x)))
+    (C := Cat.of (Obj (FamEl fun x ↦ (z : Z) × E z x)))
+    (D := Cat.of (Obj (FamEl fun z ↦ (x : X) × E z x)))
     (FamElSwap E)
     (DPFunc Z (fun z ↦ Σ x : X, E z x))
 

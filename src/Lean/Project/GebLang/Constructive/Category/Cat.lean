@@ -23,13 +23,15 @@ namespace ConstructiveCat
 
 /-- Functor composition without {lean}`Classical.choice`. -/
 @[expose]
-public def fcomp {X Y Z : Cat.{v, u}} (F : X ⥤ Y) (G : Y ⥤ Z) : (X ⥤ Z) :=
-  {
-    obj A := G.obj (F.obj A)
-    map m := G.map (F.map m)
-    map_id := fun C ↦ by simp
-    map_comp := fun f g ↦ by simp
-  }
+public def fcomp.{v₁, v₂, v₃, u₁, u₂, u₃} {C : Type u₁} {D : Type u₂} {E : Type u₃}
+  [CCat : Category.{v₁, u₁} C] [DCat : Category.{v₂, u₂} D] [ECat : Category.{v₃, u₃} E]
+  (F : C ⥤ D) (G : D ⥤ E) : C ⥤ E :=
+    {
+      obj A := G.obj (F.obj A)
+      map m := G.map (F.map m)
+      map_id := fun C ↦ by simp
+      map_comp := fun f g ↦ by simp
+    }
 
 /-- Abbreviation for mathlib's type of morphisms in the category of
 categories, which we reuse. -/
