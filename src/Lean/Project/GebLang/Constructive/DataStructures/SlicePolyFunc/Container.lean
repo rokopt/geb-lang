@@ -426,7 +426,7 @@ public theorem DP.map_comp {Y : Type u} {X : FamSl.Obj.{u} Y} {A B C : FamSl.Obj
 
 /-- Dependent product following base change -- the object-map
 component of the right-adjoint component of a polynomial functor across
-slices of {lean}`Type` induced by morphisms. -/
+slices of {lean}`Type` induced by type families. -/
 @[expose]
 public def RA.obj {X Z : Type u} (E : Z → FamSl.Obj X) :
   FamSl.Obj X → FamSl.Obj Z :=
@@ -434,7 +434,7 @@ public def RA.obj {X Z : Type u} (E : Z → FamSl.Obj X) :
 
 /-- Dependent product following base change -- the morphism-map
 component of the right-adjoint component of a polynomial functor across
-slices of {lean}`Type` induced by morphisms. -/
+slices of {lean}`Type` induced by type families. -/
 @[expose]
 public def RA.hom {X Z : Type u} (E : Z → FamSl.Obj X)
   {A B : FamSl.Obj X} :
@@ -492,7 +492,7 @@ public def RAisoDPcompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
 
 /-- Dependent sum following dependent product following base change --
 the object-map component of the polynomial functor across slices of {lean}`Type`
-induced by morphisms. -/
+induced by type families. -/
 @[expose]
 public def PF.obj {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W) :
   FamSl.Obj W → FamSl.Obj Z :=
@@ -500,7 +500,7 @@ public def PF.obj {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Ob
 
 /-- Dependent sum following dependent product following base change --
 the morphism-map component of the polynomial functor across slices of {lean}`Type`
-induced by morphisms. -/
+induced by type families. -/
 public def PF.hom {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
   {A B : FamSl.Obj W} : (A ⟶ B) → (PF.obj T1 E_T A ⟶ PF.obj T1 E_T B) :=
     DS.hom (Y := Z) (X := T1) ∘ RA.hom (X := W) (Z := FamEl T1) E_T
