@@ -53,6 +53,7 @@ build:
 	just bibtool-check
 	lake build :literate
 	lake build :literateHtml
+	rm -rf html/
 	lake exe verso-html .lake/build/literate html
 	DOCGEN_SRC=file lake build GebLang:docs
 	npx prettier --check .
