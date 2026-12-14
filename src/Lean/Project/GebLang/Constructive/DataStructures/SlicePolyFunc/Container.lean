@@ -532,7 +532,7 @@ public theorem PF.obj_eq {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → F
 
 end FamAdj
 
-/-! ## Inclusion of {lean}`Skeleton.{0}` into {lean}`Type 0` -/
+/-! ## Inclusion of {lean}`FintypeCat.Skeleton.{0}` into {lean}`Type 0` -/
 
 namespace SkelType
 
