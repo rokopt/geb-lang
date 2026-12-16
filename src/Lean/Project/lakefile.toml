@@ -20,12 +20,12 @@ leanOptions = [
 [[require]]
 name = "cslib"
 scope = "leanprover"
-rev = "v4.37.0-rc2"
+rev = "v4.37.0"
 
 [[require]]
 name = "doc-gen4"
 scope = "leanprover"
-rev = "v4.37.0-rc2"
+rev = "v4.37.0"
 
 [[require]]
 name = "axiom-audit"
@@ -48,12 +48,12 @@ rev = "9e0167ea60b27d5c2695b0947f85ea128b3786c7"
 [[require]]
 name = "verso"
 git = "https://github.com/leanprover/verso.git"
-rev = "v4.37.0-rc2"
+rev = "v4.37.0"
 
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.37.0-rc2"
+rev = "v4.37.0"
 
 [[lean_lib]]
 name = "GebLang"
