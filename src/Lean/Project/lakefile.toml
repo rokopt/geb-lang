@@ -37,13 +37,13 @@ rev = "0b885d88a69982cd76990b502742690b80b1a685"
 name = "Canonical-min"
 scope = "rokopt"
 git = "https://github.com/rokopt/Canonical-min"
-rev = "3d18a0211cd9aee5de457ef0945bae06b70b86e8"
+rev = "c88a95f3ec72ecae635b72fa956e70ffdd07a4e4"
 
 [[require]]
 name = "Canonical"
 scope = "rokopt"
 git = "https://github.com/rokopt/CanonicalLean"
-rev = "9e0167ea60b27d5c2695b0947f85ea128b3786c7"
+rev = "d9c8f014be9e6c4a87c15a853d512e463caf58e8"
 
 [[require]]
 name = "verso"
