@@ -10,7 +10,8 @@ alias pc := prettier-check
 alias pw := prettier-write
 alias bc := bibtool-check
 alias bw := bibtool-write
-alias jb := jekyll-build
+alias j := jekyll-build
+alias bmj := build-and-markdownlint-and-jekyll
 alias ubmj := update-and-build-and-markdownlint-and-jekyll
 
 bib_file := "docs/references.bib"
@@ -71,6 +72,8 @@ update-and-build: update build
 build-and-markdownlint: build markdownlint
 
 update-and-build-and-markdownlint: update build markdownlint
+
+build-and-markdownlint-and-jekyll: build markdownlint jekyll-build
 
 update-and-build-and-markdownlint-and-jekyll: update build markdownlint jekyll-build
 
