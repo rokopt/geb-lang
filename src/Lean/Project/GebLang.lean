@@ -2,6 +2,7 @@ module
 
 public import GebLang.Constructive.Category.Adjunction
 public import GebLang.Constructive.Category.Cat
+public import GebLang.Constructive.Category.Fintype
 public import GebLang.Constructive.Category.Functor
 public import GebLang.Constructive.Category.Grothendieck
 public import GebLang.Constructive.Category.TypeFam
