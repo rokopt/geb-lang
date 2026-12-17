@@ -1,23 +1,17 @@
-import GebLang.Constructive.Basic
-import GebLang.Classical.Basic
+import GebLang.Constructive.DataStructures.SlicePolyFunc.Container
 
 /-!
-
 #  Manual title page
+
 Title page of Geb reference manual.
-
-## Test section
-
-We can refer to Lean code such as {name}`ClassicalTest.classicalProp`,
-including by unqualified names such as
-{name (full := ConstructiveTest.constructiveHello)}`constructiveHello`.
-
-We can also write our own Lean code:
 -/
 
-/-- Here's a test declaration, for example: -/
-def titlePageTest : String := "Title Page Test"
+/-- Geb's foundational dependent inductive data structure. -/
+def SFix := FamSPF.Fix
 
 /-!
-We can then follow up with further stuff.
+## 1. Data structures
+
+Geb's data structures are founded on initial algebras of polynomial functors,
+beginning with {lean}`SFix`.
 -/
