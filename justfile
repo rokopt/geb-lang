@@ -47,9 +47,8 @@ build:
 	lake build
 	lake lint
 	lake shake GebLang
-	lake exe axiom-audit --root "GebLang.Constructive" --modules-from "GebLang/Constructive" --allow propext,Quot.sound
-	lake exe axiom-audit --root "GebLang.Classical" --modules-from "GebLang/Classical" --allow propext,Quot.sound,Classical.choice
-	lake exe axiom-audit --root "GebLang.Manual" --modules-from "GebLang/Manual" --allow propext,Quot.sound,Classical.choice
+	lake exe axiom-audit --modules-from "GebLang/Constructive" --allow propext,Quot.sound
+	lake exe axiom-audit --modules-from "GebLang" --allow propext,Quot.sound,Classical.choice
 	lake exe lint-style
 	just bibtool-check
 	lake build :literate
