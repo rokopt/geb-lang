@@ -1,4 +1,5 @@
 import GebLang.Constructive.DataStructures.SlicePolyFunc.Container
+import GebLang.Manual.Index
 
 /-!
 #  Manual title page
@@ -13,6 +14,10 @@ namespace TitlePage
 
 Geb's data structures are founded on initial algebras of polynomial functors,
 beginning with {lean}`FamSPF.Fix`.
+
+## 2. Index
+
+{module}`GebLang.Manual.Index`
 -/
 
 end TitlePage
