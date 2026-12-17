@@ -8,6 +8,7 @@ module
 public import Mathlib.CategoryTheory.FintypeCat
 public import GebLang.Constructive.Category.Cat
 public import GebLang.Constructive.Category.Functor
+public import GebLang.Constructive.Category.TypeFam
 
 /-! # Finitary slice polynomial functors
 
@@ -21,55 +22,6 @@ open CategoryTheory
 open ConstructiveCat
 
 universe u
-
-/-! ## Families of {lean}`Type u` -/
-
-namespace FamSl
-
-/-- A slice object of {lean}`Type u` as a type family. -/
-@[expose]
-public def Obj (X : Type u) : Type (u + 1) := X → Type u
-
-/-- A slice morphism of {lean}`Type u` as a type family. -/
-@[expose]
-public def Hom {X : Type u} (A B : Obj X) : Type u := (x : X) → A x → B x
-
-/-- The identity of a {lean}`FamSl.Obj`. -/
-public def id {X : Type u} (A : Obj X) : Hom A A := fun x ↦ _root_.id (α := A x)
-
-/-- The composition of a {lean}`FamSl.Obj`. -/
-public def comp {X : Type u} {A B C : Obj X} (f : Hom A B) (g : Hom B C) : Hom A C :=
-  fun x ↦ g x ∘ f x
-
-/-- Underlying quiver for {lit}`FamSl`. -/
-public instance FamSlQuiv (X : Type u) : Quiver (Obj X) where
-  Hom := Hom
-
-/-- Category data for {lit}`FamSl`. -/
-public instance FamSlCStr (X : Type u) : CategoryStruct.{u, u + 1} (Obj X) where
-  id := id
-  comp := comp
-
-/-- Right-identity for {lit}`FamSl`. -/
-public theorem id_comp {X : Type u} {A B : Obj X} (f : A ⟶ B) : comp (𝟙 A) f = f :=
-  funext <| fun _ ↦ rfl
-
-/-- Left-identity for {lit}`FamSl`. -/
-public theorem comp_id {X : Type u} {A B : Obj X} (f : A ⟶ B) : comp f (𝟙 B) = f :=
-  funext <| fun _ ↦ rfl
-
-/-- Associativity for {lit}`FamSl`. -/
-public theorem assoc {X : Type u} {A B C D : Obj X} (f : A ⟶ B) (g : B ⟶ C) (h : C ⟶ D) :
-  (f ≫ g) ≫ h = f ≫ g ≫ h :=
-    funext <| fun _ ↦ rfl
-
-/-- Category instance for {lit}`FamSl`. -/
-public instance FamSlCat (X : Type u) : LargeCategory.{u} (Obj X) where
-  id_comp := id_comp
-  comp_id := comp_id
-  assoc := assoc
-
-end FamSl
 
 /-! ## Base change and adjoints induced by {lean}`Type` morphisms -/
 
