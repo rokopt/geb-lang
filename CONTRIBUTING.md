@@ -74,7 +74,7 @@ may induce changes to previously-accepted _code_.)
 When writing Lean:
 
 - Whenever not explicitly overridden by Geb style guidelines, adhere to:
-  - [Lean's/mathlib's style guidelines](https://leanprover-community.github.io/contribute/style.html)
+  - [Lean's/mathlib's style guidelines](https://mathlib.org/contribute/style.html)
   - [cslib's style guidelines](https://github.com/leanprover/cslib/blob/main/CODESTYLE.md)
     (We are stricter in some cases; see in particular the remainder of
     these Lean style rules, and the
