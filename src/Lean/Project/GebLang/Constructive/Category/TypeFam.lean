@@ -45,11 +45,11 @@ public instance famSlCStr (X : Type u) : CategoryStruct.{u, u + 1} (Obj X) where
   id := id
   comp := comp
 
-/-- Right-identity for {lit}`FamSl`. -/
+/-- Left-identity for {lit}`FamSl`. -/
 public theorem id_comp {X : Type u} {A B : Obj X} (f : A ⟶ B) : comp (𝟙 A) f = f :=
   funext <| fun _ ↦ rfl
 
-/-- Left-identity for {lit}`FamSl`. -/
+/-- Right-identity for {lit}`FamSl`. -/
 public theorem comp_id {X : Type u} {A B : Obj X} (f : A ⟶ B) : comp f (𝟙 B) = f :=
   funext <| fun _ ↦ rfl
 

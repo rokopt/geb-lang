@@ -54,11 +54,11 @@ public instance categoryStruct : CategoryStruct.{max u₁ v₂} (C ⥤ D) :=
     comp := comp
   }
 
-/-- Right-identity law in the functor category, without {lean}`Classical.choice`. -/
+/-- Left-identity law in the functor category, without {lean}`Classical.choice`. -/
 public theorem id_comp {F G : C ⥤ D} (α : Hom F G) : comp (id F) α = α :=
   by unfold comp id; simp
 
-/-- Left-identity law in the functor category, without {lean}`Classical.choice`. -/
+/-- Right-identity law in the functor category, without {lean}`Classical.choice`. -/
 public theorem comp_id {F G : C ⥤ D} (α : Hom F G) : comp α (id G) = α :=
   by unfold comp id; simp
 

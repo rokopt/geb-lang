@@ -46,11 +46,11 @@ public def id (X : Cat.{v, u}) : Hom X X := { toFunctor := Functor.id X }
 public def comp {X Y Z : Cat.{v, u}} (F : Hom X Y) (G : Hom Y Z) : (Hom X Z) :=
   {toFunctor := fcomp (CategoryTheory.Cat.Hom.toFunctor F) (CategoryTheory.Cat.Hom.toFunctor G) }
 
-/-- Right-identity law in the category of categories, without {lean}`Classical.choice`. -/
+/-- Left-identity law in the category of categories, without {lean}`Classical.choice`. -/
 public theorem id_fcomp : ∀ {X Y : Cat} (f : X ⥤ Y), fcomp (Functor.id X) f = f :=
   fun _ ↦ rfl
 
-/-- Left-identity law in the category of categories, without {lean}`Classical.choice`. -/
+/-- Right-identity law in the category of categories, without {lean}`Classical.choice`. -/
 public theorem fcomp_id : ∀ {X Y : Cat} (f : X ⥤ Y), fcomp f (Functor.id Y) = f :=
   fun _ ↦ rfl
 
@@ -67,11 +67,11 @@ public instance categoryStruct : CategoryStruct.{max v u} Cat.{v, u} :=
     comp := comp
   }
 
-/-- Right-identity law in the wrapped category of categories, without {lean}`Classical.choice`. -/
+/-- Left-identity law in the wrapped category of categories, without {lean}`Classical.choice`. -/
 public theorem id_comp : ∀ {X Y : Cat} (f : Hom X Y), comp (id X) f = f :=
   fun _ ↦ rfl
 
-/-- Left-identity law in the wrapped category of categories, without {lean}`Classical.choice`. -/
+/-- Right-identity law in the wrapped category of categories, without {lean}`Classical.choice`. -/
 public theorem comp_id : ∀ {X Y : Cat} (f : Hom X Y), comp f (id Y) = f :=
   fun _ ↦ rfl
 
