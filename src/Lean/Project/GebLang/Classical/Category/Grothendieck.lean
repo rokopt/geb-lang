@@ -28,10 +28,10 @@ variable
     @CategoryTheory.Functor.{v, max u₂ v₂, u, max u₂ v₂ + 1} C CCat Cat.{v₂, u₂}
       ConstructiveCat.constructiveCategory.{u₂, v₂})
 
-/-- Isomorphism of constructive and classical definitions
+/-- Isomorphism (in {lean}`Type`) of constructive and classical definitions
 of objects of Grothendieck constructions.
 -/
-public def adjIso :
+public def grothendieckEquiv :
   ConstructiveGrothendieck.Obj.{u, v, u₂, v₂} F ≃
   CategoryTheory.Grothendieck.{u, v, u₂, v₂} F :=
     {

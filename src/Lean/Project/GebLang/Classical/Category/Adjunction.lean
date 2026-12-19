@@ -24,10 +24,10 @@ variable {CCat : CategoryTheory.Category.{v₁, u₁} C}
 variable {DCat : CategoryTheory.Category.{v₂, u₂} D}
 variable (F : C ⥤ D) (G : D ⥤ C)
 
-/-- Isomorphism of constructive and classical definitions
+/-- Isomorphism (in {lean}`Type`) of constructive and classical definitions
 of adjunctions.
 -/
-public def adjIso :
+public def adjEquiv :
   ConstructiveAdj.ConstructiveAdjunction.{u₁, u₂, v₁, v₂} F G ≃
   CategoryTheory.Adjunction.{v₁, v₂, u₁, u₂} F G :=
     {

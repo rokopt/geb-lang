@@ -47,7 +47,7 @@ public def comp {X Y Z : Cat.{v, u}} (F : Hom X Y) (G : Hom Y Z) : (Hom X Z) :=
   {toFunctor := fcomp (CategoryTheory.Cat.Hom.toFunctor F) (CategoryTheory.Cat.Hom.toFunctor G) }
 
 /-- Right-identity law in the category of categories, without {lean}`Classical.choice`. -/
-public theorem fid_comp : ∀ {X Y : Cat} (f : X ⥤ Y), fcomp (Functor.id X) f = f :=
+public theorem id_fcomp : ∀ {X Y : Cat} (f : X ⥤ Y), fcomp (Functor.id X) f = f :=
   fun _ ↦ rfl
 
 /-- Left-identity law in the category of categories, without {lean}`Classical.choice`. -/
@@ -55,7 +55,7 @@ public theorem fcomp_id : ∀ {X Y : Cat} (f : X ⥤ Y), fcomp f (Functor.id Y) 
   fun _ ↦ rfl
 
 /-- Associativity law in the category of categories, without {lean}`Classical.choice`. -/
-public theorem fassoc : ∀ {W X Y Z : Cat} (f : ↑W ⥤ ↑X) (g : ↑X ⥤ ↑Y) (h : ↑Y ⥤ ↑Z),
+public theorem fcomp_assoc : ∀ {W X Y Z : Cat} (f : ↑W ⥤ ↑X) (g : ↑X ⥤ ↑Y) (h : ↑Y ⥤ ↑Z),
   fcomp (fcomp f g) h = fcomp f (fcomp g h) :=
     fun _ _ _ ↦ rfl
 
