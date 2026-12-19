@@ -19,7 +19,7 @@ namespace Cat
 
 /-- Definitional equality of constructive and classical category instances
 for the category of categories. -/
-public theorem catEq :
+public theorem cat_eq :
   ConstructiveCat.constructiveCategory.{u, v} = CategoryTheory.Cat.category.{v, u} :=
     Eq.refl ConstructiveCat.constructiveCategory
 
