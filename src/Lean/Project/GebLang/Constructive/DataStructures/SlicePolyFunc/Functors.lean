@@ -189,11 +189,11 @@ public theorem PF.obj_eq {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y �
     rfl
 
 /-- Curried form of {lean}`PF.obj`. -/
-public structure PF.cobj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+public structure PF.Cobj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
   (A : FamSl.Obj W) (z : Z) : Type u where
     /-- A choice of shape. -/
     pfs : Y
-    /-- A proof that {lean}`cobj.pfs` has the expected codomain. -/
+    /-- A proof that {lean}`Cobj.pfs` has the expected codomain. -/
     pfs_prop : h pfs = z
     /-- An assignment of a domain element to each direction at the chosen shape. -/
     pfd :
@@ -202,17 +202,17 @@ public structure PF.cobj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y �
 
 /-- Curry {lean}`PF.obj`. -/
 public def PF.curryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
-  (A : FamSl.Obj W) : FamSl.Hom (PF.obj f g h A) (PF.cobj f g h A) :=
+  (A : FamSl.Obj W) : FamSl.Hom (PF.obj f g h A) (PF.Cobj f g h A) :=
     fun _ el ↦ { pfs := el.1.val , pfs_prop := el.1.property , pfd := el.2 }
 
 /-- Uncurry {lean}`PF.obj`. -/
 public def PF.uncurryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
-  (A : FamSl.Obj W) : FamSl.Hom (X := Z) (PF.cobj f g h A) (PF.obj f g h A) :=
+  (A : FamSl.Obj W) : FamSl.Hom (X := Z) (PF.Cobj f g h A) (PF.obj f g h A) :=
     fun _ el ↦ ⟨ ⟨ el.pfs, el.pfs_prop ⟩ , el.pfd ⟩
 
-/-- {lean}`PF.obj` and {lean}`PF.cobj` are isomorphic. -/
+/-- {lean}`PF.obj` and {lean}`PF.Cobj` are isomorphic. -/
 public def PF.curryObjIso {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
-  (A : FamSl.Obj W) : Iso (C := FamSl.Obj Z) (PF.obj f g h A) (PF.cobj f g h A) :=
+  (A : FamSl.Obj W) : Iso (C := FamSl.Obj Z) (PF.obj f g h A) (PF.Cobj f g h A) :=
     {
       hom := PF.curryObj f g h A
       inv := PF.uncurryObj f g h A

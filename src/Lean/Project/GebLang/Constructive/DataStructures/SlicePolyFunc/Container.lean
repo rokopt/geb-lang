@@ -66,7 +66,7 @@ public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : SkelType.Obj W) (z : 
 
 /-- Curried form of {lean}`obj`. -/
 public def cobj {W Z : Skeleton} (C : Cont W Z) : SkelType.Obj W → SkelType.Obj Z :=
-  HomAdj.PF.cobj
+  HomAdj.PF.Cobj
     (W := SkelType.obj W) (X := SkelType.obj C.dir)
     (Y := SkelType.obj C.shape) (Z := SkelType.obj Z)
     (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)
