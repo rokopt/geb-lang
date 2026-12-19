@@ -75,7 +75,7 @@ public def Cobj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.
 slices of {lean}`Type` over {lean}`Fin` types. -/
 public def hom {W Z : Skeleton} (C : Cont W Z)
   {A B : SkelType.SlObj W} : FamSl.Hom A B → FamSl.Hom (Obj C A) (Obj C B) :=
-    HomAdj.PF.hom
+    HomAdj.PF.map
       (W := SkelType.Obj W) (X := SkelType.Obj C.dir)
       (Y := SkelType.Obj C.shape) (Z := SkelType.Obj Z)
     ( SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)
@@ -141,7 +141,7 @@ public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z 
 slices of {lean}`Type` over {lean}`Fin` types. -/
 public def hom {W Z : Skeleton} (C : Cont W Z)
   {A B : SkelType.SlObj W} : FamSl.Hom A B → FamSl.Hom (Obj C A) (Obj C B) :=
-    FamAdj.PF.hom
+    FamAdj.PF.map
       (W := SkelType.Obj W) (Z := SkelType.Obj Z)
       (SkelType.Obj ∘ C.shape) (fun s ↦ SkelType.Obj ∘ C.dir s.1 s.2)
 
