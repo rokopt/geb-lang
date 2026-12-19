@@ -37,11 +37,11 @@ public def comp {X : Type u} {A B C : Obj X} (f : Hom A B) (g : Hom B C) : Hom A
   fun x ↦ g x ∘ f x
 
 /-- Underlying quiver for {lit}`FamSl`. -/
-public instance FamSlQuiv (X : Type u) : Quiver (Obj X) where
+public instance famSlQuiv (X : Type u) : Quiver (Obj X) where
   Hom := Hom
 
 /-- Category data for {lit}`FamSl`. -/
-public instance FamSlCStr (X : Type u) : CategoryStruct.{u, u + 1} (Obj X) where
+public instance famSlCStr (X : Type u) : CategoryStruct.{u, u + 1} (Obj X) where
   id := id
   comp := comp
 
@@ -59,7 +59,7 @@ public theorem assoc {X : Type u} {A B C D : Obj X} (f : A ⟶ B) (g : B ⟶ C) 
     funext <| fun _ ↦ rfl
 
 /-- Category instance for {lit}`FamSl`. -/
-public instance FamSlCat (X : Type u) : LargeCategory.{u} (Obj X) where
+public instance famSlCat (X : Type u) : LargeCategory.{u} (Obj X) where
   id_comp := id_comp
   comp_id := comp_id
   assoc := assoc

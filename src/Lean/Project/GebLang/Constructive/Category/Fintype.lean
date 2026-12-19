@@ -22,15 +22,15 @@ open FintypeCat
 This is the object-map component of an inclusion of {lean}`FintypeCat.Skeleton.{0}`
 into {lean}`Type 0`. -/
 @[expose]
-public def obj (S : Skeleton.{0}) : Type 0 := Fin S.len
+public def Obj (S : Skeleton.{0}) : Type 0 := Fin S.len
 
-/-- Morphism-map component which makes {lean}`obj` into a functor. -/
+/-- Morphism-map component which makes {lean}`Obj` into a functor. -/
 @[expose]
-public def map {S S' : Skeleton.{0}} (f : S ⟶ S') : obj S ⟶ obj S' :=
+public def map {S S' : Skeleton.{0}} (f : S ⟶ S') : Obj S ⟶ Obj S' :=
   ↾ (ULift.down ∘ f ∘ ULift.up)
 
 /-- Identity law for {lit}`SkelType` inclusion. -/
-public theorem map_id (S : Skeleton.{0}) : map (S := S) (S' := S) (𝟙 S) = 𝟙 (obj S) :=
+public theorem map_id (S : Skeleton.{0}) : map (S := S) (S' := S) (𝟙 S) = 𝟙 (Obj S) :=
   Eq.refl (↾(ULift.down ∘ 𝟙 S ∘ ULift.up))
 
 /-- Composition law for {lit}`SkelType` inclusion. -/
@@ -41,11 +41,11 @@ public theorem map_comp {S T U : Skeleton.{0}} (f : S ⟶ T) (g : T ⟶ U) :
 /-- Inclusion of {lean}`FintypeCat.Skeleton` into {lean}`Type 0`. -/
 @[expose]
 public def incl : Skeleton.{0} ⥤ Type 0 where
-  obj := obj
+  obj := Obj
   map := map
 
 /-- Object of a slice of {lean}`Type` over a {lean}`Fin` type. -/
 @[expose]
-public def Obj (X : Skeleton) : Type 1 := FamSl.Obj (SkelType.obj X)
+public def SlObj (X : Skeleton) : Type 1 := FamSl.Obj (SkelType.Obj X)
 
 end SkelType
