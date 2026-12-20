@@ -3,13 +3,23 @@ import GebLang.Constructive.DataStructures.SlicePolyFunc.Container
 
 /-! #  Manual index
 Index of Geb reference manual.
+-/
+
+namespace GebLang.Manual.Index
+
+open GebLang.Constructive.Category.ConstructiveAdj
+open GebLang.Constructive.DataStructures.SlicePolyFunc
+
+/-! #  Manual index
 
 : _Adjunctions_
 
-  * Constructive: {name}`ConstructiveAdj.ConstructiveAdjunction`
+  * Constructive: {name}`ConstructiveAdjunction`
 
 : _W-types_
 
   * Induced by morphisms: {name}`HomSPF.Fix`
   * Induced by type families: {name}`FamSPF.Fix`
 -/
+
+end GebLang.Manual.Index

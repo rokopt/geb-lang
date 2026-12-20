@@ -7,7 +7,9 @@ import GebLang.Manual.Index
 Title page of Geb reference manual.
 -/
 
-namespace TitlePage
+namespace GebLang.Manual.TitlePage
+
+open GebLang.Constructive.DataStructures.SlicePolyFunc
 
 /-!
 ## 1. Data structures
@@ -20,4 +22,4 @@ beginning with {lean}`FamSPF.Fix`.
 {module}`GebLang.Manual.Index`
 -/
 
-end TitlePage
+end GebLang.Manual.TitlePage

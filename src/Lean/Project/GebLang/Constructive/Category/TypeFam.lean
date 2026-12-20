@@ -17,7 +17,7 @@ open CategoryTheory
 
 universe u
 
-namespace FamSl
+namespace GebLang.Constructive.Category.TypeFam.FamSl
 
 /-- A slice object of {lean}`Type u` as a type family. -/
 @[expose]
@@ -64,4 +64,4 @@ public instance famSlCat (X : Type u) : LargeCategory.{u} (Obj X) where
   comp_id := comp_id
   assoc := assoc
 
-end FamSl
+end GebLang.Constructive.Category.TypeFam.FamSl

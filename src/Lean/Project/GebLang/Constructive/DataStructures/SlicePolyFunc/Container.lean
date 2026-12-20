@@ -15,15 +15,17 @@ polynomial functors.
 -/
 
 open CategoryTheory
-open ConstructiveCat
+open GebLang.Constructive.Category.ConstructiveCat
 
 universe u
 
 /-! ## Finitary slice polynomial functors as containers -/
 
-namespace HomSPF
+namespace GebLang.Constructive.DataStructures.SlicePolyFunc.HomSPF
 
-open SkelType
+open GebLang.Constructive.Category
+open GebLang.Constructive.Category.TypeFam
+open GebLang.Constructive.Category.SkelType
 open FintypeCat
 
 /-- Container for a polynomial functor internal to {lean}`FintypeCat.Skeleton`,
@@ -104,10 +106,12 @@ public def fOut {W : Skeleton.{0}} {C : Cont W W} :
     fun w el ↦ match el with
       | Fix.mk w s shape_prop cf => ⟨ ⟨ s , shape_prop ⟩ , cf ⟩
 
-end HomSPF
+end GebLang.Constructive.DataStructures.SlicePolyFunc.HomSPF
 
-namespace FamSPF
+namespace GebLang.Constructive.DataStructures.SlicePolyFunc.FamSPF
 
+open GebLang.Constructive.Category
+open GebLang.Constructive.Category.TypeFam
 open FintypeCat
 
 /-- Container for a polynomial functor internal to {lean}`FintypeCat.Skeleton`,
@@ -165,4 +169,4 @@ public def fOut {W : Skeleton.{0}} {C : Cont W W} :
   FamSl.Hom (X := SkelType.Obj W) (Fix W C) (Obj C (Fix W C)) :=
     fun w el ↦ match el with | Fix.mk w s cf => ⟨ s, cf ⟩
 
-end FamSPF
+end GebLang.Constructive.DataStructures.SlicePolyFunc.FamSPF

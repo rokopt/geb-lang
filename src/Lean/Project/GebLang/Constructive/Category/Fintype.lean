@@ -14,7 +14,9 @@ open CategoryTheory
 
 /-! ## Inclusion of {lean}`FintypeCat.Skeleton.{0}` into {lean}`Type 0` -/
 
-namespace SkelType
+namespace GebLang.Constructive.Category.SkelType
+
+open GebLang.Constructive.Category.TypeFam
 
 open FintypeCat
 
@@ -48,4 +50,4 @@ public def incl : Skeleton.{0} ⥤ Type 0 where
 @[expose]
 public def SlObj (X : Skeleton) : Type 1 := FamSl.Obj (SkelType.Obj X)
 
-end SkelType
+end GebLang.Constructive.Category.SkelType

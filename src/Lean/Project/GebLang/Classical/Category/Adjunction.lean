@@ -15,9 +15,10 @@ is isomorphic to mathlib's version (which depends unnecessarily
 on {lean}`Classical.choice`).
 -/
 
-namespace Adjunction
+namespace GebLang.Classical.Category.Adjunction
 
 open CategoryTheory
+open GebLang.Constructive.Category
 
 variable {C : Type u₁} {D : Type u₂}
 variable {CCat : CategoryTheory.Category.{v₁, u₁} C}
@@ -35,4 +36,4 @@ public def adjEquiv :
       invFun A := ⟨ A.unit , A.counit , A.left_triangle_components, A.right_triangle_components ⟩
     }
 
-end Adjunction
+end GebLang.Classical.Category.Adjunction

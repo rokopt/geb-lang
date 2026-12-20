@@ -22,11 +22,11 @@ universe u
 
 /-! ## Base change and adjoints induced by {lean}`Type` morphisms -/
 
-namespace HomAdj
+namespace GebLang.Constructive.DataStructures.SlicePolyFunc.HomAdj
 
 open CategoryTheory
-open ConstructiveCat
-open FamSl
+open GebLang.Constructive.Category.ConstructiveCat
+open GebLang.Constructive.Category.TypeFam
 
 /-- The object-map component of the base-change functor across
 slices of {lean}`Type` induced by a morphism.
@@ -218,15 +218,17 @@ public def PF.curryObjIso {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y 
       inv := PF.uncurryObj f g h A
     }
 
-end HomAdj
+end GebLang.Constructive.DataStructures.SlicePolyFunc.HomAdj
 
 /-! ## Base change and adjoints induced by {lean}`Type` families -/
 
-namespace FamAdj
+namespace GebLang.Constructive.DataStructures.SlicePolyFunc.FamAdj
 
 open CategoryTheory
-open ConstructiveCat
-open FamSl
+open GebLang.Constructive.Category
+open GebLang.Constructive.Category.TypeFam
+open GebLang.Constructive.Category
+open GebLang.Constructive.Category.ConstructiveFunctorCat
 open Sigma
 
 /-- Shorthand for spelled-out {lit}`Σ` -- the category of elements of
@@ -412,15 +414,15 @@ public theorem RA.map_comp {X Z : Type u} {E : Z → FamSl.Obj.{u} X} {A B C : F
 /-- Compose {lean}`dpFunc` and {lean}`bcFunc` (connected by an isomorphism of
 {lean}`FamSl.Obj` categories given by {lean}`famElSwap`). -/
 @[expose]
-public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : Obj X ⥤ Obj Z :=
-  fcomp
-    (C := Cat.of (Obj X))
-    (D := Cat.of (Obj (FamEl fun x ↦ (z : Z) × E z x)))
-    (E := Cat.of (Obj Z))
+public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj Z :=
+  ConstructiveCat.fcomp
+    (C := Cat.of (FamSl.Obj X))
+    (D := Cat.of (FamSl.Obj (FamEl fun x ↦ (z : Z) × E z x)))
+    (E := Cat.of (FamSl.Obj Z))
     (bcFunc X (fun x ↦ Σ z : Z, E z x))
-  <| fcomp
-    (C := Cat.of (Obj (FamEl fun x ↦ (z : Z) × E z x)))
-    (D := Cat.of (Obj (FamEl fun z ↦ (x : X) × E z x)))
+  <| ConstructiveCat.fcomp
+    (C := Cat.of (FamSl.Obj (FamEl fun x ↦ (z : Z) × E z x)))
+    (D := Cat.of (FamSl.Obj (FamEl fun z ↦ (x : X) × E z x)))
     (famElSwap E)
     (dpFunc Z (fun z ↦ Σ x : X, E z x))
 
@@ -428,7 +430,7 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : Obj X ⥤ Obj Z :=
 {lean}`dpFunc` and {lean}`bcFunc` (connected by an isomorphism of
 {lean}`FamSl.Obj` categories given by {lean}`famElSwap`). -/
 public def raIsodpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
-  @CategoryTheory.Iso (Obj X ⥤ Obj Z) ConstructiveFunctorCat.constructiveCategory
+  @CategoryTheory.Iso (FamSl.Obj X ⥤ FamSl.Obj Z) ConstructiveFunctorCat.constructiveCategory
     (raFunc (X := X) (Z := Z) E) (dpCompBC (X := X) (Z := Z) E) :=
     {
       hom := {
@@ -481,4 +483,4 @@ public theorem PF.obj_eq {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → F
     Σ s : T1 z, (w : W) → E_T ⟨ z, s ⟩ w → A w :=
       rfl
 
-end FamAdj
+end GebLang.Constructive.DataStructures.SlicePolyFunc.FamAdj

@@ -16,7 +16,7 @@ Since mathlib's {lit}`CategoryTheory.Adjunction` depends (unnecessarily) on
 
 universe u₁ u₂ v₁ v₂
 
-namespace ConstructiveAdj
+namespace GebLang.Constructive.Category.ConstructiveAdj
 
 open ConstructiveCat
 open CategoryTheory
@@ -43,4 +43,4 @@ public structure ConstructiveAdjunction (F : C ⥤ D) (G : D ⥤ C) where
   right_triangle_components (Y : D) :
     unit.app (G.obj Y) ≫ G.map (counit.app Y) = 𝟙 (G.obj Y)
 
-end ConstructiveAdj
+end GebLang.Constructive.Category.ConstructiveAdj

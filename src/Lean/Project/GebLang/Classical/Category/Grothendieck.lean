@@ -17,10 +17,10 @@ on {lean}`Classical.choice`).
 
 universe u v u₂ v₂
 
-namespace Grothendieck
+namespace GebLang.Classical.Category.Grothendieck
 
 open CategoryTheory
-open ConstructiveCat
+open GebLang.Constructive.Category
 
 variable {C : Type u} [CCat : Category.{v, u} C]
 variable
@@ -39,4 +39,4 @@ public def grothendieckEquiv :
       invFun G := ⟨ G.base, G.fiber ⟩
     }
 
-end Grothendieck
+end GebLang.Classical.Category.Grothendieck

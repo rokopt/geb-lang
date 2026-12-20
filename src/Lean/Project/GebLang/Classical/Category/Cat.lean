@@ -15,7 +15,9 @@ is definitionally equal to mathlib's version (which depends unnecessarily
 on {lean}`Classical.choice`).
 -/
 
-namespace Cat
+namespace GebLang.Classical.Category.Cat
+
+open GebLang.Constructive.Category
 
 /-- Definitional equality of constructive and classical category instances
 for the category of categories. -/
@@ -23,4 +25,4 @@ public theorem cat_eq :
   ConstructiveCat.constructiveCategory.{u, v} = CategoryTheory.Cat.category.{v, u} :=
     Eq.refl ConstructiveCat.constructiveCategory
 
-end Cat
+end GebLang.Classical.Category.Cat
