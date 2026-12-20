@@ -20,12 +20,12 @@ leanOptions = [
 [[require]]
 name = "cslib"
 scope = "leanprover"
-rev = "v4.38.0-rc1"
+rev = "v4.38.0-rc2"
 
 [[require]]
 name = "doc-gen4"
 scope = "leanprover"
-rev = "v4.38.0-rc1"
+rev = "v4.38.0-rc2"
 
 [[require]]
 name = "axiom-audit"
@@ -37,23 +37,23 @@ rev = "9f7d1e50aa9fe18a0223a66b9863f496a3d46440"
 name = "Canonical-min"
 scope = "rokopt"
 git = "https://github.com/rokopt/Canonical-min"
-rev = "0e869a96803e477802289002f3a072f2ef201ac3"
+rev = "a96c38b61fb039e2ee3b755c0517d0452c063efe"
 
 [[require]]
 name = "Canonical"
 scope = "rokopt"
 git = "https://github.com/rokopt/CanonicalLean"
-rev = "2fbbf4aafda72d0cc8f14bb0a0b3d6f443a4d5b3"
+rev = "35e0e54611dfd94ab502e70cc76513d4dcac02be"
 
 [[require]]
 name = "verso"
 git = "https://github.com/leanprover/verso.git"
-rev = "v4.38.0-rc1"
+rev = "v4.38.0-rc2"
 
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.38.0-rc1"
+rev = "v4.38.0-rc2"
 
 [[lean_lib]]
 name = "GebLang"
