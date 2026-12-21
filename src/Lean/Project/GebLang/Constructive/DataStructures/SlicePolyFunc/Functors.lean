@@ -275,7 +275,7 @@ public def famElSwapIsoInv {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
 
 /-- {lean}`famElSwap` and {lean}`famElSwapInv` form an isomorphism in {lean}`Cat`. -/
 public def famElSwapIso {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
-  @CategoryTheory.Iso Cat ConstructiveCat.constructiveCategory
+  @CategoryTheory.Iso Cat ConstructiveCat.constructiveCat
     (Cat.of (FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x))))
     (Cat.of (FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x)))) :=
     {
@@ -430,7 +430,7 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ Fam
 {lean}`dpFunc` and {lean}`bcFunc` (connected by an isomorphism of
 {lean}`FamSl.Obj` categories given by {lean}`famElSwap`). -/
 public def raIsodpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
-  @CategoryTheory.Iso (FamSl.Obj X ⥤ FamSl.Obj Z) ConstructiveFunctorCat.constructiveCategory
+  @CategoryTheory.Iso (FamSl.Obj X ⥤ FamSl.Obj Z) ConstructiveFunctorCat.constructiveCat
     (raFunc (X := X) (Z := Z) E) (dpCompBC (X := X) (Z := Z) E) :=
     {
       hom := {

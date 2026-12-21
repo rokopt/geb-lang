@@ -82,7 +82,7 @@ public theorem assoc {W X Y Z : Cat} (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) :
 
 /-- {lean}`LargeCategory` instance for the wrapped category of categories,
 without {lean}`Classical.choice`. -/
-public instance constructiveCategory : LargeCategory.{max v u} Cat.{v, u} :=
+public instance constructiveCat : LargeCategory.{max v u} Cat.{v, u} :=
   {
     toCategoryStruct := categoryStruct
     id_comp := id_comp

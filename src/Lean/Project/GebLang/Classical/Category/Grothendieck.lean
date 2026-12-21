@@ -26,7 +26,7 @@ variable {C : Type u} [CCat : Category.{v, u} C]
 variable
   (F :
     @CategoryTheory.Functor.{v, max u₂ v₂, u, max u₂ v₂ + 1} C CCat Cat.{v₂, u₂}
-      ConstructiveCat.constructiveCategory.{u₂, v₂})
+      ConstructiveCat.constructiveCat.{u₂, v₂})
 
 /-- Isomorphism (in {lean}`Type`) of constructive and classical definitions
 of objects of Grothendieck constructions.

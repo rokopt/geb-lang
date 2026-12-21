@@ -20,7 +20,7 @@ namespace GebLang.Category.CategoryEq
 /-- Definitional equality of constructive and classical category instances
 for the category of categories. -/
 public theorem cat_eq :
-  ConstructiveCat.constructiveCategory.{u, v} = CategoryTheory.Cat.category.{v, u} :=
-    Eq.refl ConstructiveCat.constructiveCategory
+  ConstructiveCat.constructiveCat.{u, v} = CategoryTheory.Cat.category.{v, u} :=
+    Eq.refl ConstructiveCat.constructiveCat
 
 end GebLang.Category.CategoryEq
