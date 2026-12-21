@@ -18,11 +18,13 @@ For an extensive reference on polynomial functors, see
 [niu2023polynomial]: https://arxiv.org/abs/2312.00990
 -/
 
-universe u
-
 /-! ## Base change and adjoints induced by {lean}`Type` morphisms -/
 
-namespace GebLang.DataStructures.SlicePolyFunc.HomAdj
+namespace GebLang.DataStructures.SlicePolyFunc
+
+universe u
+
+namespace HomAdj
 
 open CategoryTheory
 open GebLang.Category.ConstructiveCat
@@ -218,16 +220,15 @@ public def PF.curryObjIso {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y 
       inv := PF.uncurryObj f g h A
     }
 
-end GebLang.DataStructures.SlicePolyFunc.HomAdj
+end HomAdj
 
 /-! ## Base change and adjoints induced by {lean}`Type` families -/
 
-namespace GebLang.DataStructures.SlicePolyFunc.FamAdj
+namespace FamAdj
 
 open CategoryTheory
 open GebLang.Category
 open GebLang.Category.TypeFam
-open GebLang.Category.ConstructiveFunctorCat
 open Sigma
 
 /-- Shorthand for spelled-out {lit}`Σ` -- the category of elements of
@@ -482,4 +483,6 @@ public theorem PF.obj_eq {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → F
     Σ s : T1 z, (w : W) → E_T ⟨ z, s ⟩ w → A w :=
       rfl
 
-end GebLang.DataStructures.SlicePolyFunc.FamAdj
+end FamAdj
+
+end GebLang.DataStructures.SlicePolyFunc

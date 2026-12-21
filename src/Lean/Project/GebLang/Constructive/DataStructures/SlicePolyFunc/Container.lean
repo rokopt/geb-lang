@@ -14,18 +14,14 @@ Structures ("containers") representing a finitary sub-category of slice
 polynomial functors.
 -/
 
-open CategoryTheory
-open GebLang.Category.ConstructiveCat
-
-universe u
+namespace GebLang.DataStructures.SlicePolyFunc
 
 /-! ## Finitary slice polynomial functors as containers -/
 
-namespace GebLang.DataStructures.SlicePolyFunc.HomSPF
+namespace HomSPF
 
 open GebLang.Category
 open GebLang.Category.TypeFam
-open GebLang.Category.SkelType
 open FintypeCat
 
 /-- Container for a polynomial functor internal to {lean}`FintypeCat.Skeleton`,
@@ -106,9 +102,9 @@ public def fOut {W : Skeleton.{0}} {C : Cont W W} :
     fun w el ↦ match el with
       | Fix.mk w s shape_prop cf => ⟨ ⟨ s , shape_prop ⟩ , cf ⟩
 
-end GebLang.DataStructures.SlicePolyFunc.HomSPF
+end HomSPF
 
-namespace GebLang.DataStructures.SlicePolyFunc.FamSPF
+namespace FamSPF
 
 open GebLang.Category
 open GebLang.Category.TypeFam
@@ -169,4 +165,6 @@ public def fOut {W : Skeleton.{0}} {C : Cont W W} :
   FamSl.Hom (X := SkelType.Obj W) (Fix W C) (Obj C (Fix W C)) :=
     fun w el ↦ match el with | Fix.mk w s cf => ⟨ s, cf ⟩
 
-end GebLang.DataStructures.SlicePolyFunc.FamSPF
+end FamSPF
+
+end GebLang.DataStructures.SlicePolyFunc
