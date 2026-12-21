@@ -415,12 +415,12 @@ public theorem RA.map_comp {X Z : Type u} {E : Z → FamSl.Obj.{u} X} {A B C : F
 {lean}`FamSl.Obj` categories given by {lean}`famElSwap`). -/
 @[expose]
 public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj Z :=
-  ConstructiveFunctor.comp
+  ConstructiveFunctorComp.comp
     (C := Cat.of (FamSl.Obj X))
     (D := Cat.of (FamSl.Obj (FamEl fun x ↦ (z : Z) × E z x)))
     (E := Cat.of (FamSl.Obj Z))
     (bcFunc X (fun x ↦ Σ z : Z, E z x))
-  <| ConstructiveFunctor.comp
+  <| ConstructiveFunctorComp.comp
     (C := Cat.of (FamSl.Obj (FamEl fun x ↦ (z : Z) × E z x)))
     (D := Cat.of (FamSl.Obj (FamEl fun z ↦ (x : X) × E z x)))
     (famElSwap E)

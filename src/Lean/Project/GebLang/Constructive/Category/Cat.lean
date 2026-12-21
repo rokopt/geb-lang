@@ -21,7 +21,7 @@ open CategoryTheory
 
 universe u v
 
-namespace ConstructiveFunctor
+namespace ConstructiveFunctorComp
 
 /-- Functor composition without {lean}`Classical.choice`. -/
 @[expose]
@@ -48,11 +48,11 @@ public theorem comp_assoc : ∀ {W X Y Z : Cat} (f : ↑W ⥤ ↑X) (g : ↑X �
     comp (comp f g) h = comp f (comp g h) :=
   fun _ _ _ ↦ rfl
 
-end ConstructiveFunctor
+end ConstructiveFunctorComp
 
 namespace ConstructiveCat
 
-open scoped ConstructiveFunctor
+open scoped ConstructiveFunctorComp
 
 /-- Abbreviation for mathlib's type of morphisms in the category of
 categories, which we reuse. -/
@@ -66,7 +66,7 @@ public def id (X : Cat.{v, u}) : Hom X X := { toFunctor := Functor.id X }
 @[expose]
 public def comp {X Y Z : Cat.{v, u}} (F : Hom X Y) (G : Hom Y Z) : (Hom X Z) :=
   {toFunctor :=
-    ConstructiveFunctor.comp
+    ConstructiveFunctorComp.comp
       (CategoryTheory.Cat.Hom.toFunctor F)
       (CategoryTheory.Cat.Hom.toFunctor G) }
 
