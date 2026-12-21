@@ -30,34 +30,11 @@ open CategoryTheory
 open GebLang.Category.ConstructiveCat
 open GebLang.Category.TypeFam
 
-/-- The object-map component of the base-change functor across
-slices of {lean}`Type` induced by a morphism.
--/
+/-- The base-change functor across slices of {lean}`Type` induced by a morphism. -/
 @[expose]
-public def BC.Obj {X Y : Type u} (f : Y ⟶ X) : FamSl.Obj X → FamSl.Obj Y :=
-  fun A y ↦ A (f y)
-
-/-- The morphism-map component of the base-change functor across
-slices of {lean}`Type` induced by a morphism.
--/
-public def BC.map {X Y : Type u} (f : Y ⟶ X) {A B : FamSl.Obj X} :
-  (A ⟶ B) → (BC.Obj f A ⟶ BC.Obj f B) :=
-    fun g q ↦ g (f q)
-
-/-- Functoriality of {lean}`BC.map`. -/
-public def bcFunc {X Y : Type u} (f : Y ⟶ X) : FamSl.Obj X ⥤ FamSl.Obj Y where
-  obj := BC.Obj f
-  map := BC.map f
-
-/-- Identity law for {lean}`BC.map`. -/
-public theorem BC.map_id {X Y : Type u} (f : Y ⟶ X) :
-  ∀ (A : FamSl.Obj X), BC.map f (𝟙 A) = 𝟙 (BC.Obj f A) :=
-    CategoryTheory.Functor.map_id (bcFunc f)
-
-/-- Composition law for {lean}`BC.map`. -/
-public theorem BC.map_comp {X Y : Type u} (f : Y ⟶ X) {A B C : FamSl.Obj X} :
-  ∀ (g : A ⟶ B) (h : B ⟶ C), BC.map f (g ≫ h) = BC.map f g ≫ BC.map f h :=
-    CategoryTheory.Functor.map_comp (bcFunc f)
+public def bc {X Y : Type u} (f : Y ⟶ X) : FamSl.Obj X ⥤ FamSl.Obj Y where
+  obj A := A ∘ f
+  map g q := g (f q)
 
 /-- The object-map component of the dependent-sum functor across
 slices of {lean}`Type` induced by a morphism.
@@ -123,15 +100,14 @@ slices of {lean}`Type` induced by morphisms. -/
 @[expose]
 public def RA.Obj {X Y Z : Type u} (f : Y ⟶ X) (g : Y ⟶ Z) :
   FamSl.Obj X → FamSl.Obj Z :=
-    DP.Obj g ∘ BC.Obj f
+    DP.Obj g ∘ (bc f).obj
 
 /-- Dependent product following base change -- the morphism-map
 component of the right-adjoint component of a polynomial functor across
 slices of {lean}`Type` induced by morphisms. -/
 public def RA.map {X Y Z : Type u} (f : Y ⟶ X) (g : Y ⟶ Z) {A B : FamSl.Obj X} :
-  (A ⟶ B) → (RA.Obj f g A ⟶ RA.Obj f g B) :=
-    DP.map (X := Y) (Y := Z) (A := BC.Obj f A) (B := BC.Obj f B) g ∘
-    BC.map (X := X) (Y := Y) (A := A) (B := B) f
+    (A ⟶ B) → (RA.Obj f g A ⟶ RA.Obj f g B) :=
+  DP.map (X := Y) (Y := Z) (A := (bc f).obj A) (B := (bc f).obj B) g ∘ (bc f).map
 
 /-- Functoriality of {lean}`RA.map`. -/
 public def raFunc {X Y Z : Type u} (f : Y ⟶ X) (g : Y ⟶ Z) : FamSl.Obj X ⥤ FamSl.Obj Z where
@@ -288,15 +264,15 @@ slices of {lean}`Type` induced by a type family.
 -/
 @[expose]
 public def BC.Obj (X : Type u) (Y : FamSl.Obj.{u} X) :
-  FamSl.Obj.{u} X → FamSl.Obj.{u} (FamEl Y) :=
-    HomAdj.BC.Obj (X := X) (Y := FamEl Y) fe1
+    FamSl.Obj.{u} X → FamSl.Obj.{u} (FamEl Y) :=
+  (HomAdj.bc fe1).obj
 
 /-- The morphism-map component of the base-change functor across
 slices of {lean}`Type` induced by a morphism.
 -/
 public def BC.map {X : Type u} {Y : FamSl.Obj X} {A B : FamSl.Obj X} :
-  (A ⟶ B) → (BC.Obj X Y A ⟶ BC.Obj X Y B) :=
-    HomAdj.BC.map (X := X) (Y := FamEl Y) fe1
+    (A ⟶ B) → (BC.Obj X Y A ⟶ BC.Obj X Y B) :=
+  (HomAdj.bc fe1).map
 
 /-- Functoriality of {lean}`BC.map`. -/
 @[expose]
