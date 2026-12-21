@@ -16,7 +16,7 @@ Since mathlib's {lit}`CategoryTheory.Grothendieck` depends (unnecessarily) on
 
 universe u v u₂ v₂
 
-namespace GebLang.Constructive.Category.ConstructiveGrothendieck
+namespace GebLang.Category.ConstructiveGrothendieck
 
 open CategoryTheory
 open ConstructiveCat
@@ -69,4 +69,4 @@ theorem ext {X Y : Obj F} (f g : Hom F X Y) (eq_base : f.base = g.base)
   dsimp at eq_base
   cat_disch
 
-end GebLang.Constructive.Category.ConstructiveGrothendieck
+end GebLang.Category.ConstructiveGrothendieck

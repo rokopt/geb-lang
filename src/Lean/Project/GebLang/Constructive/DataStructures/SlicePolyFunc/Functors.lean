@@ -25,7 +25,7 @@ universe u
 namespace GebLang.Constructive.DataStructures.SlicePolyFunc.HomAdj
 
 open CategoryTheory
-open GebLang.Constructive.Category.ConstructiveCat
+open GebLang.Category.ConstructiveCat
 open GebLang.Constructive.Category.TypeFam
 
 /-- The object-map component of the base-change functor across
@@ -225,9 +225,9 @@ end GebLang.Constructive.DataStructures.SlicePolyFunc.HomAdj
 namespace GebLang.Constructive.DataStructures.SlicePolyFunc.FamAdj
 
 open CategoryTheory
+open GebLang.Category
 open GebLang.Constructive.Category
 open GebLang.Constructive.Category.TypeFam
-open GebLang.Constructive.Category
 open GebLang.Constructive.Category.ConstructiveFunctorCat
 open Sigma
 

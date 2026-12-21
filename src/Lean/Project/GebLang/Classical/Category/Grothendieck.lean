@@ -17,10 +17,10 @@ on {lean}`Classical.choice`).
 
 universe u v u₂ v₂
 
-namespace GebLang.Classical.Category.Grothendieck
+namespace GebLang.Classical.Category.GrothendieckIso
 
 open CategoryTheory
-open GebLang.Constructive.Category
+open GebLang.Category
 
 variable {C : Type u} [CCat : Category.{v, u} C]
 variable
@@ -31,12 +31,12 @@ variable
 /-- Isomorphism (in {lean}`Type`) of constructive and classical definitions
 of objects of Grothendieck constructions.
 -/
-public def grothendieckEquiv :
-  ConstructiveGrothendieck.Obj.{u, v, u₂, v₂} F ≃
+public def grothendieckIso :
+  ConstructiveGrothendieck.Obj.{u, v, u₂, v₂} F ≅
   CategoryTheory.Grothendieck.{u, v, u₂, v₂} F :=
     {
-      toFun G := ⟨ G.base, G.fiber ⟩
-      invFun G := ⟨ G.base, G.fiber ⟩
+      hom := ↾ (fun G ↦ ⟨ G.base, G.fiber ⟩)
+      inv := ↾ (fun G ↦ ⟨ G.base, G.fiber ⟩)
     }
 
-end GebLang.Classical.Category.Grothendieck
+end GebLang.Classical.Category.GrothendieckIso

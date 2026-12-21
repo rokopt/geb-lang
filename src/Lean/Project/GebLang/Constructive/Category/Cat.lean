@@ -19,7 +19,7 @@ open CategoryTheory
 
 universe u v
 
-namespace GebLang.Constructive.Category.ConstructiveCat
+namespace GebLang.Category.ConstructiveCat
 
 /-- Functor composition without {lean}`Classical.choice`. -/
 @[expose]
@@ -90,4 +90,4 @@ public instance constructiveCategory : LargeCategory.{max v u} Cat.{v, u} :=
     assoc := assoc
   }
 
-end GebLang.Constructive.Category.ConstructiveCat
+end GebLang.Category.ConstructiveCat

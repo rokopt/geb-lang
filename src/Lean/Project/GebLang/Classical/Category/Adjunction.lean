@@ -15,10 +15,11 @@ is isomorphic to mathlib's version (which depends unnecessarily
 on {lean}`Classical.choice`).
 -/
 
-namespace GebLang.Classical.Category.Adjunction
+namespace GebLang.Category
 
 open CategoryTheory
-open GebLang.Constructive.Category
+
+namespace AdjunctionIso
 
 variable {C : Type u₁} {D : Type u₂}
 variable {CCat : CategoryTheory.Category.{v₁, u₁} C}
@@ -28,12 +29,16 @@ variable (F : C ⥤ D) (G : D ⥤ C)
 /-- Isomorphism (in {lean}`Type`) of constructive and classical definitions
 of adjunctions.
 -/
-public def adjEquiv :
-  ConstructiveAdj.ConstructiveAdjunction.{u₁, u₂, v₁, v₂} F G ≃
+public def adjIso :
+  ConstructiveAdjunction.{u₁, u₂, v₁, v₂} F G ≅
   CategoryTheory.Adjunction.{v₁, v₂, u₁, u₂} F G :=
     {
-      toFun A := ⟨ A.unit , A.counit , A.left_triangle_components, A.right_triangle_components ⟩
-      invFun A := ⟨ A.unit , A.counit , A.left_triangle_components, A.right_triangle_components ⟩
+      hom :=
+        ↾ (fun A ↦ ⟨ A.unit , A.counit , A.left_triangle_components, A.right_triangle_components ⟩)
+      inv :=
+        ↾ (fun A ↦ ⟨ A.unit , A.counit , A.left_triangle_components, A.right_triangle_components ⟩)
     }
 
-end GebLang.Classical.Category.Adjunction
+end AdjunctionIso
+
+end GebLang.Category

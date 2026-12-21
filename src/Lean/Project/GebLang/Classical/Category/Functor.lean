@@ -17,7 +17,7 @@ unnecessarily on {lean}`Classical.choice`).
 
 universe u₁ u₂ v₁ v₂
 
-namespace GebLang.Classical.Category.FunctorCat
+namespace GebLang.Classical.Category.CatEq
 
 open CategoryTheory
 open GebLang.Constructive.Category
@@ -32,4 +32,4 @@ public theorem cat_eq :
   @CategoryTheory.Functor.category.{v₁, v₂, u₁, u₂} C CCat D DCat :=
     Eq.refl (@ConstructiveFunctorCat.constructiveCategory.{u₁, u₂, v₁, v₂} C D CCat DCat)
 
-end GebLang.Classical.Category.FunctorCat
+end GebLang.Classical.Category.CatEq

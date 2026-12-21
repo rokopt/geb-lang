@@ -15,7 +15,7 @@ polynomial functors.
 -/
 
 open CategoryTheory
-open GebLang.Constructive.Category.ConstructiveCat
+open GebLang.Category.ConstructiveCat
 
 universe u
 

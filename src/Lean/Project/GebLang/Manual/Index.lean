@@ -7,7 +7,7 @@ Index of Geb reference manual.
 
 namespace GebLang.Manual.Index
 
-open GebLang.Constructive.Category.ConstructiveAdj
+open GebLang.Category
 open GebLang.Constructive.DataStructures.SlicePolyFunc
 
 /-! #  Manual index
