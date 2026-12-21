@@ -26,7 +26,7 @@ namespace GebLang.Constructive.DataStructures.SlicePolyFunc.HomAdj
 
 open CategoryTheory
 open GebLang.Category.ConstructiveCat
-open GebLang.Constructive.Category.TypeFam
+open GebLang.Category.TypeFam
 
 /-- The object-map component of the base-change functor across
 slices of {lean}`Type` induced by a morphism.
@@ -226,8 +226,7 @@ namespace GebLang.Constructive.DataStructures.SlicePolyFunc.FamAdj
 
 open CategoryTheory
 open GebLang.Category
-open GebLang.Constructive.Category
-open GebLang.Constructive.Category.TypeFam
+open GebLang.Category.TypeFam
 open GebLang.Category.ConstructiveFunctorCat
 open Sigma
 

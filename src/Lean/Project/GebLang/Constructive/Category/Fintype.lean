@@ -10,15 +10,15 @@ public import GebLang.Constructive.Category.TypeFam
 
 /-! # Categories internal to {lit}`FinSet` (finite categories) -/
 
-open CategoryTheory
-
 /-! ## Inclusion of {lean}`FintypeCat.Skeleton.{0}` into {lean}`Type 0` -/
 
-namespace GebLang.Constructive.Category.SkelType
+namespace GebLang.Category
 
-open GebLang.Constructive.Category.TypeFam
+namespace SkelType
 
+open CategoryTheory
 open FintypeCat
+open TypeFam
 
 /-- {lean}`Fin` type of the cardinality of a {lean}`FintypeCat.Skeleton` object.
 This is the object-map component of an inclusion of {lean}`FintypeCat.Skeleton.{0}`
@@ -50,4 +50,6 @@ public def incl : Skeleton.{0} ⥤ Type 0 where
 @[expose]
 public def SlObj (X : Skeleton) : Type 1 := FamSl.Obj (SkelType.Obj X)
 
-end GebLang.Constructive.Category.SkelType
+end SkelType
+
+end GebLang.Category

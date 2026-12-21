@@ -13,11 +13,13 @@ public import Mathlib.CategoryTheory.Category.Basic
 Families of {lean}`Type`s indexed by individual {lean}`Type`s, as a category.
 -/
 
+namespace GebLang.Category
+
 open CategoryTheory
 
 universe u
 
-namespace GebLang.Constructive.Category.TypeFam.FamSl
+namespace TypeFam.FamSl
 
 /-- A slice object of {lean}`Type u` as a type family. -/
 @[expose]
@@ -64,4 +66,6 @@ public instance famSlCat (X : Type u) : LargeCategory.{u} (Obj X) where
   comp_id := comp_id
   assoc := assoc
 
-end GebLang.Constructive.Category.TypeFam.FamSl
+end TypeFam.FamSl
+
+end GebLang.Category

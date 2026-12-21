@@ -17,10 +17,11 @@ on {lean}`Classical.choice`).
 
 universe u v u₂ v₂
 
-namespace GebLang.Classical.Category.GrothendieckIso
+namespace GebLang.Category
 
 open CategoryTheory
-open GebLang.Category
+
+namespace GrothendieckIso
 
 variable {C : Type u} [CCat : Category.{v, u} C]
 variable
@@ -39,4 +40,6 @@ public def grothendieckIso :
       inv := ↾ (fun G ↦ ⟨ G.base, G.fiber ⟩)
     }
 
-end GebLang.Classical.Category.GrothendieckIso
+end GrothendieckIso
+
+end GebLang.Category

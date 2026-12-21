@@ -18,7 +18,7 @@ universe u₁ u₂ v₁ v₂
 
 namespace GebLang.Category
 
-open GebLang.Category.ConstructiveFunctorComp
+open ConstructiveFunctorComp
 open CategoryTheory
 
 variable {C : Type u₁} {D : Type u₂}

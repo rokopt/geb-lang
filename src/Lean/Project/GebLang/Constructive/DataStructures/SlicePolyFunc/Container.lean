@@ -23,9 +23,9 @@ universe u
 
 namespace GebLang.Constructive.DataStructures.SlicePolyFunc.HomSPF
 
-open GebLang.Constructive.Category
-open GebLang.Constructive.Category.TypeFam
-open GebLang.Constructive.Category.SkelType
+open GebLang.Category
+open GebLang.Category.TypeFam
+open GebLang.Category.SkelType
 open FintypeCat
 
 /-- Container for a polynomial functor internal to {lean}`FintypeCat.Skeleton`,
@@ -110,8 +110,8 @@ end GebLang.Constructive.DataStructures.SlicePolyFunc.HomSPF
 
 namespace GebLang.Constructive.DataStructures.SlicePolyFunc.FamSPF
 
-open GebLang.Constructive.Category
-open GebLang.Constructive.Category.TypeFam
+open GebLang.Category
+open GebLang.Category.TypeFam
 open FintypeCat
 
 /-- Container for a polynomial functor internal to {lean}`FintypeCat.Skeleton`,
