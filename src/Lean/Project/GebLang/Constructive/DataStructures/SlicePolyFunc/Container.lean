@@ -53,7 +53,7 @@ public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z 
     ((d : SkelType.Obj C.dir) → ULift.down (C.dprod (ULift.up d)) = s →
       A (ULift.down <| C.bc (ULift.up d)))
         :=
-  HomAdj.PF.obj_eq
+  HomAdj.obj_eq
     (W := SkelType.Obj W) (X := SkelType.Obj C.dir)
     (Y := SkelType.Obj C.shape) (Z := SkelType.Obj Z)
     (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)
@@ -61,7 +61,7 @@ public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z 
 
 /-- Curried form of {lean}`Obj`. -/
 public def Cobj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.SlObj Z :=
-  HomAdj.PF.Cobj
+  HomAdj.Cobj
     (W := SkelType.Obj W) (X := SkelType.Obj C.dir)
     (Y := SkelType.Obj C.shape) (Z := SkelType.Obj Z)
     (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)
@@ -118,15 +118,15 @@ public structure Cont (W Z : Skeleton.{0}) : Type 0 where
 slices of {lean}`Type` over {lean}`Fin` types. -/
 @[expose]
 public def Obj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.SlObj Z :=
-  FamAdj.PF.Obj
+  (FamAdj.pf
     (W := SkelType.Obj W) (Z := SkelType.Obj Z)
-    (SkelType.Obj ∘ C.shape) (fun s ↦ SkelType.Obj ∘ C.dir s.1 s.2)
+    (SkelType.Obj ∘ C.shape) (fun s ↦ SkelType.Obj ∘ C.dir s.1 s.2)).obj
 
 /-- Explicit form of {lean}`Obj`, for documentation and rewriting. -/
 public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z : SkelType.Obj Z) :
   Obj C A z =
     Σ s : SkelType.Obj (C.shape z), (w : SkelType.Obj W) → SkelType.Obj (C.dir z s w) → A w :=
-  FamAdj.PF.obj_eq
+  FamAdj.obj_eq
     (W := SkelType.Obj W) (Z := SkelType.Obj Z)
     (SkelType.Obj ∘ C.shape) (fun s ↦ SkelType.Obj ∘ C.dir s.1 s.2)
     A z
@@ -135,9 +135,9 @@ public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z 
 slices of {lean}`Type` over {lean}`Fin` types. -/
 public def hom {W Z : Skeleton} (C : Cont W Z)
   {A B : SkelType.SlObj W} : FamSl.Hom A B → FamSl.Hom (Obj C A) (Obj C B) :=
-    FamAdj.PF.map
+    (FamAdj.pf
       (W := SkelType.Obj W) (Z := SkelType.Obj Z)
-      (SkelType.Obj ∘ C.shape) (fun s ↦ SkelType.Obj ∘ C.dir s.1 s.2)
+      (SkelType.Obj ∘ C.shape) (fun s ↦ SkelType.Obj ∘ C.dir s.1 s.2)).map
 
 /-- The least fixpoint, or object component of the initial algebra, of a polynomial
 endofunctor on a slice of {lean}`Type 0` over a finite type. -/

@@ -62,14 +62,14 @@ public def pf {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z) :
   fcomp (ra f g) (ds h)
 
 /-- Explicit form of {lean}`(pf f g h).obj`, for documentation and rewriting. -/
-public theorem PF.obj_eq {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+public theorem obj_eq {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) (z : Z) :
         (pf f g h).obj A z =
         Σ s : { s' : Y // h s' = z }, ((d : X) → g d = s → A (f d)) :=
   rfl
 
 /-- Curried form of {lean}`(pf f g h).obj`. -/
-public structure PF.Cobj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+public structure Cobj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) (z : Z) : Type u where
   /-- A choice of shape. -/
   pfs : Y
@@ -79,21 +79,21 @@ public structure PF.Cobj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y �
   pfd : (d : X) → (dir_prop : g d = pfs) → A (f d)
 
 /-- Curry {lean}`(pf f g h).obj`. -/
-public def PF.curryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
-  (A : FamSl.Obj W) : FamSl.Hom ((pf f g h).obj A) (PF.Cobj f g h A) :=
+public def curryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+  (A : FamSl.Obj W) : FamSl.Hom ((pf f g h).obj A) (Cobj f g h A) :=
     fun _ el ↦ { pfs := el.1.val , pfs_prop := el.1.property , pfd := el.2 }
 
 /-- Uncurry {lean}`(pf f g h).obj`. -/
-public def PF.uncurryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
-    (A : FamSl.Obj W) : FamSl.Hom (X := Z) (PF.Cobj f g h A) ((pf f g h).obj A) :=
+public def uncurryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+    (A : FamSl.Obj W) : FamSl.Hom (X := Z) (Cobj f g h A) ((pf f g h).obj A) :=
   fun _ el ↦ ⟨ ⟨ el.pfs, el.pfs_prop ⟩ , el.pfd ⟩
 
-/-- {lean}`(pf f g h).obj` and {lean}`PF.Cobj` are isomorphic. -/
-public def PF.curryObjIso {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
-    (A : FamSl.Obj W) : Iso (C := FamSl.Obj Z) ((pf f g h).obj A) (PF.Cobj f g h A) :=
+/-- {lean}`(pf f g h).obj` and {lean}`Cobj` are isomorphic. -/
+public def curryObjIso {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+    (A : FamSl.Obj W) : Iso (C := FamSl.Obj Z) ((pf f g h).obj A) (Cobj f g h A) :=
   {
-    hom := PF.curryObj f g h A
-    inv := PF.uncurryObj f g h A
+    hom := curryObj f g h A
+    inv := uncurryObj f g h A
   }
 
 end HomAdj
@@ -163,44 +163,17 @@ public def raIsodpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
     }
 
 /-- Dependent sum following dependent product following base change --
-the object-map component of the polynomial functor across slices of {lean}`Type`
-induced by type families. -/
+the polynomial functor across slices of {lean}`Type` induced by type families. -/
 @[expose]
-public def PF.Obj {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W) :
-  FamSl.Obj W → FamSl.Obj Z :=
-    (ds Z T1).obj ∘ (ra E_T).obj
+public def pf {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W) :
+    FamSl.Obj W ⥤ FamSl.Obj Z :=
+  fcomp (ra E_T) (ds Z T1)
 
-/-- Dependent sum following dependent product following base change --
-the morphism-map component of the polynomial functor across slices of {lean}`Type`
-induced by type families. -/
-public def PF.map {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
-  {A B : FamSl.Obj W} : (A ⟶ B) → (PF.Obj T1 E_T A ⟶ PF.Obj T1 E_T B) :=
-    (ds Z T1).map ∘ (ra E_T).map
-
-/-- Functoriality of {lean}`PF.map`. -/
-public def pfFunc {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W) :
-  FamSl.Obj W ⥤ FamSl.Obj Z where
-    obj := PF.Obj T1 E_T
-    map := PF.map T1 E_T
-
-/-- Identity law for {lean}`PF.map`. -/
-public theorem PF.map_id {W Z : Type u} {T1 : FamSl.Obj Z} (E_T : FamEl T1 → FamSl.Obj.{u} W) :
-  ∀ (A : FamSl.Obj W), PF.map T1 E_T (𝟙 A) = 𝟙 (PF.Obj T1 E_T A) :=
-    CategoryTheory.Functor.map_id (pfFunc T1 E_T)
-
-/-- Composition law for {lean}`PF.map`. -/
-public theorem PF.map_comp {W Z : Type u} {T1 : FamSl.Obj Z} {E_T : FamEl T1 → FamSl.Obj.{u} W}
-  {A B C : FamSl.Obj W} :
-    ∀ (g : A ⟶ B) (h : B ⟶ C),
-      PF.map T1 E_T (g ≫ h) = PF.map T1 E_T g ≫ PF.map T1 E_T h :=
-        CategoryTheory.Functor.map_comp (pfFunc T1 E_T)
-
-/-- Explicit form of {lean}`PF.Obj`, for documentation and rewriting. -/
-public theorem PF.obj_eq {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
-  (A : FamSl.Obj W) (z : Z) :
-    PF.Obj (W := W) (Z := Z) T1 E_T A z =
-    Σ s : T1 z, (w : W) → E_T ⟨ z, s ⟩ w → A w :=
-      rfl
+/-- Explicit form of {lean}`pf`, for documentation and rewriting. -/
+public theorem obj_eq {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
+    (A : FamSl.Obj W) (z : Z) :
+        (pf T1 E_T).obj A z = (Σ s : T1 z, (w : W) → E_T ⟨ z, s ⟩ w → A w) :=
+  rfl
 
 end FamAdj
 
