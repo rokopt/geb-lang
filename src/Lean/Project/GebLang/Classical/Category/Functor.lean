@@ -21,6 +21,8 @@ open CategoryTheory
 
 namespace FunctorCatEq
 
+open ConstructiveFunctorCat
+
 universe u₁ u₂ v₁ v₂
 
 variable {C : Type u₁} {D : Type u₂}
@@ -29,9 +31,9 @@ variable {CCat : Category.{v₁, u₁} C} {DCat : Category.{v₂, u₂} D}
 /-- Definitional equality of constructive and classical category instances
 for functor categories. -/
 public theorem functor_cat_eq :
-  @ConstructiveFunctorCat.constructiveCat.{u₁, u₂, v₁, v₂} C D CCat DCat =
+  @constructiveFunctorCat.{u₁, u₂, v₁, v₂} C D CCat DCat =
   @CategoryTheory.Functor.category.{v₁, v₂, u₁, u₂} C CCat D DCat :=
-    Eq.refl (@ConstructiveFunctorCat.constructiveCat.{u₁, u₂, v₁, v₂} C D CCat DCat)
+    Eq.refl (@constructiveFunctorCat.{u₁, u₂, v₁, v₂} C D CCat DCat)
 
 end FunctorCatEq
 
