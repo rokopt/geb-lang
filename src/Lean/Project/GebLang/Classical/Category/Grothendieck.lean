@@ -15,13 +15,13 @@ is isomorphic to mathlib's version (which depends unnecessarily
 on {lean}`Classical.choice`).
 -/
 
-universe u v u₂ v₂
-
 namespace GebLang.Category
 
 open CategoryTheory
 
 namespace GrothendieckIso
+
+universe u v u₂ v₂
 
 variable {C : Type u} [CCat : Category.{v, u} C]
 variable

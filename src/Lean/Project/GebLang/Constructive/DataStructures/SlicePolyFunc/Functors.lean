@@ -262,13 +262,13 @@ public def famElSwapInv {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
     }
 
 /-- {lean}`famElSwap` as a morphism in the category of categories. -/
-public def famElSwapIsoHom {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
+def famElSwapIsoHom {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
   Cat.of (FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x))) ⟶
   Cat.of (FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x))) :=
     Functor.toCatHom <| famElSwap E
 
 /-- {lean}`famElSwapInv` as a morphism in the category of categories. -/
-public def famElSwapIsoInv {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
+def famElSwapIsoInv {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
   Cat.of (FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x))) ⟶
   Cat.of (FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x))) :=
     Functor.toCatHom <| famElSwapInv E

@@ -15,13 +15,13 @@ functor categories is definitionally equal to mathlib's version (which depends
 unnecessarily on {lean}`Classical.choice`).
 -/
 
-universe u₁ u₂ v₁ v₂
-
 namespace GebLang.Category
 
 open CategoryTheory
 
 namespace FunctorCatEq
+
+universe u₁ u₂ v₁ v₂
 
 variable {C : Type u₁} {D : Type u₂}
 variable {CCat : Category.{v₁, u₁} C} {DCat : Category.{v₂, u₂} D}

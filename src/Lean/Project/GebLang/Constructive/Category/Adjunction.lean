@@ -14,9 +14,9 @@ Since mathlib's {lit}`CategoryTheory.Adjunction` depends (unnecessarily) on
 {lean}`Classical.choice`, we implement an isomorphic constructive version.
 -/
 
-universe u₁ u₂ v₁ v₂
-
 namespace GebLang.Category
+
+universe u₁ u₂ v₁ v₂
 
 open ConstructiveFunctorComp
 open CategoryTheory
