@@ -44,10 +44,7 @@ public structure Cont (W Z : Skeleton.{0}) : Type 0 where
 slices of {lean}`Type` over {lean}`Fin` types. -/
 @[expose]
 public def Obj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.SlObj Z :=
-  HomAdj.PF.Obj
-    (W := SkelType.Obj W) (X := SkelType.Obj C.dir)
-    (Y := SkelType.Obj C.shape) (Z := SkelType.Obj Z)
-    (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)
+  (HomAdj.pf (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)).obj
 
 /-- Explicit form of {lean}`Obj`, for documentation and rewriting. -/
 public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z : Fin Z.len) :
@@ -73,10 +70,7 @@ public def Cobj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.
 slices of {lean}`Type` over {lean}`Fin` types. -/
 public def hom {W Z : Skeleton} (C : Cont W Z)
   {A B : SkelType.SlObj W} : FamSl.Hom A B → FamSl.Hom (Obj C A) (Obj C B) :=
-    HomAdj.PF.map
-      (W := SkelType.Obj W) (X := SkelType.Obj C.dir)
-      (Y := SkelType.Obj C.shape) (Z := SkelType.Obj Z)
-    ( SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)
+    (HomAdj.pf (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)).map
 
 /-- The least fixpoint, or object component of the initial algebra, of a polynomial
 endofunctor on a slice of {lean}`Type 0` over a finite type. -/
