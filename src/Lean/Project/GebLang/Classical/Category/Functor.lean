@@ -20,7 +20,7 @@ universe u₁ u₂ v₁ v₂
 namespace GebLang.Category.FunctorCatEq
 
 open CategoryTheory
-open GebLang.Constructive.Category
+open GebLang.Category
 
 variable {C : Type u₁} {D : Type u₂}
 variable {CCat : Category.{v₁, u₁} C} {DCat : Category.{v₂, u₂} D}

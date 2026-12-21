@@ -228,7 +228,7 @@ open CategoryTheory
 open GebLang.Category
 open GebLang.Constructive.Category
 open GebLang.Constructive.Category.TypeFam
-open GebLang.Constructive.Category.ConstructiveFunctorCat
+open GebLang.Category.ConstructiveFunctorCat
 open Sigma
 
 /-- Shorthand for spelled-out {lit}`Σ` -- the category of elements of
@@ -415,12 +415,12 @@ public theorem RA.map_comp {X Z : Type u} {E : Z → FamSl.Obj.{u} X} {A B C : F
 {lean}`FamSl.Obj` categories given by {lean}`famElSwap`). -/
 @[expose]
 public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj Z :=
-  ConstructiveCat.fcomp
+  ConstructiveFunctor.comp
     (C := Cat.of (FamSl.Obj X))
     (D := Cat.of (FamSl.Obj (FamEl fun x ↦ (z : Z) × E z x)))
     (E := Cat.of (FamSl.Obj Z))
     (bcFunc X (fun x ↦ Σ z : Z, E z x))
-  <| ConstructiveCat.fcomp
+  <| ConstructiveFunctor.comp
     (C := Cat.of (FamSl.Obj (FamEl fun x ↦ (z : Z) × E z x)))
     (D := Cat.of (FamSl.Obj (FamEl fun z ↦ (x : X) × E z x)))
     (famElSwap E)

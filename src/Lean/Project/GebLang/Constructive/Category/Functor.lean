@@ -20,7 +20,7 @@ open CategoryTheory
 
 universe u₁ u₂ v₁ v₂
 
-namespace GebLang.Constructive.Category.ConstructiveFunctorCat
+namespace GebLang.Category.ConstructiveFunctorCat
 
 variable {C : Type u₁} {D : Type u₂}
 variable {CCat : Category.{v₁, u₁} C} {DCat : Category.{v₂, u₂} D}
@@ -76,4 +76,4 @@ public instance constructiveCat : Category.{max u₁ v₂} (C ⥤ D) where
   comp_id := comp_id
   assoc := assoc
 
-end GebLang.Constructive.Category.ConstructiveFunctorCat
+end GebLang.Category.ConstructiveFunctorCat

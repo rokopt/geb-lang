@@ -18,7 +18,7 @@ universe u₁ u₂ v₁ v₂
 
 namespace GebLang.Category
 
-open ConstructiveCat
+open GebLang.Category.ConstructiveFunctor
 open CategoryTheory
 
 variable {C : Type u₁} {D : Type u₂}
@@ -31,9 +31,9 @@ mathlib's but uses constructive functor composition rather
 than Lean's composition which depends on {lean}`Classical.choice`. -/
 public structure ConstructiveAdjunction (F : C ⥤ D) (G : D ⥤ C) where
   /-- Unit natural transformation -/
-  unit : 𝟭 C ⟶ fcomp F G
+  unit : 𝟭 C ⟶ comp F G
   /-- Counit natural transformation -/
-  counit : fcomp G F ⟶ 𝟭 D
+  counit : comp G F ⟶ 𝟭 D
   /-- Componentwise identity of composition of counit after unit with
   identity natural transformation -/
   left_triangle_components (X : C) :
