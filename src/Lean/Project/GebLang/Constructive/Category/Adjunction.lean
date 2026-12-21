@@ -27,7 +27,7 @@ variable {DCat : CategoryTheory.Category.{v₂, u₂} D}
 variable (F : C ⥤ D) (G : D ⥤ C)
 
 /-- A definition of adjunction which is practically equal to
-mathlib's but uses contructive functor composition rather
+mathlib's but uses constructive functor composition rather
 than Lean's composition which depends on {lean}`Classical.choice`. -/
 public structure ConstructiveAdjunction (F : C ⥤ D) (G : D ⥤ C) where
   /-- Unit natural transformation -/
