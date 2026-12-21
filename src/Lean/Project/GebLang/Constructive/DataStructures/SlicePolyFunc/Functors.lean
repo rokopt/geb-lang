@@ -6,7 +6,6 @@ Authors: Terence Rokop
 module
 
 import Mathlib.Tactic.SetLike
-public import GebLang.Constructive.Category.Cat
 public import GebLang.Constructive.Category.Functor
 public import GebLang.Constructive.Category.TypeFam
 
@@ -104,59 +103,7 @@ end HomAdj
 namespace FamAdj
 
 open GebLang.Category.ConstructiveFunctorCat
-open Sigma
-
-/-- Shorthand for spelled-out {lit}`Σ` -- the category of elements of
-a type family viewed as a presheaf over the underlying type viewed as
-a discrete category. -/
-@[expose]
-public def FamEl {X : Type u} : FamSl.Obj.{u} X → Type u := Sigma
-
-/-- First projection of {lean}`FamEl`. -/
-public def fe1 {X : Type u} {Y : FamSl.Obj.{u} X} : FamEl Y ⟶ X := TypeCat.ofHom fst
-
-/-- Swap between representations of a parameterized {lean}`FamSl.Obj` as
-a {lean}`FamSl.Obj` of a dependent-sum type. -/
-@[expose]
-public def famElSwap {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
-  FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x)) ⥤
-  FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x)) :=
-    {
-      obj := fun e f ↦ e ⟨ f.2.1 , f.1 , f.2.2 ⟩
-      map := fun e f ↦ e ⟨ f.2.1 , f.1 , f.2.2 ⟩
-    }
-
-/-- Invert {lean}`famElSwap`. -/
-@[expose]
-public def famElSwapInv {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
-  FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x)) ⥤
-  FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x)) :=
-    {
-      obj := fun e f ↦ e ⟨ f.2.1 , f.1 , f.2.2 ⟩
-      map := fun e f ↦ e ⟨ f.2.1 , f.1 , f.2.2 ⟩
-    }
-
-/-- {lean}`famElSwap` as a morphism in the category of categories. -/
-def famElSwapIsoHom {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
-  Cat.of (FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x))) ⟶
-  Cat.of (FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x))) :=
-    Functor.toCatHom <| famElSwap E
-
-/-- {lean}`famElSwapInv` as a morphism in the category of categories. -/
-def famElSwapIsoInv {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
-  Cat.of (FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x))) ⟶
-  Cat.of (FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x))) :=
-    Functor.toCatHom <| famElSwapInv E
-
-/-- {lean}`famElSwap` and {lean}`famElSwapInv` form an isomorphism in {lean}`Cat`. -/
-public def famElSwapIso {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
-  @CategoryTheory.Iso Cat constructiveCat
-    (Cat.of (FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x))))
-    (Cat.of (FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x)))) :=
-    {
-      hom := famElSwapIsoHom E
-      inv := famElSwapIsoInv E
-    }
+open GebLang.Category.TypeFam.FamSl.FamElCat
 
 /-- The object-map component of the base-change functor across
 slices of {lean}`Type` induced by a type family.
