@@ -14,9 +14,10 @@ public import GebLang.Constructive.Category.TypeFam
 
 namespace GebLang.Category
 
+open CategoryTheory
+
 namespace SkelType
 
-open CategoryTheory
 open FintypeCat
 open TypeFam
 

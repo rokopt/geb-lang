@@ -16,11 +16,11 @@ transformations as morphisms) depends (unnecessarily) on {lean}`Classical.choice
 we implement a definitionally-equal constructive version.
 -/
 
+namespace GebLang.Category.ConstructiveFunctorCat
+
 open CategoryTheory
 
 universe u₁ u₂ v₁ v₂
-
-namespace GebLang.Category.ConstructiveFunctorCat
 
 variable {C : Type u₁} {D : Type u₂}
 variable {CCat : Category.{v₁, u₁} C} {DCat : Category.{v₂, u₂} D}

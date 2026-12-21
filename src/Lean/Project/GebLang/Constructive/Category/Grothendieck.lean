@@ -14,9 +14,9 @@ Since mathlib's {lit}`CategoryTheory.Grothendieck` depends (unnecessarily) on
 {lean}`Classical.choice`, we implement a definitionally-equal constructive version.
 -/
 
-universe u v u₂ v₂
-
 namespace GebLang.Category.ConstructiveGrothendieck
+
+universe u v u₂ v₂
 
 open CategoryTheory
 open ConstructiveCat

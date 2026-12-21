@@ -22,7 +22,7 @@ universe u
 
 /-! ## Base change and adjoints induced by {lean}`Type` morphisms -/
 
-namespace GebLang.Constructive.DataStructures.SlicePolyFunc.HomAdj
+namespace GebLang.DataStructures.SlicePolyFunc.HomAdj
 
 open CategoryTheory
 open GebLang.Category.ConstructiveCat
@@ -218,11 +218,11 @@ public def PF.curryObjIso {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y 
       inv := PF.uncurryObj f g h A
     }
 
-end GebLang.Constructive.DataStructures.SlicePolyFunc.HomAdj
+end GebLang.DataStructures.SlicePolyFunc.HomAdj
 
 /-! ## Base change and adjoints induced by {lean}`Type` families -/
 
-namespace GebLang.Constructive.DataStructures.SlicePolyFunc.FamAdj
+namespace GebLang.DataStructures.SlicePolyFunc.FamAdj
 
 open CategoryTheory
 open GebLang.Category
@@ -482,4 +482,4 @@ public theorem PF.obj_eq {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → F
     Σ s : T1 z, (w : W) → E_T ⟨ z, s ⟩ w → A w :=
       rfl
 
-end GebLang.Constructive.DataStructures.SlicePolyFunc.FamAdj
+end GebLang.DataStructures.SlicePolyFunc.FamAdj

@@ -9,7 +9,7 @@ Title page of Geb reference manual.
 
 namespace GebLang.Manual.TitlePage
 
-open GebLang.Constructive.DataStructures.SlicePolyFunc
+open GebLang.DataStructures.SlicePolyFunc
 
 /-!
 ## 1. Data structures

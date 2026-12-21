@@ -21,7 +21,7 @@ universe u
 
 /-! ## Finitary slice polynomial functors as containers -/
 
-namespace GebLang.Constructive.DataStructures.SlicePolyFunc.HomSPF
+namespace GebLang.DataStructures.SlicePolyFunc.HomSPF
 
 open GebLang.Category
 open GebLang.Category.TypeFam
@@ -106,9 +106,9 @@ public def fOut {W : Skeleton.{0}} {C : Cont W W} :
     fun w el ↦ match el with
       | Fix.mk w s shape_prop cf => ⟨ ⟨ s , shape_prop ⟩ , cf ⟩
 
-end GebLang.Constructive.DataStructures.SlicePolyFunc.HomSPF
+end GebLang.DataStructures.SlicePolyFunc.HomSPF
 
-namespace GebLang.Constructive.DataStructures.SlicePolyFunc.FamSPF
+namespace GebLang.DataStructures.SlicePolyFunc.FamSPF
 
 open GebLang.Category
 open GebLang.Category.TypeFam
@@ -169,4 +169,4 @@ public def fOut {W : Skeleton.{0}} {C : Cont W W} :
   FamSl.Hom (X := SkelType.Obj W) (Fix W C) (Obj C (Fix W C)) :=
     fun w el ↦ match el with | Fix.mk w s cf => ⟨ s, cf ⟩
 
-end GebLang.Constructive.DataStructures.SlicePolyFunc.FamSPF
+end GebLang.DataStructures.SlicePolyFunc.FamSPF
