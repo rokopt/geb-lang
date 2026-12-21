@@ -110,103 +110,26 @@ open GebLang.Category.TypeFam.FamSl.FamElCat
 public def bc (X : Type u) (Y : FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj (FamEl Y) :=
   HomAdj.bc (fe1 (X := X) (Y := Y))
 
-/-- The object-map component of the dependent-sum functor across
-slices of {lean}`Type` induced by a morphism.
--/
+/-- The dependent-sum functor across slices of {lean}`Type` induced by a type family. -/
 @[expose]
-public def DS.Obj (Y : Type u) (X : FamSl.Obj.{u} Y) : FamSl.Obj (FamEl X) → FamSl.Obj Y :=
-  fun A y ↦ Σ x : X y, A ⟨ y , x ⟩
+public def ds (Y : Type u) (X : FamSl.Obj Y) : FamSl.Obj (FamEl X) ⥤ FamSl.Obj Y where
+  obj A y := Σ x : X y, A ⟨ y , x ⟩
+  map g y a := ⟨ a.1 , g ⟨ y, a.1 ⟩ a.2 ⟩
 
-/-- The morphism-map component of the dependent-sum functor across
-slices of {lean}`Type` induced by a morphism.
--/
-public def DS.map {Y : Type u} {X : FamSl.Obj.{u} Y} {A B : FamSl.Obj (FamEl X)} :
-  (A ⟶ B) → (DS.Obj Y X A ⟶ DS.Obj Y X B) :=
-    fun g y a ↦ ⟨ a.1 , g ⟨ y, a.1 ⟩ a.2 ⟩
-
-/-- Functoriality of {lean}`DS.map`. -/
-public def dsFunc (Y : Type u) (X : FamSl.Obj Y) : FamSl.Obj (FamEl X) ⥤ FamSl.Obj Y where
-  obj := DS.Obj Y X
-  map := DS.map (Y := Y) (X := X)
-
-/-- Identity law for {lean}`DS.map`. -/
-public theorem DS.map_id (Y : Type u) (X : FamSl.Obj.{u} Y) :
-  ∀ (A : FamSl.Obj (FamEl X)), DS.map (X := X) (Y := Y) (𝟙 A) = 𝟙 (DS.Obj Y X A) :=
-    CategoryTheory.Functor.map_id (dsFunc Y X)
-
-/-- Composition law for {lean}`DS.map`. -/
-public theorem DS.map_comp {Y : Type u} {X : FamSl.Obj.{u} Y} {A B C : FamSl.Obj (FamEl X)} :
-  ∀ (g : A ⟶ B) (h : B ⟶ C),
-    DS.map (X := X) (Y := Y) (g ≫ h) = DS.map g ≫ DS.map h :=
-      CategoryTheory.Functor.map_comp (dsFunc Y X)
-
-/-- The object-map component of the dependent-product functor across
-slices of {lean}`Type u` induced by a morphism.
--/
+/-- The dependent-product functor across slices of {lean}`Type` induced by a type family. -/
 @[expose]
-public def DP.Obj (Y : Type u) (X : FamSl.Obj.{u} Y) : FamSl.Obj (FamEl X) → FamSl.Obj Y :=
-  fun A y ↦ (x : X y) → A ⟨ y, x ⟩
+public def dp (Y : Type u) (X : FamSl.Obj Y) : FamSl.Obj (FamEl X) ⥤ FamSl.Obj Y where
+  obj A y := (x : X y) → A ⟨ y, x ⟩
+  map g y a x := g ⟨ y, x ⟩ (a x)
 
-/-- The morphism-map component of the dependent-product functor across
-slices of {lean}`Type` induced by a morphism.
--/
+/-- Dependent product following base change -- the right-adjoint component of a
+polynomial functor across slices of {lean}`Type` induced by type families. -/
 @[expose]
-public def DP.map {Y : Type u} {X : FamSl.Obj.{u} Y} {A B : FamSl.Obj (FamEl X)} :
-  (A ⟶ B) → (DP.Obj Y X A ⟶ DP.Obj Y X B) :=
-    fun g y a x ↦ g ⟨ y, x ⟩ (a x)
+public def ra {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj Z where
+  obj A z := (x : X) → E z x → A x
+  map f _ a x := f x ∘ a x
 
-/-- Functoriality of {lean}`DP.map`. -/
-@[expose]
-public def dpFunc (Y : Type u) (X : FamSl.Obj Y) : FamSl.Obj (FamEl X) ⥤ FamSl.Obj Y where
-  obj := DP.Obj Y X
-  map := DP.map (Y := Y) (X := X)
-
-/-- Identity law for {lean}`DP.map`. -/
-public theorem DP.map_id (Y : Type u) (X : FamSl.Obj.{u} Y) :
-  ∀ (A : FamSl.Obj (FamEl X)), DP.map (X := X) (Y := Y) (𝟙 A) = 𝟙 (DP.Obj Y X A) :=
-    CategoryTheory.Functor.map_id (dpFunc Y X)
-
-/-- Composition law for {lean}`DP.map`. -/
-public theorem DP.map_comp {Y : Type u} {X : FamSl.Obj.{u} Y} {A B C : FamSl.Obj (FamEl X)} :
-  ∀ (g : A ⟶ B) (h : B ⟶ C),
-    DP.map (X := X) (Y := Y) (g ≫ h) = DP.map g ≫ DP.map h :=
-      CategoryTheory.Functor.map_comp (dpFunc Y X)
-
-/-- Dependent product following base change -- the object-map
-component of the right-adjoint component of a polynomial functor across
-slices of {lean}`Type` induced by type families. -/
-@[expose]
-public def RA.Obj {X Z : Type u} (E : Z → FamSl.Obj X) :
-  FamSl.Obj X → FamSl.Obj Z :=
-    fun A z ↦ (x : X) → E z x → A x
-
-/-- Dependent product following base change -- the morphism-map
-component of the right-adjoint component of a polynomial functor across
-slices of {lean}`Type` induced by type families. -/
-@[expose]
-public def RA.map {X Z : Type u} (E : Z → FamSl.Obj X)
-  {A B : FamSl.Obj X} :
-    (A ⟶ B) → (RA.Obj E A ⟶ RA.Obj E B) :=
-      fun f _ a x ↦ f x ∘ a x
-
-/-- Functoriality of {lean}`RA.map`. -/
-@[expose]
-public def raFunc {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj Z where
-  obj := RA.Obj E
-  map := RA.map E
-
-/-- Identity law for {lean}`RA.map`. -/
-public theorem RA.map_id {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
-  ∀ (A : FamSl.Obj X), RA.map E (𝟙 A) = 𝟙 (RA.Obj E A) :=
-    CategoryTheory.Functor.map_id (raFunc E)
-
-/-- Composition law for {lean}`RA.map`. -/
-public theorem RA.map_comp {X Z : Type u} {E : Z → FamSl.Obj.{u} X} {A B C : FamSl.Obj X} :
-  ∀ (g : A ⟶ B) (h : B ⟶ C),
-    RA.map E (g ≫ h) = RA.map E g ≫ RA.map E h :=
-      CategoryTheory.Functor.map_comp (raFunc E)
-
-/-- Compose {lean}`dpFunc` and {lean}`bc` (connected by an isomorphism of
+/-- Compose {lean}`dp` and {lean}`bc` (connected by an isomorphism of
 {lean}`FamSl.Obj` categories given by {lean}`famElSwap`). -/
 @[expose]
 public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj Z :=
@@ -218,15 +141,16 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ Fam
   <| fcomp
     (C := Cat.of (FamSl.Obj (FamEl fun x ↦ (z : Z) × E z x)))
     (D := Cat.of (FamSl.Obj (FamEl fun z ↦ (x : X) × E z x)))
+    (E := Cat.of (FamSl.Obj Z))
     (famElSwap E)
-    (dpFunc Z (fun z ↦ Σ x : X, E z x))
+    (dp Z (fun z ↦ Σ x : X, E z x))
 
-/-- {lean}`raFunc` is (naturally isomorphic to) a composite of
-{lean}`dpFunc` and {lean}`bc` (connected by an isomorphism of
+/-- {lean}`ra` is (naturally isomorphic to) a composite of
+{lean}`dp` and {lean}`bc` (connected by an isomorphism of
 {lean}`FamSl.Obj` categories given by {lean}`famElSwap`). -/
 public def raIsodpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
   @CategoryTheory.Iso (FamSl.Obj X ⥤ FamSl.Obj Z) constructiveFunctorCat
-    (raFunc (X := X) (Z := Z) E) (dpCompBC (X := X) (Z := Z) E) :=
+    (ra (X := X) (Z := Z) E) (dpCompBC (X := X) (Z := Z) E) :=
     {
       hom := {
         app A z f e := f e.1 e.2
@@ -244,14 +168,14 @@ induced by type families. -/
 @[expose]
 public def PF.Obj {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W) :
   FamSl.Obj W → FamSl.Obj Z :=
-    DS.Obj Z T1 ∘ RA.Obj E_T
+    (ds Z T1).obj ∘ (ra E_T).obj
 
 /-- Dependent sum following dependent product following base change --
 the morphism-map component of the polynomial functor across slices of {lean}`Type`
 induced by type families. -/
 public def PF.map {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
   {A B : FamSl.Obj W} : (A ⟶ B) → (PF.Obj T1 E_T A ⟶ PF.Obj T1 E_T B) :=
-    DS.map (Y := Z) (X := T1) ∘ RA.map (X := W) (Z := FamEl T1) E_T
+    (ds Z T1).map ∘ (ra E_T).map
 
 /-- Functoriality of {lean}`PF.map`. -/
 public def pfFunc {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W) :
