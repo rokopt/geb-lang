@@ -105,37 +105,10 @@ namespace FamAdj
 open GebLang.Category.ConstructiveFunctorCat
 open GebLang.Category.TypeFam.FamSl.FamElCat
 
-/-- The object-map component of the base-change functor across
-slices of {lean}`Type` induced by a type family.
--/
+/-- The base-change functor across slices of {lean}`Type` induced by a type family. -/
 @[expose]
-public def BC.Obj (X : Type u) (Y : FamSl.Obj.{u} X) :
-    FamSl.Obj.{u} X → FamSl.Obj.{u} (FamEl Y) :=
-  (HomAdj.bc fe1).obj
-
-/-- The morphism-map component of the base-change functor across
-slices of {lean}`Type` induced by a morphism.
--/
-public def BC.map {X : Type u} {Y : FamSl.Obj X} {A B : FamSl.Obj X} :
-    (A ⟶ B) → (BC.Obj X Y A ⟶ BC.Obj X Y B) :=
-  (HomAdj.bc fe1).map
-
-/-- Functoriality of {lean}`BC.map`. -/
-@[expose]
-public def bcFunc (X : Type u) (Y : FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj (FamEl Y) where
-  obj := BC.Obj X Y
-  map := BC.map (X := X) (Y := Y)
-
-/-- Identity law for {lean}`BC.map`. -/
-public theorem BC.map_id (X : Type u) (Y : FamSl.Obj.{u} X) :
-  ∀ (A : FamSl.Obj X), BC.map (X := X) (Y := Y) (𝟙 A) = 𝟙 (BC.Obj X Y A) :=
-    CategoryTheory.Functor.map_id (bcFunc X Y)
-
-/-- Composition law for {lean}`BC.map`. -/
-public theorem BC.map_comp {X : Type u} {Y : FamSl.Obj.{u} X} {A B C : FamSl.Obj X} :
-  ∀ (g : A ⟶ B) (h : B ⟶ C),
-    BC.map (X := X) (Y := Y) (g ≫ h) = BC.map g ≫ BC.map h :=
-      CategoryTheory.Functor.map_comp (bcFunc X Y)
+public def bc (X : Type u) (Y : FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj (FamEl Y) :=
+  HomAdj.bc (fe1 (X := X) (Y := Y))
 
 /-- The object-map component of the dependent-sum functor across
 slices of {lean}`Type` induced by a morphism.
@@ -233,7 +206,7 @@ public theorem RA.map_comp {X Z : Type u} {E : Z → FamSl.Obj.{u} X} {A B C : F
     RA.map E (g ≫ h) = RA.map E g ≫ RA.map E h :=
       CategoryTheory.Functor.map_comp (raFunc E)
 
-/-- Compose {lean}`dpFunc` and {lean}`bcFunc` (connected by an isomorphism of
+/-- Compose {lean}`dpFunc` and {lean}`bc` (connected by an isomorphism of
 {lean}`FamSl.Obj` categories given by {lean}`famElSwap`). -/
 @[expose]
 public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj Z :=
@@ -241,7 +214,7 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ Fam
     (C := Cat.of (FamSl.Obj X))
     (D := Cat.of (FamSl.Obj (FamEl fun x ↦ (z : Z) × E z x)))
     (E := Cat.of (FamSl.Obj Z))
-    (bcFunc X (fun x ↦ Σ z : Z, E z x))
+    (bc X (fun x ↦ Σ z : Z, E z x))
   <| fcomp
     (C := Cat.of (FamSl.Obj (FamEl fun x ↦ (z : Z) × E z x)))
     (D := Cat.of (FamSl.Obj (FamEl fun z ↦ (x : X) × E z x)))
@@ -249,7 +222,7 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ Fam
     (dpFunc Z (fun z ↦ Σ x : X, E z x))
 
 /-- {lean}`raFunc` is (naturally isomorphic to) a composite of
-{lean}`dpFunc` and {lean}`bcFunc` (connected by an isomorphism of
+{lean}`dpFunc` and {lean}`bc` (connected by an isomorphism of
 {lean}`FamSl.Obj` categories given by {lean}`famElSwap`). -/
 public def raIsodpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
   @CategoryTheory.Iso (FamSl.Obj X ⥤ FamSl.Obj Z) constructiveFunctorCat
