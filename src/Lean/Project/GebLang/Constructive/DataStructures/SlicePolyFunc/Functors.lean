@@ -6,6 +6,7 @@ Authors: Terence Rokop
 module
 
 public import GebLang.Constructive.Category.TypeFam
+public import GebLang.Constructive.Category.Functor
 
 /-! # Slice polynomial functors
 
@@ -98,6 +99,7 @@ end HomAdj
 
 namespace FamAdj
 
+open GebLang.Category.ConstructiveFunctorCat (constructiveFunctorCat)
 open GebLang.Category.TypeFam.FamSl.FamElCat (FamEl fe1 famElSwap)
 
 /-- The base-change functor across slices of {lean}`Type` induced by a type family. -/
@@ -144,7 +146,8 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ Fam
 {name}`dp` and {name}`bc` (connected by an isomorphism of
 {name}`FamSl.Obj` categories given by {name}`famElSwap`). -/
 public def raIsodpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
-    ra (X := X) (Z := Z) E ≅ dpCompBC (X := X) (Z := Z) E where
+    @CategoryTheory.Iso (FamSl.Obj X ⥤ FamSl.Obj Z) constructiveFunctorCat
+      (ra (X := X) (Z := Z) E) (dpCompBC (X := X) (Z := Z) E) where
   hom := {
     app A z f e := f e.1 e.2
     naturality A B f := rfl
