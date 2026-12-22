@@ -132,12 +132,12 @@ public def ra {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj
 public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj Z :=
   fcomp
     (C := Cat.of (FamSl.Obj X))
-    (D := Cat.of (FamSl.Obj (FamEl fun x ↦ (z : Z) × E z x)))
+    (D := Cat.of (FamSl.Obj (FamEl fun x ↦ Σ z : Z, E z x)))
     (E := Cat.of (FamSl.Obj Z))
     (bc X (fun x ↦ Σ z : Z, E z x)) <|
   fcomp
-    (C := Cat.of (FamSl.Obj (FamEl fun x ↦ (z : Z) × E z x)))
-    (D := Cat.of (FamSl.Obj (FamEl fun z ↦ (x : X) × E z x)))
+    (C := Cat.of (FamSl.Obj (FamEl fun x ↦ Σ z : Z, E z x)))
+    (D := Cat.of (FamSl.Obj (FamEl fun z ↦ Σ x : X, E z x)))
     (E := Cat.of (FamSl.Obj Z))
     (famElSwap E)
     (dp Z (fun z ↦ Σ x : X, E z x))
