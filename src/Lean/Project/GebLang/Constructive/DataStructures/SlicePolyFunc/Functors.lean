@@ -126,6 +126,20 @@ public def ra {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj
   obj A z := (x : X) → E z x → A x
   map f _ a x := f x ∘ a x
 
+/-- Compose the isomorphism {name}`famElSwap` before {name}`dp` to flip the
+parameters of the sigma type of the domain slice object, thus making it match
+the codomain of the base change which, when composed before the composite,
+produces the right-adjoint component of a polynomial functor. -/
+@[expose]
+public def dpCompSwap {X Z : Type u} (E : Z → FamSl.Obj X) :
+    FamSl.Obj (FamEl fun x ↦ Σ z : Z, E z x) ⥤ FamSl.Obj Z :=
+  fcomp
+    (C := Cat.of (FamSl.Obj (FamEl fun x ↦ Σ z : Z, E z x)))
+    (D := Cat.of (FamSl.Obj (FamEl fun z ↦ Σ x : X, E z x)))
+    (E := Cat.of (FamSl.Obj Z))
+    (famElSwap E)
+    (dp Z (fun z ↦ Σ x : X, E z x))
+
 /-- Compose {name}`dp` and {name}`bc` (connected by an isomorphism of
 {name}`FamSl.Obj` categories given by {name}`famElSwap`). -/
 @[expose]
@@ -135,12 +149,7 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ Fam
     (D := Cat.of (FamSl.Obj (FamEl fun x ↦ Σ z : Z, E z x)))
     (E := Cat.of (FamSl.Obj Z))
     (bc X (fun x ↦ Σ z : Z, E z x)) <|
-  fcomp
-    (C := Cat.of (FamSl.Obj (FamEl fun x ↦ Σ z : Z, E z x)))
-    (D := Cat.of (FamSl.Obj (FamEl fun z ↦ Σ x : X, E z x)))
-    (E := Cat.of (FamSl.Obj Z))
-    (famElSwap E)
-    (dp Z (fun z ↦ Σ x : X, E z x))
+  dpCompSwap (X := X) (Z := Z) E
 
 /-- {name}`ra` is (naturally isomorphic to) a composite of
 {name}`dp` and {name}`bc` (connected by an isomorphism of
