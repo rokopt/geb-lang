@@ -8,9 +8,9 @@ module
 public import GebLang.Constructive.Category.Cat
 import Aesop.Main
 
-/-! # Constructive {lit}`CategoryTheory.Grothendieck` definitions
+/-! # Constructive {lit}`Mathlib.CategoryTheory.Grothendieck` definitions
 
-Since mathlib's {lit}`CategoryTheory.Grothendieck` depends (unnecessarily) on
+Since mathlib's {lit}`Mathlib.CategoryTheory.Grothendieck` depends (unnecessarily) on
 {name}`Classical.choice`, we implement a definitionally-equal constructive version.
 -/
 

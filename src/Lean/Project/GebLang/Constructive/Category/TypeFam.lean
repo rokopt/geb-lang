@@ -39,29 +39,29 @@ public def id {X : Type u} (A : Obj X) : Hom A A := fun x ↦ _root_.id (α := A
 public def comp {X : Type u} {A B C : Obj X} (f : Hom A B) (g : Hom B C) : Hom A C :=
   fun x ↦ g x ∘ f x
 
-/-- Underlying quiver for {lit}`FamSl`. -/
+/-- Underlying quiver for {name}`FamSl.Obj`. -/
 public instance famSlQuiv (X : Type u) : Quiver (Obj X) where
   Hom := Hom
 
-/-- Category data for {lit}`FamSl`. -/
+/-- Category data for {name}`FamSl.Obj`. -/
 public instance famSlCStr (X : Type u) : CategoryStruct.{u, u + 1} (Obj X) where
   id := id
   comp := comp
 
-/-- Left-identity for {lit}`FamSl`. -/
+/-- Left-identity for {name}`FamSl.Obj`. -/
 public theorem id_comp {X : Type u} {A B : Obj X} (f : A ⟶ B) : comp (𝟙 A) f = f :=
   funext <| fun _ ↦ rfl
 
-/-- Right-identity for {lit}`FamSl`. -/
+/-- Right-identity for {name}`FamSl.Obj`. -/
 public theorem comp_id {X : Type u} {A B : Obj X} (f : A ⟶ B) : comp f (𝟙 B) = f :=
   funext <| fun _ ↦ rfl
 
-/-- Associativity for {lit}`FamSl`. -/
+/-- Associativity for {name}`FamSl.Obj`. -/
 public theorem assoc {X : Type u} {A B C D : Obj X} (f : A ⟶ B) (g : B ⟶ C) (h : C ⟶ D) :
   (f ≫ g) ≫ h = f ≫ g ≫ h :=
     funext <| fun _ ↦ rfl
 
-/-- Category instance for {lit}`FamSl`. -/
+/-- Category instance for {name}`FamSl.Obj`. -/
 public instance famSlCat (X : Type u) : LargeCategory.{u} (Obj X) where
   id_comp := id_comp
   comp_id := comp_id
