@@ -26,7 +26,7 @@ open ConstructiveFunctorCat
 universe u₁ u₂ v₁ v₂
 
 variable {C : Type u₁} {D : Type u₂}
-variable {CCat : Category.{v₁, u₁} C} {DCat : Category.{v₂, u₂} D}
+variable [CCat : Category.{v₁, u₁} C] [DCat : Category.{v₂, u₂} D]
 
 /-- Definitional equality of constructive and classical category instances
 for functor categories. -/

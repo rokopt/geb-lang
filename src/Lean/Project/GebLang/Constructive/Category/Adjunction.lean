@@ -22,13 +22,12 @@ open ConstructiveFunctorComp
 open CategoryTheory
 
 variable {C : Type u₁} {D : Type u₂}
-variable {CCat : CategoryTheory.Category.{v₁, u₁} C}
-variable {DCat : CategoryTheory.Category.{v₂, u₂} D}
-variable (F : C ⥤ D) (G : D ⥤ C)
+variable [CCat : CategoryTheory.Category.{v₁, u₁} C]
+variable [DCat : CategoryTheory.Category.{v₂, u₂} D]
 
 /-- A definition of adjunction which is practically equal to
 mathlib's but uses constructive functor composition rather
-than Lean's composition which depends on {lean}`Classical.choice`. -/
+than mathlib's composition which depends on {lean}`Classical.choice`. -/
 public structure ConstructiveAdjunction (F : C ⥤ D) (G : D ⥤ C) where
   /-- Unit natural transformation -/
   unit : 𝟭 C ⟶ comp F G

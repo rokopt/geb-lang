@@ -22,8 +22,8 @@ open CategoryTheory
 namespace AdjunctionIso
 
 variable {C : Type u₁} {D : Type u₂}
-variable {CCat : CategoryTheory.Category.{v₁, u₁} C}
-variable {DCat : CategoryTheory.Category.{v₂, u₂} D}
+variable [CCat : CategoryTheory.Category.{v₁, u₁} C]
+variable [DCat : CategoryTheory.Category.{v₂, u₂} D]
 variable (F : C ⥤ D) (G : D ⥤ C)
 
 /-- Isomorphism (in {lean}`Type`) of constructive and classical definitions

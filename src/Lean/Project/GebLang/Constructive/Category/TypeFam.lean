@@ -34,7 +34,7 @@ public def Hom {X : Type u} (A B : Obj X) : Type u := (x : X) → A x → B x
 @[expose]
 public def id {X : Type u} (A : Obj X) : Hom A A := fun x ↦ _root_.id (α := A x)
 
-/-- The composition of a {lean}`FamSl.Obj`. -/
+/-- The composition of two {lean}`FamSl.Hom`s. -/
 @[expose]
 public def comp {X : Type u} {A B C : Obj X} (f : Hom A B) (g : Hom B C) : Hom A C :=
   fun x ↦ g x ∘ f x

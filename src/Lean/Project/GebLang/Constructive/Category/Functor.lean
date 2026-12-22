@@ -23,7 +23,7 @@ open CategoryTheory
 universe u₁ u₂ v₁ v₂
 
 variable {C : Type u₁} {D : Type u₂}
-variable {CCat : Category.{v₁, u₁} C} {DCat : Category.{v₂, u₂} D}
+variable [CCat : Category.{v₁, u₁} C] [DCat : Category.{v₂, u₂} D]
 
 /-- Abbreviation for mathlib's type of natural transformations between
 functors from {lean}`CCat` to {lean}`DCat`.
