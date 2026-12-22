@@ -33,14 +33,14 @@ public abbrev Hom := @NatTrans C CCat D DCat
 /-- Identity in the functor category, without {name}`Classical.choice`. -/
 @[expose]
 public def id (F : C ⥤ D) : Hom F F where
-  app := fun X ↦ 𝟙 (F.obj X)
-  naturality := fun X Y f ↦ by simp only [Category.id_comp, Category.comp_id]
+  app X := 𝟙 (F.obj X)
+  naturality X Y f := by simp only [Category.id_comp, Category.comp_id]
 
 /-- Composition in the functor category, without {name}`Classical.choice`. -/
 @[expose]
 public def comp {F G H : C ⥤ D} (α : Hom F G) (β : Hom G H) : (Hom F H) where
-  app := fun X ↦ α.app X ≫ β.app X
-  naturality := fun X Y f ↦ by simp
+  app X := α.app X ≫ β.app X
+  naturality X Y f := by simp
 
 /-- Operations in the functor category, without {name}`Classical.choice`. -/
 public instance categoryStruct : CategoryStruct.{max u₁ v₂} (C ⥤ D) where

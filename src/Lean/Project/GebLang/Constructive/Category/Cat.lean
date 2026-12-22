@@ -31,8 +31,8 @@ public def comp.{v₁, v₂, v₃, u₁, u₂, u₃} {C : Type u₁} {D : Type u
     (F : C ⥤ D) (G : D ⥤ E) : C ⥤ E where
   obj A := G.obj (F.obj A)
   map m := G.map (F.map m)
-  map_id := fun C ↦ by simp
-  map_comp := fun f g ↦ by simp
+  map_id C := by simp
+  map_comp f g := by simp
 
 /-- Left-identity law of functor composition, without {name}`Classical.choice`. -/
 public theorem id_comp : ∀ {X Y : Cat} (f : X ⥤ Y), comp (Functor.id X) f = f :=
