@@ -28,7 +28,7 @@ variable [CCat : Category.{v₁, u₁} C] [DCat : Category.{v₂, u₂} D]
 /-- Abbreviation for mathlib's type of natural transformations between
 functors from {name}`CCat` to {name}`DCat`.
 -/
-public abbrev Hom := @NatTrans C CCat D DCat
+public abbrev Hom : C ⥤ D → C ⥤ D → Type (max u₁ v₂) := @NatTrans C CCat D DCat
 
 /-- Identity in the functor category, without {name}`Classical.choice`. -/
 @[expose]
