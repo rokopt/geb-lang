@@ -23,6 +23,6 @@ universe u v
 for the category of categories. -/
 public theorem cat_eq :
     ConstructiveCat.constructiveCat.{u, v} = CategoryTheory.Cat.category.{v, u} :=
-  Eq.refl ConstructiveCat.constructiveCat
+  rfl
 
 end GebLang.Category.CategoryEq

@@ -34,12 +34,12 @@ public def map {S S' : Skeleton.{0}} (f : S ⟶ S') : Obj S ⟶ Obj S' :=
 
 /-- Identity law for {name}`SkelType.Obj` inclusion. -/
 public theorem map_id (S : Skeleton.{0}) : map (S := S) (S' := S) (𝟙 S) = 𝟙 (Obj S) :=
-  Eq.refl (↾(ULift.down ∘ 𝟙 S ∘ ULift.up))
+  rfl
 
 /-- Composition law for {name}`SkelType.Obj` inclusion. -/
 public theorem map_comp {S T U : Skeleton.{0}} (f : S ⟶ T) (g : T ⟶ U) :
     map (f ≫ g) = map f ≫ map g :=
-  Eq.refl (map (f ≫ g))
+  rfl
 
 /-- Inclusion of {name}`FintypeCat.Skeleton` into {lean}`Type 0`. -/
 @[expose]

@@ -33,7 +33,7 @@ for functor categories. -/
 public theorem functor_cat_eq :
     @constructiveFunctorCat.{u₁, u₂, v₁, v₂} C D CCat DCat =
     @CategoryTheory.Functor.category.{v₁, v₂, u₁, u₂} C CCat D DCat :=
-  Eq.refl (@constructiveFunctorCat.{u₁, u₂, v₁, v₂} C D CCat DCat)
+  rfl
 
 end FunctorCatEq
 
