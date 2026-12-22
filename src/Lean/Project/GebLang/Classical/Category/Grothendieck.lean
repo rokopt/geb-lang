@@ -35,11 +35,9 @@ of objects of Grothendieck constructions.
 -/
 public def grothendieckObjIso :
     ConstructiveGrothendieck.Obj.{u, v, u₂, v₂} F ≅
-    CategoryTheory.Grothendieck.{u, v, u₂, v₂} F :=
-  {
-    hom := ↾ (fun X ↦ ⟨ X.base, X.fiber ⟩)
-    inv := ↾ (fun X ↦ ⟨ X.base, X.fiber ⟩)
-  }
+    CategoryTheory.Grothendieck.{u, v, u₂, v₂} F where
+  hom := ↾ (fun X ↦ ⟨ X.base, X.fiber ⟩)
+  inv := ↾ (fun X ↦ ⟨ X.base, X.fiber ⟩)
 
 /-- Isomorphism (in {lean}`Type`) of constructive and classical definitions
 of morphisms of Grothendieck constructions, with objects transferred along
@@ -50,11 +48,9 @@ public def grothendieckHomIsoConstructiveObj
         (X Y : ConstructiveGrothendieck.Obj.{u, v, u₂, v₂} F) :
     ConstructiveGrothendieck.Hom.{u, v, u₂, v₂} F X Y ≅
     CategoryTheory.Grothendieck.Hom.{u, v, u₂, v₂} (F := F)
-        ((grothendieckObjIso F).hom X) ((grothendieckObjIso F).hom Y) :=
-  {
-    hom := ↾ (fun f ↦ ⟨ f.base, f.fiber ⟩)
-    inv := ↾ (fun f ↦ ⟨ f.base, f.fiber ⟩)
-  }
+        ((grothendieckObjIso F).hom X) ((grothendieckObjIso F).hom Y) where
+  hom := ↾ (fun f ↦ ⟨ f.base, f.fiber ⟩)
+  inv := ↾ (fun f ↦ ⟨ f.base, f.fiber ⟩)
 
 /-- Isomorphism (in {lean}`Type`) of constructive and classical definitions
 of morphisms of Grothendieck constructions, with objects transferred along
@@ -65,11 +61,9 @@ public def grothendieckHomIsoClassicalObj
         (X Y : CategoryTheory.Grothendieck.{u, v, u₂, v₂} F) :
     ConstructiveGrothendieck.Hom.{u, v, u₂, v₂} F
         ((grothendieckObjIso F).inv X) ((grothendieckObjIso F).inv Y) ≅
-    CategoryTheory.Grothendieck.Hom.{u, v, u₂, v₂} (F := F) X Y :=
-  {
-    hom := ↾ (fun f ↦ ⟨ f.base, f.fiber ⟩)
-    inv := ↾ (fun f ↦ ⟨ f.base, f.fiber ⟩)
-  }
+    CategoryTheory.Grothendieck.Hom.{u, v, u₂, v₂} (F := F) X Y where
+  hom := ↾ (fun f ↦ ⟨ f.base, f.fiber ⟩)
+  inv := ↾ (fun f ↦ ⟨ f.base, f.fiber ⟩)
 
 end GrothendieckIso
 

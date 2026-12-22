@@ -32,14 +32,12 @@ variable (F : C ⥤ D) (G : D ⥤ C)
 of adjunctions.
 -/
 public def adjIso :
-  ConstructiveAdjunction.{u₁, u₂, v₁, v₂} F G ≅
-  CategoryTheory.Adjunction.{v₁, v₂, u₁, u₂} F G :=
-    {
-      hom :=
-        ↾ (fun A ↦ ⟨ A.unit , A.counit , A.left_triangle_components, A.right_triangle_components ⟩)
-      inv :=
-        ↾ (fun A ↦ ⟨ A.unit , A.counit , A.left_triangle_components, A.right_triangle_components ⟩)
-    }
+    ConstructiveAdjunction.{u₁, u₂, v₁, v₂} F G ≅
+    CategoryTheory.Adjunction.{v₁, v₂, u₁, u₂} F G where
+  hom :=
+    ↾ (fun A ↦ ⟨ A.unit , A.counit , A.left_triangle_components, A.right_triangle_components ⟩)
+  inv :=
+    ↾ (fun A ↦ ⟨ A.unit , A.counit , A.left_triangle_components, A.right_triangle_components ⟩)
 
 end AdjunctionIso
 

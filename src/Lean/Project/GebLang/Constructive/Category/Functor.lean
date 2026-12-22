@@ -32,27 +32,21 @@ public abbrev Hom := @NatTrans C CCat D DCat
 
 /-- Identity in the functor category, without {name}`Classical.choice`. -/
 @[expose]
-public def id (F : C ⥤ D) : Hom F F :=
-  {
-    app := fun X ↦ 𝟙 (F.obj X)
-    naturality := fun X Y f ↦ by simp only [Category.id_comp, Category.comp_id]
-  }
+public def id (F : C ⥤ D) : Hom F F where
+  app := fun X ↦ 𝟙 (F.obj X)
+  naturality := fun X Y f ↦ by simp only [Category.id_comp, Category.comp_id]
 
 /-- Composition in the functor category, without {name}`Classical.choice`. -/
 @[expose]
-public def comp {F G H : C ⥤ D} (α : Hom F G) (β : Hom G H) : (Hom F H) :=
-  {
-    app := fun X ↦ α.app X ≫ β.app X
-    naturality := fun X Y f ↦ by simp
-  }
+public def comp {F G H : C ⥤ D} (α : Hom F G) (β : Hom G H) : (Hom F H) where
+  app := fun X ↦ α.app X ≫ β.app X
+  naturality := fun X Y f ↦ by simp
 
 /-- Operations in the functor category, without {name}`Classical.choice`. -/
-public instance categoryStruct : CategoryStruct.{max u₁ v₂} (C ⥤ D) :=
-  {
-    Hom := Hom
-    id := id
-    comp := comp
-  }
+public instance categoryStruct : CategoryStruct.{max u₁ v₂} (C ⥤ D) where
+  Hom := Hom
+  id := id
+  comp := comp
 
 /-- Left-identity law in the functor category, without {name}`Classical.choice`. -/
 public theorem id_comp {F G : C ⥤ D} (α : Hom F G) : comp (id F) α = α :=
@@ -64,8 +58,8 @@ public theorem comp_id {F G : C ⥤ D} (α : Hom F G) : comp α (id G) = α :=
 
 /-- Associativity law in the functor category, without {name}`Classical.choice`. -/
 public theorem assoc {F G H J : C ⥤ D} (α : Hom F G) (β : Hom G H) (γ : Hom H J) :
-  comp (comp α β) γ = comp α (comp β γ) :=
-    by unfold comp; simp
+    comp (comp α β) γ = comp α (comp β γ) :=
+  by unfold comp; simp
 
 /-- Constructive {name}`Category` instance for functor categories. -/
 public instance constructiveFunctorCat : Category.{max u₁ v₂} (C ⥤ D) where

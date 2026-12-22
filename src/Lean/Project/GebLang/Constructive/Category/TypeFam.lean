@@ -59,8 +59,8 @@ public theorem comp_id {X : Type u} {A B : Obj X} (f : A ⟶ B) : comp f (𝟙 B
 
 /-- Associativity for {name}`FamSl.Obj`. -/
 public theorem assoc {X : Type u} {A B C D : Obj X} (f : A ⟶ B) (g : B ⟶ C) (h : C ⟶ D) :
-  (f ≫ g) ≫ h = f ≫ g ≫ h :=
-    funext <| fun _ ↦ rfl
+    (f ≫ g) ≫ h = f ≫ g ≫ h :=
+  funext <| fun _ ↦ rfl
 
 /-- Category instance for {name}`FamSl.Obj`. -/
 public instance famSlCat (X : Type u) : LargeCategory.{u} (Obj X) where
@@ -87,47 +87,41 @@ public def fe1 {X : Type u} {Y : FamSl.Obj.{u} X} : FamEl Y ⟶ X := TypeCat.ofH
 a {name}`FamSl.Obj` of a dependent-sum type. -/
 @[expose]
 public def famElSwap {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
-  FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x)) ⥤
-  FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x)) :=
-    {
-      obj := fun e f ↦ e ⟨ f.2.1 , f.1 , f.2.2 ⟩
-      map := fun e f ↦ e ⟨ f.2.1 , f.1 , f.2.2 ⟩
-    }
+    FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x)) ⥤
+    FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x)) where
+  obj := fun e f ↦ e ⟨ f.2.1 , f.1 , f.2.2 ⟩
+  map := fun e f ↦ e ⟨ f.2.1 , f.1 , f.2.2 ⟩
 
 /-- Invert {name}`famElSwap`. -/
 @[expose]
 public def famElSwapInv {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
-  FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x)) ⥤
-  FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x)) :=
-    {
-      obj := fun e f ↦ e ⟨ f.2.1 , f.1 , f.2.2 ⟩
-      map := fun e f ↦ e ⟨ f.2.1 , f.1 , f.2.2 ⟩
-    }
+    FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x)) ⥤
+    FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x)) where
+  obj := fun e f ↦ e ⟨ f.2.1 , f.1 , f.2.2 ⟩
+  map := fun e f ↦ e ⟨ f.2.1 , f.1 , f.2.2 ⟩
 
 /-- {name}`famElSwap` as a morphism in the category of categories. -/
 @[expose]
 public def famElSwapIsoHom {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
-  Cat.of (FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x))) ⟶
-  Cat.of (FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x))) :=
-    Functor.toCatHom <| famElSwap E
+    Cat.of (FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x))) ⟶
+    Cat.of (FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x))) :=
+  Functor.toCatHom <| famElSwap E
 
 /-- {name}`famElSwapInv` as a morphism in the category of categories. -/
 @[expose]
 public def famElSwapIsoInv {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
-  Cat.of (FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x))) ⟶
-  Cat.of (FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x))) :=
-    Functor.toCatHom <| famElSwapInv E
+    Cat.of (FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x))) ⟶
+    Cat.of (FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x))) :=
+  Functor.toCatHom <| famElSwapInv E
 
 /-- {name}`famElSwap` and {name}`famElSwapInv` form an isomorphism in {name}`Cat`. -/
 @[expose]
 public def famElSwapIso {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
-  @CategoryTheory.Iso Cat constructiveCat
-    (Cat.of (FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x))))
-    (Cat.of (FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x)))) :=
-    {
-      hom := famElSwapIsoHom E
-      inv := famElSwapIsoInv E
-    }
+    @CategoryTheory.Iso Cat constructiveCat
+        (Cat.of (FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x))))
+        (Cat.of (FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x)))) where
+  hom := famElSwapIsoHom E
+  inv := famElSwapIsoInv E
 
 end FamElCat
 

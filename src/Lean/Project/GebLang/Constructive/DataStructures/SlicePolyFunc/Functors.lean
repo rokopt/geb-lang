@@ -79,8 +79,8 @@ public structure Cobj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ 
 
 /-- Curry {lean}`(pf f g h).obj`. -/
 public def curryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
-  (A : FamSl.Obj W) : FamSl.Hom ((pf f g h).obj A) (Cobj f g h A) :=
-    fun _ el ↦ { pfs := el.1.val , pfs_prop := el.1.property , pfd := el.2 }
+    (A : FamSl.Obj W) : FamSl.Hom ((pf f g h).obj A) (Cobj f g h A) :=
+  fun _ el ↦ { pfs := el.1.val , pfs_prop := el.1.property , pfd := el.2 }
 
 /-- Uncurry {lean}`(pf f g h).obj`. -/
 public def uncurryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
@@ -89,11 +89,9 @@ public def uncurryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ 
 
 /-- {lean}`(pf f g h).obj` and {name}`Cobj` are isomorphic. -/
 public def curryObjIso {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
-    (A : FamSl.Obj W) : Iso (C := FamSl.Obj Z) ((pf f g h).obj A) (Cobj f g h A) :=
-  {
-    hom := curryObj f g h A
-    inv := uncurryObj f g h A
-  }
+    (A : FamSl.Obj W) : Iso (C := FamSl.Obj Z) ((pf f g h).obj A) (Cobj f g h A) where
+  hom := curryObj f g h A
+  inv := uncurryObj f g h A
 
 end HomAdj
 
@@ -148,18 +146,16 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ Fam
 {name}`dp` and {name}`bc` (connected by an isomorphism of
 {name}`FamSl.Obj` categories given by {name}`famElSwap`). -/
 public def raIsodpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
-  @CategoryTheory.Iso (FamSl.Obj X ⥤ FamSl.Obj Z) constructiveFunctorCat
-    (ra (X := X) (Z := Z) E) (dpCompBC (X := X) (Z := Z) E) :=
-    {
-      hom := {
-        app A z f e := f e.1 e.2
-        naturality A B f := rfl
-      }
-      inv := {
-        app A z f x e := f ⟨ x , e ⟩
-        naturality A B f := rfl
-      }
-    }
+    @CategoryTheory.Iso (FamSl.Obj X ⥤ FamSl.Obj Z) constructiveFunctorCat
+      (ra (X := X) (Z := Z) E) (dpCompBC (X := X) (Z := Z) E) where
+  hom := {
+    app A z f e := f e.1 e.2
+    naturality A B f := rfl
+  }
+  inv := {
+    app A z f x e := f ⟨ x , e ⟩
+    naturality A B f := rfl
+  }
 
 /-- Dependent sum following dependent product following base change --
 the polynomial functor across slices of {lean}`Type` induced by type families. -/
