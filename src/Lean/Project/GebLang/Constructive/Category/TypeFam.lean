@@ -7,7 +7,8 @@ module
 
 public import GebLang.Constructive.Category.Cat
 
-/-! # Type families
+/-!
+# Type families
 
 Families of {lean}`Type`s indexed by individual {lean}`Type`s, as a category.
 -/

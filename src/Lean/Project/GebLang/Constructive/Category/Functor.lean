@@ -7,7 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.NatTrans
 
-/-! # Constructive {name}`CategoryTheory.Category` instance for {name}`CategoryTheory.Functor`
+/-!
+# Constructive {name}`CategoryTheory.Category` instance for {name}`CategoryTheory.Functor`
 
 Since mathlib's {lit}`CategoryTheory.Functor.category` instance of
 {name}`CategoryTheory.Category` for functor categories (with natural

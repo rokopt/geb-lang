@@ -8,7 +8,8 @@ module
 public import GebLang.Constructive.Category.Functor
 public import Mathlib.CategoryTheory.Functor.Category
 
-/-! # Equality of {name}`CategoryTheory.Category` instances for functor categories
+/-!
+# Equality of {name}`CategoryTheory.Category` instances for functor categories
 
 We show that our constructive instance of {name}`CategoryTheory.Category` for
 functor categories is definitionally equal to mathlib's version (which depends

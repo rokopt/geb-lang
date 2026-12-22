@@ -8,9 +8,11 @@ module
 public import GebLang.Constructive.Category.TypeFam
 public import Mathlib.CategoryTheory.FintypeCat
 
-/-! # Categories internal to {name}`FintypeCat` (finite categories) -/
+/-!
+# Categories internal to {name}`FintypeCat` (finite categories) -/
 
-/-! ## Inclusion of {lean}`FintypeCat.Skeleton.{0}` into {lean}`Type 0` -/
+/-!
+## Inclusion of {lean}`FintypeCat.Skeleton.{0}` into {lean}`Type 0` -/
 
 namespace GebLang.Category
 

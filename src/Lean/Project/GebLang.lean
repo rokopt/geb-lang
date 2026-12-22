@@ -13,7 +13,8 @@ public import GebLang.Constructive.Category.TypeFam
 public import GebLang.Constructive.DataStructures.SlicePolyFunc.Container
 public import GebLang.Constructive.DataStructures.SlicePolyFunc.Functors
 
-/-! # Root module
+/-!
+# Root module
 
 Root of all {lit}`geb-lang` imports.
 -/

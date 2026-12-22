@@ -7,7 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Category.Cat
 
-/-! # Constructive {name}`CategoryTheory.Category` instance for {name}`CategoryTheory.Cat`
+/-!
+# Constructive {name}`CategoryTheory.Category` instance for {name}`CategoryTheory.Cat`
 
 Since mathlib's {name}`CategoryTheory.Cat.category` instance of {name}`CategoryTheory.Category` for
 {name}`CategoryTheory.Cat` -- exhibiting the category of categories as a category --

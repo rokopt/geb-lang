@@ -8,7 +8,8 @@ module
 public import GebLang.Constructive.Category.Fintype
 public import GebLang.Constructive.DataStructures.SlicePolyFunc.Functors
 
-/-! # Finitary slice polynomial functors
+/-!
+# Finitary slice polynomial functors
 
 Structures ("containers") representing a finitary sub-category of slice
 polynomial functors.
@@ -21,7 +22,8 @@ only through their universal properties.
 
 namespace GebLang.DataStructures.SlicePolyFunc
 
-/-! ## Finitary slice polynomial functors as containers -/
+/-!
+## Finitary slice polynomial functors as containers -/
 
 namespace HomSPF
 

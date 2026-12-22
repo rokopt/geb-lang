@@ -8,7 +8,8 @@ module
 public import GebLang.Constructive.Category.Grothendieck
 public import Mathlib.CategoryTheory.Grothendieck
 
-/-! # Isomorphisms of {name}`CategoryTheory.Grothendieck` definitions
+/-!
+# Isomorphisms of {name}`CategoryTheory.Grothendieck` definitions
 
 We show that our constructive definition of {name}`CategoryTheory.Grothendieck`
 is isomorphic to mathlib's version (which depends unnecessarily

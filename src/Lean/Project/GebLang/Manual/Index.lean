@@ -9,7 +9,8 @@ module
 import GebLang.Constructive.Category.Adjunction
 import GebLang.Constructive.DataStructures.SlicePolyFunc.Container
 
-/-! # Manual index
+/-!
+# Manual index
 Index of Geb reference manual.
 -/
 

@@ -8,7 +8,8 @@ module
 public import GebLang.Constructive.Category.Functor
 public import GebLang.Constructive.Category.TypeFam
 
-/-! # Slice polynomial functors
+/-!
+# Slice polynomial functors
 
 For an extensive reference on polynomial functors, see
 [Polynomial Functors: A Mathematical Theory of Interaction][niu2023polynomial].
@@ -16,7 +17,8 @@ For an extensive reference on polynomial functors, see
 [niu2023polynomial]: https://arxiv.org/abs/2312.00990
 -/
 
-/-! ## Base change and adjoints induced by {lean}`Type` morphisms -/
+/-!
+## Base change and adjoints induced by {lean}`Type` morphisms -/
 
 namespace GebLang.DataStructures.SlicePolyFunc
 
@@ -95,7 +97,8 @@ public def curryObjIso {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶
 
 end HomAdj
 
-/-! ## Base change and adjoints induced by {lean}`Type` families -/
+/-!
+## Base change and adjoints induced by {lean}`Type` families -/
 
 namespace FamAdj
 

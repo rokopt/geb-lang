@@ -8,7 +8,8 @@ module
 public import GebLang.Constructive.Category.Cat
 public import GebLang.Constructive.Category.Functor
 
-/-! # Constructive {lit}`CategoryTheory.Adjunction` definitions
+/-!
+# Constructive {lit}`CategoryTheory.Adjunction` definitions
 
 Since mathlib's {lit}`CategoryTheory.Adjunction` depends (unnecessarily) on
 {name}`Classical.choice`, we implement an isomorphic constructive version.

@@ -7,7 +7,8 @@ module
 
 public import GebLang.Constructive.Category.Cat
 
-/-! # Equality of {name}`CategoryTheory.Category` instances for {name}`CategoryTheory.Cat`
+/-!
+# Equality of {name}`CategoryTheory.Category` instances for {name}`CategoryTheory.Cat`
 
 We show that our constructive instance of {name}`CategoryTheory.Category` for
 {name}`CategoryTheory.Cat` -- exhibiting the category of categories as a category --

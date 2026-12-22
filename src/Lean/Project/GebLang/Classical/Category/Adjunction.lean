@@ -8,7 +8,8 @@ module
 public import GebLang.Constructive.Category.Adjunction
 public import Mathlib.CategoryTheory.Adjunction.Basic
 
-/-! # Isomorphism of {name}`CategoryTheory.Adjunction` definitions
+/-!
+# Isomorphism of {name}`CategoryTheory.Adjunction` definitions
 
 We show that our constructive definition of {name}`CategoryTheory.Adjunction`
 is isomorphic to mathlib's version (which depends unnecessarily
