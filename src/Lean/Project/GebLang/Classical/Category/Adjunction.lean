@@ -21,6 +21,8 @@ open CategoryTheory
 
 namespace AdjunctionIso
 
+universe u₁ v₁ u₂ v₂
+
 variable {C : Type u₁} {D : Type u₂}
 variable [CCat : CategoryTheory.Category.{v₁, u₁} C]
 variable [DCat : CategoryTheory.Category.{v₂, u₂} D]

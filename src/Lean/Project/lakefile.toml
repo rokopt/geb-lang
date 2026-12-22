@@ -11,6 +11,7 @@ leanOptions = [
   { name = "doc.verso.suggestions", value = true },
   { name = "pp.unicode.fun", value = true }, # pretty-prints `fun a ↦ b`
   { name = "relaxedAutoImplicit", value = false },
+  { name = "autoImplicit", value = false },
   { name = "weak.linter.mathlibStandardSet", value = true },
   { name = "maxSynthPendingDepth", value = 3 },
   { name = "linter.missingDocs", value = true },
