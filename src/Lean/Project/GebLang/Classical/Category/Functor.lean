@@ -17,11 +17,11 @@ unnecessarily on {name}`Classical.choice`).
 
 namespace GebLang.Category
 
-open CategoryTheory
+open CategoryTheory (Category)
 
 namespace FunctorCatEq
 
-open ConstructiveFunctorCat
+open ConstructiveFunctorCat (constructiveFunctorCat)
 
 universe u₁ u₂ v₁ v₂
 

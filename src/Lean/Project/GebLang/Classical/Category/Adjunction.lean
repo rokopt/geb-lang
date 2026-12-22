@@ -17,7 +17,7 @@ on {name}`Classical.choice`).
 
 namespace GebLang.Category
 
-open CategoryTheory
+open scoped CategoryTheory
 
 namespace AdjunctionIso
 

@@ -25,9 +25,9 @@ namespace GebLang.DataStructures.SlicePolyFunc
 
 namespace HomSPF
 
-open GebLang.Category
-open GebLang.Category.TypeFam
-open FintypeCat
+open GebLang.Category (SkelType.Obj SkelType.SlObj SkelType.map)
+open GebLang.Category.TypeFam (FamSl.Hom)
+open FintypeCat (Skeleton)
 
 /-- Container for a polynomial functor internal to {name}`FintypeCat.Skeleton`,
 in category-theoretic style with two objects ({name}`Cont.dir` and {name}`Cont.shape`)
@@ -107,9 +107,9 @@ end HomSPF
 
 namespace FamSPF
 
-open GebLang.Category
-open GebLang.Category.TypeFam
-open FintypeCat
+open GebLang.Category (SkelType.Obj SkelType.SlObj)
+open GebLang.Category.TypeFam (FamSl.Hom)
+open FintypeCat (Skeleton)
 
 /-- Container for a polynomial functor internal to {name}`FintypeCat.Skeleton`,
 in discrete-presheaf style with a (finite) slice of the codomain {name}`W` (the

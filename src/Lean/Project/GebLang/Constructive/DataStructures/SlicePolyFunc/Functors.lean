@@ -20,10 +20,10 @@ For an extensive reference on polynomial functors, see
 
 namespace GebLang.DataStructures.SlicePolyFunc
 
-open CategoryTheory
+open scoped CategoryTheory
+open CategoryTheory (Iso Cat.of)
 open GebLang.Category.ConstructiveFunctorComp renaming comp → fcomp
-open GebLang.Category.ConstructiveCat
-open GebLang.Category.TypeFam
+open GebLang.Category.TypeFam (FamSl.Obj FamSl.Hom)
 
 universe u
 
@@ -101,8 +101,8 @@ end HomAdj
 
 namespace FamAdj
 
-open GebLang.Category.ConstructiveFunctorCat
-open GebLang.Category.TypeFam.FamSl.FamElCat
+open GebLang.Category.ConstructiveFunctorCat (constructiveFunctorCat)
+open GebLang.Category.TypeFam.FamSl.FamElCat (FamEl fe1 famElSwap)
 
 /-- The base-change functor across slices of {lean}`Type` induced by a type family. -/
 @[expose]

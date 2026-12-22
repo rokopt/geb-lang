@@ -17,7 +17,8 @@ definitionally-equal constructive version.
 
 namespace GebLang.Category
 
-open CategoryTheory
+open scoped CategoryTheory
+open CategoryTheory (Category Cat Functor.id CategoryStruct LargeCategory)
 
 universe u v
 
@@ -51,8 +52,6 @@ public theorem comp_assoc : ∀ {W X Y Z : Cat} (f : ↑W ⥤ ↑X) (g : ↑X �
 end ConstructiveFunctorComp
 
 namespace ConstructiveCat
-
-open scoped ConstructiveFunctorComp
 
 /-- Abbreviation for mathlib's type of morphisms in the category of
 categories, which we reuse. -/

@@ -18,8 +18,8 @@ namespace GebLang.Category
 
 universe u₁ u₂ v₁ v₂
 
-open ConstructiveFunctorComp
-open CategoryTheory
+open ConstructiveFunctorComp (comp)
+open scoped CategoryTheory
 
 variable {C : Type u₁} {D : Type u₂}
 variable [CCat : CategoryTheory.Category.{v₁, u₁} C]

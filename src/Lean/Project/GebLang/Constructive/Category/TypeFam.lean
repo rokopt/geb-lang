@@ -14,7 +14,8 @@ Families of {lean}`Type`s indexed by individual {lean}`Type`s, as a category.
 
 namespace GebLang.Category
 
-open CategoryTheory
+open scoped CategoryTheory
+open CategoryTheory (CategoryStruct LargeCategory Cat.of Functor.toCatHom Cat)
 
 universe u
 
@@ -69,8 +70,8 @@ public instance famSlCat (X : Type u) : LargeCategory.{u} (Obj X) where
 
 namespace FamElCat
 
-open Sigma
-open ConstructiveCat
+open Sigma (fst)
+open ConstructiveCat (constructiveCat)
 
 /-- Shorthand for spelled-out {lit}`Σ` -- the category of elements of
 a type family viewed as a presheaf over the underlying type viewed as

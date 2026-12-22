@@ -18,8 +18,8 @@ namespace GebLang.Category.ConstructiveGrothendieck
 
 universe u v u₂ v₂
 
-open CategoryTheory
-open ConstructiveCat
+open scoped CategoryTheory
+open CategoryTheory (Category Cat eqToHom)
 
 variable {C : Type u} [CCat : Category.{v, u} C]
 variable

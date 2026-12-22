@@ -14,12 +14,12 @@ public import GebLang.Constructive.Category.TypeFam
 
 namespace GebLang.Category
 
-open CategoryTheory
+open scoped CategoryTheory
 
 namespace SkelType
 
-open FintypeCat
-open TypeFam
+open FintypeCat (Skeleton)
+open TypeFam (FamSl.Obj)
 
 /-- {name}`Fin` type of the cardinality of a {name}`FintypeCat.Skeleton` object.
 This is the object-map component of an inclusion of {lean}`FintypeCat.Skeleton.{0}`

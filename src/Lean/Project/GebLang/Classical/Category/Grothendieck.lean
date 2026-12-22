@@ -17,7 +17,8 @@ on {name}`Classical.choice`).
 
 namespace GebLang.Category
 
-open CategoryTheory
+open scoped CategoryTheory
+open CategoryTheory (Category Cat)
 
 namespace GrothendieckIso
 

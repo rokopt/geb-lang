@@ -7,8 +7,8 @@ Index of Geb reference manual.
 
 namespace GebLang.Manual.Index
 
-open GebLang.Category
-open GebLang.DataStructures.SlicePolyFunc
+open GebLang.Category (ConstructiveAdjunction)
+open GebLang.DataStructures.SlicePolyFunc (HomSPF.Fix FamSPF.Fix)
 
 /-! #  Manual index
 
