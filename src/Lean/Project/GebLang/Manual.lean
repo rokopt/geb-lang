@@ -1,3 +1,5 @@
+module
+
 import GebLang.Manual.TitlePage
 import GebLang.Manual.Index
 
