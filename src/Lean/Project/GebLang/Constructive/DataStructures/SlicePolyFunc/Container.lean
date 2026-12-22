@@ -30,8 +30,8 @@ open GebLang.Category.TypeFam
 open FintypeCat
 
 /-- Container for a polynomial functor internal to {name}`FintypeCat.Skeleton`,
-in category-theoretic style with two objects (directions and shapes)
-between the domain and codomain, and morphisms from directions to domain,
+in category-theoretic style with two objects ({name}`Cont.dir` and {name}`Cont.shape`)
+between the domain ({name}`W`) and codomain ({name}`Z`), and morphisms from directions to domain,
 directions to shapes, and shapes to codomain. -/
 public structure Cont (W Z : Skeleton.{0}) : Type 0 where
   /-- Number of directions -/
@@ -112,9 +112,9 @@ open GebLang.Category.TypeFam
 open FintypeCat
 
 /-- Container for a polynomial functor internal to {name}`FintypeCat.Skeleton`,
-in discrete-presheaf style with a (finite) slice of the codomain (the
-type of shapes) and a mapping from its sigma type to a (finite) slice of the
-domain (the type of directions). -/
+in discrete-presheaf style with a (finite) slice of the codomain {name}`W` (the
+type of shapes, {name}`Cont.shape`) and a mapping from its sigma type to a (finite)
+slice of the domain {name}`Z` (the type of directions, {name}`Cont.dir`). -/
 public structure Cont (W Z : Skeleton.{0}) : Type 0 where
   /-- Number of shapes per codomain element -/
   shape : SkelType.Obj Z → Skeleton.{0}
