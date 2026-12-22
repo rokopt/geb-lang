@@ -12,6 +12,11 @@ public import GebLang.Constructive.DataStructures.SlicePolyFunc.Functors
 
 Structures ("containers") representing a finitary sub-category of slice
 polynomial functors.
+
+The fixpoints of the induced functors are the only inductive types in
+Geb, and the bodies of their definitions are not exposed, so other
+modules can interact with them -- and therefore with induction itself --
+only through their universal properties.
 -/
 
 namespace GebLang.DataStructures.SlicePolyFunc
@@ -68,6 +73,7 @@ public def Cobj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.
 
 /-- The morphism-map component of the induced polynomial functor across
 slices of {lean}`Type` over {lean}`Fin` types. -/
+@[expose]
 public def hom {W Z : Skeleton} (C : Cont W Z)
   {A B : SkelType.SlObj W} : FamSl.Hom A B → FamSl.Hom (Obj C A) (Obj C B) :=
     (HomAdj.pf (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)).map
@@ -75,6 +81,7 @@ public def hom {W Z : Skeleton} (C : Cont W Z)
 /-- The least fixpoint, or object component of the initial algebra, of a polynomial
 endofunctor on a slice of {lean}`Type 0` over a finite type. -/
 public inductive Fix (W : Skeleton.{0}) (C : Cont W W) : SkelType.SlObj W where
+  /-- Provides every constructor (differentiated via shape) of {lean}`Fix`. -/
   | mk (w : SkelType.Obj W)
     (s : SkelType.Obj C.shape)
     (shape_prop : ULift.down (C.dsum (ULift.up s)) = w)
@@ -133,6 +140,7 @@ public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z 
 
 /-- The morphism-map component of the induced polynomial functor across
 slices of {lean}`Type` over {lean}`Fin` types. -/
+@[expose]
 public def hom {W Z : Skeleton} (C : Cont W Z)
   {A B : SkelType.SlObj W} : FamSl.Hom A B → FamSl.Hom (Obj C A) (Obj C B) :=
     (FamAdj.pf
@@ -142,6 +150,7 @@ public def hom {W Z : Skeleton} (C : Cont W Z)
 /-- The least fixpoint, or object component of the initial algebra, of a polynomial
 endofunctor on a slice of {lean}`Type 0` over a finite type. -/
 public inductive Fix (W : Skeleton.{0}) (C : Cont W W) : SkelType.SlObj W where
+  /-- Provides every constructor (differentiated via shape) of {lean}`Fix`. -/
   | mk (w : SkelType.Obj W)
     (s : SkelType.Obj <| C.shape w)
     (cf : (d : SkelType.Obj W) → (SkelType.Obj <| C.dir w s d) → Fix W C d) :
