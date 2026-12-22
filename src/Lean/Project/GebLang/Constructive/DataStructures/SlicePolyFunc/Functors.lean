@@ -21,7 +21,7 @@ For an extensive reference on polynomial functors, see
 namespace GebLang.DataStructures.SlicePolyFunc
 
 open scoped CategoryTheory
-open CategoryTheory (Iso Cat.of)
+open CategoryTheory (Cat.of)
 open GebLang.Category.ConstructiveFunctorComp renaming comp → fcomp
 open GebLang.Category.TypeFam (FamSl.Obj FamSl.Hom)
 
@@ -89,7 +89,7 @@ public def uncurryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ 
 
 /-- {lean}`(pf f g h).obj` and {name}`Cobj` are isomorphic. -/
 public def curryObjIso {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
-    (A : FamSl.Obj W) : Iso (C := FamSl.Obj Z) ((pf f g h).obj A) (Cobj f g h A) where
+    (A : FamSl.Obj W) : (pf f g h).obj A ≅ Cobj f g h A where
   hom := curryObj f g h A
   inv := uncurryObj f g h A
 
@@ -146,8 +146,7 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ Fam
 {name}`dp` and {name}`bc` (connected by an isomorphism of
 {name}`FamSl.Obj` categories given by {name}`famElSwap`). -/
 public def raIsodpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
-    @CategoryTheory.Iso (FamSl.Obj X ⥤ FamSl.Obj Z) constructiveFunctorCat
-      (ra (X := X) (Z := Z) E) (dpCompBC (X := X) (Z := Z) E) where
+    ra (X := X) (Z := Z) E ≅ dpCompBC (X := X) (Z := Z) E where
   hom := {
     app A z f e := f e.1 e.2
     naturality A B f := rfl
