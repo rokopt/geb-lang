@@ -34,7 +34,7 @@ public abbrev Hom : C ⥤ D → C ⥤ D → Type (max u₁ v₂) := @NatTrans C 
 @[expose]
 public def id (F : C ⥤ D) : Hom F F where
   app X := 𝟙 (F.obj X)
-  naturality X Y f := by simp only [Category.id_comp, Category.comp_id]
+  naturality X Y f := by simp
 
 /-- Composition in the functor category, without {name}`Classical.choice`. -/
 @[expose]
