@@ -72,7 +72,7 @@ public structure Cobj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ 
     (A : FamSl.Obj W) (z : Z) : Type u where
   /-- A choice of shape. -/
   pfs : Y
-  /-- A proof that {lean}`Cobj.pfs` has the expected codomain. -/
+  /-- A proof that {name}`Cobj.pfs` has the expected codomain. -/
   pfs_prop : h pfs = z
   /-- An assignment of a domain element to each direction at the chosen shape. -/
   pfd : (d : X) → (dir_prop : g d = pfs) → A (f d)
@@ -87,7 +87,7 @@ public def uncurryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ 
     (A : FamSl.Obj W) : FamSl.Hom (X := Z) (Cobj f g h A) ((pf f g h).obj A) :=
   fun _ el ↦ ⟨ ⟨ el.pfs, el.pfs_prop ⟩ , el.pfd ⟩
 
-/-- {lean}`(pf f g h).obj` and {lean}`Cobj` are isomorphic. -/
+/-- {lean}`(pf f g h).obj` and {name}`Cobj` are isomorphic. -/
 public def curryObjIso {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) : Iso (C := FamSl.Obj Z) ((pf f g h).obj A) (Cobj f g h A) :=
   {
@@ -128,8 +128,8 @@ public def ra {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj
   obj A z := (x : X) → E z x → A x
   map f _ a x := f x ∘ a x
 
-/-- Compose {lean}`dp` and {lean}`bc` (connected by an isomorphism of
-{lean}`FamSl.Obj` categories given by {lean}`famElSwap`). -/
+/-- Compose {name}`dp` and {name}`bc` (connected by an isomorphism of
+{name}`FamSl.Obj` categories given by {name}`famElSwap`). -/
 @[expose]
 public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj Z :=
   fcomp
@@ -144,9 +144,9 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ Fam
     (famElSwap E)
     (dp Z (fun z ↦ Σ x : X, E z x))
 
-/-- {lean}`ra` is (naturally isomorphic to) a composite of
-{lean}`dp` and {lean}`bc` (connected by an isomorphism of
-{lean}`FamSl.Obj` categories given by {lean}`famElSwap`). -/
+/-- {name}`ra` is (naturally isomorphic to) a composite of
+{name}`dp` and {name}`bc` (connected by an isomorphism of
+{name}`FamSl.Obj` categories given by {name}`famElSwap`). -/
 public def raIsodpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
   @CategoryTheory.Iso (FamSl.Obj X ⥤ FamSl.Obj Z) constructiveFunctorCat
     (ra (X := X) (Z := Z) E) (dpCompBC (X := X) (Z := Z) E) :=
@@ -168,7 +168,7 @@ public def pf {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
     FamSl.Obj W ⥤ FamSl.Obj Z :=
   fcomp (ra E_T) (ds Z T1)
 
-/-- Explicit form of {lean}`pf`, for documentation and rewriting. -/
+/-- Explicit form of {name}`pf`, for documentation and rewriting. -/
 public theorem obj_eq {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
     (A : FamSl.Obj W) (z : Z) :
         (pf T1 E_T).obj A z = (Σ s : T1 z, (w : W) → E_T ⟨ z, s ⟩ w → A w) :=

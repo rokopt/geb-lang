@@ -11,7 +11,7 @@ public import GebLang.Constructive.Category.Functor
 /-! # Constructive {lit}`CategoryTheory.Adjunction` definitions
 
 Since mathlib's {lit}`CategoryTheory.Adjunction` depends (unnecessarily) on
-{lean}`Classical.choice`, we implement an isomorphic constructive version.
+{name}`Classical.choice`, we implement an isomorphic constructive version.
 -/
 
 namespace GebLang.Category
@@ -27,7 +27,7 @@ variable [DCat : CategoryTheory.Category.{v₂, u₂} D]
 
 /-- A definition of adjunction which is practically equal to
 mathlib's but uses constructive functor composition rather
-than mathlib's composition which depends on {lean}`Classical.choice`. -/
+than mathlib's composition which depends on {name}`Classical.choice`. -/
 public structure ConstructiveAdjunction (F : C ⥤ D) (G : D ⥤ C) where
   /-- Unit natural transformation -/
   unit : 𝟭 C ⟶ comp F G

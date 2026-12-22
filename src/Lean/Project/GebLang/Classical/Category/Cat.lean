@@ -7,12 +7,12 @@ module
 
 public import GebLang.Constructive.Category.Cat
 
-/-! # Equality of {lean}`CategoryTheory.Category` instances for {lean}`CategoryTheory.Cat`
+/-! # Equality of {name}`CategoryTheory.Category` instances for {name}`CategoryTheory.Cat`
 
-We show that our constructive instance of {lean}`CategoryTheory.Category` for
-{lean}`CategoryTheory.Cat` -- exhibiting the category of categories as a category --
+We show that our constructive instance of {name}`CategoryTheory.Category` for
+{name}`CategoryTheory.Cat` -- exhibiting the category of categories as a category --
 is definitionally equal to mathlib's version (which depends unnecessarily
-on {lean}`Classical.choice`).
+on {name}`Classical.choice`).
 -/
 
 namespace GebLang.Category.CategoryEq

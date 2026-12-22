@@ -29,7 +29,7 @@ open GebLang.Category
 open GebLang.Category.TypeFam
 open FintypeCat
 
-/-- Container for a polynomial functor internal to {lean}`FintypeCat.Skeleton`,
+/-- Container for a polynomial functor internal to {name}`FintypeCat.Skeleton`,
 in category-theoretic style with two objects (directions and shapes)
 between the domain and codomain, and morphisms from directions to domain,
 directions to shapes, and shapes to codomain. -/
@@ -46,12 +46,12 @@ public structure Cont (W Z : Skeleton.{0}) : Type 0 where
   dsum : shape ⟶ Z
 
 /-- The object-map component of the induced polynomial functor across
-slices of {lean}`Type` over {lean}`Fin` types. -/
+slices of {lean}`Type` over {name}`Fin` types. -/
 @[expose]
 public def Obj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.SlObj Z :=
   (HomAdj.pf (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)).obj
 
-/-- Explicit form of {lean}`Obj`, for documentation and rewriting. -/
+/-- Explicit form of {name}`Obj`, for documentation and rewriting. -/
 public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z : Fin Z.len) :
   Obj C A z =
   Σ s : { s' : Fin C.shape.len // ULift.down (C.dsum (ULift.up s')) = z },
@@ -64,7 +64,7 @@ public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z 
     (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)
     A z
 
-/-- Curried form of {lean}`Obj`. -/
+/-- Curried form of {name}`Obj`. -/
 public def Cobj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.SlObj Z :=
   HomAdj.Cobj
     (W := SkelType.Obj W) (X := SkelType.Obj C.dir)
@@ -72,7 +72,7 @@ public def Cobj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.
     (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)
 
 /-- The morphism-map component of the induced polynomial functor across
-slices of {lean}`Type` over {lean}`Fin` types. -/
+slices of {lean}`Type` over {name}`Fin` types. -/
 @[expose]
 public def hom {W Z : Skeleton} (C : Cont W Z)
   {A B : SkelType.SlObj W} : FamSl.Hom A B → FamSl.Hom (Obj C A) (Obj C B) :=
@@ -81,7 +81,7 @@ public def hom {W Z : Skeleton} (C : Cont W Z)
 /-- The least fixpoint, or object component of the initial algebra, of a polynomial
 endofunctor on a slice of {lean}`Type 0` over a finite type. -/
 public inductive Fix (W : Skeleton.{0}) (C : Cont W W) : SkelType.SlObj W where
-  /-- Provides every constructor (differentiated via shape) of {lean}`Fix`. -/
+  /-- Provides every constructor (differentiated via shape) of {name}`Fix`. -/
   | mk (w : SkelType.Obj W)
     (s : SkelType.Obj C.shape)
     (shape_prop : ULift.down (C.dsum (ULift.up s)) = w)
@@ -91,13 +91,13 @@ public inductive Fix (W : Skeleton.{0}) (C : Cont W W) : SkelType.SlObj W where
     Fix W C w
 
 /-- The morphism component of the initial algebra of the functor induced
-by a {lean}`Cont`. -/
+by a {name}`Cont`. -/
 public def fIn {W : Skeleton.{0}} {C : Cont W W} :
   FamSl.Hom (X := SkelType.Obj W) (Obj C (Fix W C)) (Fix W C) :=
     fun w el ↦ Fix.mk w el.1.val el.1.property el.2
 
 /-- The inverse of the morphism component of the initial algebra of the functor induced
-by a {lean}`Cont`. -/
+by a {name}`Cont`. -/
 public def fOut {W : Skeleton.{0}} {C : Cont W W} :
   FamSl.Hom (X := SkelType.Obj W) (Fix W C) (Obj C (Fix W C)) :=
     fun w el ↦ match el with
@@ -111,7 +111,7 @@ open GebLang.Category
 open GebLang.Category.TypeFam
 open FintypeCat
 
-/-- Container for a polynomial functor internal to {lean}`FintypeCat.Skeleton`,
+/-- Container for a polynomial functor internal to {name}`FintypeCat.Skeleton`,
 in discrete-presheaf style with a (finite) slice of the codomain (the
 type of shapes) and a mapping from its sigma type to a (finite) slice of the
 domain (the type of directions). -/
@@ -122,14 +122,14 @@ public structure Cont (W Z : Skeleton.{0}) : Type 0 where
   dir : (z : SkelType.Obj Z) → SkelType.Obj (shape z) → SkelType.Obj W → Skeleton.{0}
 
 /-- The object-map component of the induced polynomial functor across
-slices of {lean}`Type` over {lean}`Fin` types. -/
+slices of {lean}`Type` over {name}`Fin` types. -/
 @[expose]
 public def Obj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.SlObj Z :=
   (FamAdj.pf
     (W := SkelType.Obj W) (Z := SkelType.Obj Z)
     (SkelType.Obj ∘ C.shape) (fun s ↦ SkelType.Obj ∘ C.dir s.1 s.2)).obj
 
-/-- Explicit form of {lean}`Obj`, for documentation and rewriting. -/
+/-- Explicit form of {name}`Obj`, for documentation and rewriting. -/
 public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z : SkelType.Obj Z) :
   Obj C A z =
     Σ s : SkelType.Obj (C.shape z), (w : SkelType.Obj W) → SkelType.Obj (C.dir z s w) → A w :=
@@ -139,7 +139,7 @@ public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z 
     A z
 
 /-- The morphism-map component of the induced polynomial functor across
-slices of {lean}`Type` over {lean}`Fin` types. -/
+slices of {lean}`Type` over {name}`Fin` types. -/
 @[expose]
 public def hom {W Z : Skeleton} (C : Cont W Z)
   {A B : SkelType.SlObj W} : FamSl.Hom A B → FamSl.Hom (Obj C A) (Obj C B) :=
@@ -150,20 +150,20 @@ public def hom {W Z : Skeleton} (C : Cont W Z)
 /-- The least fixpoint, or object component of the initial algebra, of a polynomial
 endofunctor on a slice of {lean}`Type 0` over a finite type. -/
 public inductive Fix (W : Skeleton.{0}) (C : Cont W W) : SkelType.SlObj W where
-  /-- Provides every constructor (differentiated via shape) of {lean}`Fix`. -/
+  /-- Provides every constructor (differentiated via shape) of {name}`Fix`. -/
   | mk (w : SkelType.Obj W)
     (s : SkelType.Obj <| C.shape w)
     (cf : (d : SkelType.Obj W) → (SkelType.Obj <| C.dir w s d) → Fix W C d) :
     Fix W C w
 
 /-- The morphism component of the initial algebra of the functor induced
-by a {lean}`Cont`. -/
+by a {name}`Cont`. -/
 public def fIn {W : Skeleton.{0}} {C : Cont W W} :
   FamSl.Hom (X := SkelType.Obj W) (Obj C (Fix W C)) (Fix W C) :=
     fun w el ↦ Fix.mk w el.1 el.2
 
 /-- The inverse of the morphism component of the initial algebra of the functor induced
-by a {lean}`Cont`. -/
+by a {name}`Cont`. -/
 public def fOut {W : Skeleton.{0}} {C : Cont W W} :
   FamSl.Hom (X := SkelType.Obj W) (Fix W C) (Obj C (Fix W C)) :=
     fun w el ↦ match el with | Fix.mk w s cf => ⟨ s, cf ⟩

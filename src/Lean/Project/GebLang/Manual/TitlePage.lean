@@ -15,7 +15,7 @@ open GebLang.DataStructures.SlicePolyFunc
 ## 1. Data structures
 
 Geb's data structures are founded on initial algebras of polynomial functors,
-beginning with {lean}`FamSPF.Fix`.
+beginning with {name}`FamSPF.Fix`.
 
 ## 2. Index
 

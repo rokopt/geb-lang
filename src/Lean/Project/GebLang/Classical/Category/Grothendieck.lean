@@ -12,7 +12,7 @@ public import Mathlib.CategoryTheory.Grothendieck
 
 We show that our constructive definition of {lit}`CategoryTheory.Grothendieck`
 is isomorphic to mathlib's version (which depends unnecessarily
-on {lean}`Classical.choice`).
+on {name}`Classical.choice`).
 -/
 
 namespace GebLang.Category

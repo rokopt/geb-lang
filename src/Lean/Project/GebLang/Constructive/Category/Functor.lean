@@ -7,11 +7,11 @@ module
 
 public import Mathlib.CategoryTheory.NatTrans
 
-/-! # Constructive {lean}`CategoryTheory.Category` instance for {lean}`CategoryTheory.Functor`
+/-! # Constructive {name}`CategoryTheory.Category` instance for {name}`CategoryTheory.Functor`
 
 Since mathlib's {lit}`CategoryTheory.Functor.category` instance of
-{lean}`CategoryTheory.Category` for functor categories (with natural
-transformations as morphisms) depends (unnecessarily) on {lean}`Classical.choice`,
+{name}`CategoryTheory.Category` for functor categories (with natural
+transformations as morphisms) depends (unnecessarily) on {name}`Classical.choice`,
 we implement a definitionally-equal constructive version.
 -/
 
@@ -25,11 +25,11 @@ variable {C : Type u₁} {D : Type u₂}
 variable [CCat : Category.{v₁, u₁} C] [DCat : Category.{v₂, u₂} D]
 
 /-- Abbreviation for mathlib's type of natural transformations between
-functors from {lean}`CCat` to {lean}`DCat`.
+functors from {name}`CCat` to {name}`DCat`.
 -/
 public abbrev Hom := @NatTrans C CCat D DCat
 
-/-- Identity in the functor category, without {lean}`Classical.choice`. -/
+/-- Identity in the functor category, without {name}`Classical.choice`. -/
 @[expose]
 public def id (F : C ⥤ D) : Hom F F :=
   {
@@ -37,7 +37,7 @@ public def id (F : C ⥤ D) : Hom F F :=
     naturality := fun X Y f ↦ by simp only [Category.id_comp, Category.comp_id]
   }
 
-/-- Composition in the functor category, without {lean}`Classical.choice`. -/
+/-- Composition in the functor category, without {name}`Classical.choice`. -/
 @[expose]
 public def comp {F G H : C ⥤ D} (α : Hom F G) (β : Hom G H) : (Hom F H) :=
   {
@@ -45,7 +45,7 @@ public def comp {F G H : C ⥤ D} (α : Hom F G) (β : Hom G H) : (Hom F H) :=
     naturality := fun X Y f ↦ by simp
   }
 
-/-- Operations in the functor category, without {lean}`Classical.choice`. -/
+/-- Operations in the functor category, without {name}`Classical.choice`. -/
 public instance categoryStruct : CategoryStruct.{max u₁ v₂} (C ⥤ D) :=
   {
     Hom := Hom
@@ -53,20 +53,20 @@ public instance categoryStruct : CategoryStruct.{max u₁ v₂} (C ⥤ D) :=
     comp := comp
   }
 
-/-- Left-identity law in the functor category, without {lean}`Classical.choice`. -/
+/-- Left-identity law in the functor category, without {name}`Classical.choice`. -/
 public theorem id_comp {F G : C ⥤ D} (α : Hom F G) : comp (id F) α = α :=
   by unfold comp id; simp
 
-/-- Right-identity law in the functor category, without {lean}`Classical.choice`. -/
+/-- Right-identity law in the functor category, without {name}`Classical.choice`. -/
 public theorem comp_id {F G : C ⥤ D} (α : Hom F G) : comp α (id G) = α :=
   by unfold comp id; simp
 
-/-- Associativity law in the functor category, without {lean}`Classical.choice`. -/
+/-- Associativity law in the functor category, without {name}`Classical.choice`. -/
 public theorem assoc {F G H J : C ⥤ D} (α : Hom F G) (β : Hom G H) (γ : Hom H J) :
   comp (comp α β) γ = comp α (comp β γ) :=
     by unfold comp; simp
 
-/-- Constructive {lean}`Category` instance for functor categories. -/
+/-- Constructive {name}`Category` instance for functor categories. -/
 public instance constructiveFunctorCat : Category.{max u₁ v₂} (C ⥤ D) where
   Hom := NatTrans
   id := id

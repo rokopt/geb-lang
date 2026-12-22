@@ -7,11 +7,11 @@ module
 
 public import Mathlib.CategoryTheory.Category.Cat
 
-/-! # Constructive {lean}`CategoryTheory.Category` instance for {lean}`CategoryTheory.Cat`
+/-! # Constructive {name}`CategoryTheory.Category` instance for {name}`CategoryTheory.Cat`
 
-Since mathlib's {lean}`CategoryTheory.Cat.category` instance of {lean}`CategoryTheory.Category` for
-{lean}`CategoryTheory.Cat` -- exhibiting the category of categories as a category --
-depends (unnecessarily) on {lean}`Classical.choice`, we implement a
+Since mathlib's {name}`CategoryTheory.Cat.category` instance of {name}`CategoryTheory.Category` for
+{name}`CategoryTheory.Cat` -- exhibiting the category of categories as a category --
+depends (unnecessarily) on {name}`Classical.choice`, we implement a
 definitionally-equal constructive version.
 -/
 
@@ -23,7 +23,7 @@ universe u v
 
 namespace ConstructiveFunctorComp
 
-/-- Functor composition without {lean}`Classical.choice`. -/
+/-- Functor composition without {name}`Classical.choice`. -/
 @[expose]
 public def comp.{v₁, v₂, v₃, u₁, u₂, u₃} {C : Type u₁} {D : Type u₂} {E : Type u₃}
   [CCat : Category.{v₁, u₁} C] [DCat : Category.{v₂, u₂} D] [ECat : Category.{v₃, u₃} E]
@@ -35,15 +35,15 @@ public def comp.{v₁, v₂, v₃, u₁, u₂, u₃} {C : Type u₁} {D : Type u
       map_comp := fun f g ↦ by simp
     }
 
-/-- Left-identity law of functor composition, without {lean}`Classical.choice`. -/
+/-- Left-identity law of functor composition, without {name}`Classical.choice`. -/
 public theorem id_comp : ∀ {X Y : Cat} (f : X ⥤ Y), comp (Functor.id X) f = f :=
   fun _ ↦ rfl
 
-/-- Right-identity law of functor composition, without {lean}`Classical.choice`. -/
+/-- Right-identity law of functor composition, without {name}`Classical.choice`. -/
 public theorem comp_id : ∀ {X Y : Cat} (f : X ⥤ Y), comp f (Functor.id Y) = f :=
   fun _ ↦ rfl
 
-/-- Associativity law of functor composition, without {lean}`Classical.choice`. -/
+/-- Associativity law of functor composition, without {name}`Classical.choice`. -/
 public theorem comp_assoc : ∀ {W X Y Z : Cat} (f : ↑W ⥤ ↑X) (g : ↑X ⥤ ↑Y) (h : ↑Y ⥤ ↑Z),
     comp (comp f g) h = comp f (comp g h) :=
   fun _ _ _ ↦ rfl
@@ -58,11 +58,11 @@ open scoped ConstructiveFunctorComp
 categories, which we reuse. -/
 public abbrev Hom := CategoryTheory.Cat.Hom
 
-/-- Identity in the category of categories, without {lean}`Classical.choice`. -/
+/-- Identity in the category of categories, without {name}`Classical.choice`. -/
 @[expose]
 public def id (X : Cat.{v, u}) : Hom X X := { toFunctor := Functor.id X }
 
-/-- Composition in the category of categories, without {lean}`Classical.choice`. -/
+/-- Composition in the category of categories, without {name}`Classical.choice`. -/
 @[expose]
 public def comp {X Y Z : Cat.{v, u}} (F : Hom X Y) (G : Hom Y Z) : (Hom X Z) :=
   {toFunctor :=
@@ -70,7 +70,7 @@ public def comp {X Y Z : Cat.{v, u}} (F : Hom X Y) (G : Hom Y Z) : (Hom X Z) :=
       (CategoryTheory.Cat.Hom.toFunctor F)
       (CategoryTheory.Cat.Hom.toFunctor G) }
 
-/-- Operations in the category of categories, without {lean}`Classical.choice`. -/
+/-- Operations in the category of categories, without {name}`Classical.choice`. -/
 public instance categoryStruct : CategoryStruct.{max v u} Cat.{v, u} :=
   {
     Hom := Hom
@@ -78,21 +78,21 @@ public instance categoryStruct : CategoryStruct.{max v u} Cat.{v, u} :=
     comp := comp
   }
 
-/-- Left-identity law in the wrapped category of categories, without {lean}`Classical.choice`. -/
+/-- Left-identity law in the wrapped category of categories, without {name}`Classical.choice`. -/
 public theorem id_comp : ∀ {X Y : Cat} (f : Hom X Y), comp (id X) f = f :=
   fun _ ↦ rfl
 
-/-- Right-identity law in the wrapped category of categories, without {lean}`Classical.choice`. -/
+/-- Right-identity law in the wrapped category of categories, without {name}`Classical.choice`. -/
 public theorem comp_id : ∀ {X Y : Cat} (f : Hom X Y), comp f (id Y) = f :=
   fun _ ↦ rfl
 
-/-- Associativity law in the wrapped category of categories, without {lean}`Classical.choice`. -/
+/-- Associativity law in the wrapped category of categories, without {name}`Classical.choice`. -/
 public theorem assoc {W X Y Z : Cat} (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) :
   (f ≫ g) ≫ h = f ≫ g ≫ h :=
     by aesop_cat
 
-/-- {lean}`LargeCategory` instance for the wrapped category of categories,
-without {lean}`Classical.choice`. -/
+/-- {name}`LargeCategory` instance for the wrapped category of categories,
+without {name}`Classical.choice`. -/
 public instance constructiveCat : LargeCategory.{max v u} Cat.{v, u} :=
   {
     toCategoryStruct := categoryStruct
