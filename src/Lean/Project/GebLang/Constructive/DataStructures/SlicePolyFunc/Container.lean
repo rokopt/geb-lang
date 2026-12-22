@@ -100,7 +100,7 @@ by a {name}`Cont`. -/
 public def fOut {W : Skeleton.{0}} {C : Cont W W} :
     FamSl.Hom (X := SkelType.Obj W) (Fix W C) (Obj C (Fix W C)) :=
   fun w el ↦ match el with
-    | Fix.mk w s shape_prop cf => ⟨ ⟨ s , shape_prop ⟩ , cf ⟩
+    | Fix.mk w s shape_prop cf => ⟨⟨s, shape_prop⟩, cf⟩
 
 end HomSPF
 
@@ -165,7 +165,7 @@ public def fIn {W : Skeleton.{0}} {C : Cont W W} :
 by a {name}`Cont`. -/
 public def fOut {W : Skeleton.{0}} {C : Cont W W} :
     FamSl.Hom (X := SkelType.Obj W) (Fix W C) (Obj C (Fix W C)) :=
-  fun w el ↦ match el with | Fix.mk w s cf => ⟨ s, cf ⟩
+  fun w el ↦ match el with | Fix.mk w s cf => ⟨s, cf⟩
 
 end FamSPF
 

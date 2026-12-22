@@ -39,7 +39,7 @@ public def bc {X Y : Type u} (f : Y ⟶ X) : FamSl.Obj X ⥤ FamSl.Obj Y where
 @[expose]
 public def ds {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X ⥤ FamSl.Obj Y where
   obj A y := Σ (x : { x' : X // f x' = y }), A x
-  map g _ a := ⟨ ⟨ a.1.val , a.1.property ⟩ , g a.1.val a.2 ⟩
+  map g _ a := ⟨⟨a.1.val , a.1.property⟩, g a.1.val a.2⟩
 
 /-- The dependent-product functor across slices of {lean}`Type` induced by a morphism. -/
 @[expose]
@@ -85,7 +85,7 @@ public def curryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
 /-- Uncurry {lean}`(pf f g h).obj`. -/
 public def uncurryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) : FamSl.Hom (X := Z) (Cobj f g h A) ((pf f g h).obj A) :=
-  fun _ el ↦ ⟨ ⟨ el.pfs, el.pfs_prop ⟩ , el.pfd ⟩
+  fun _ el ↦ ⟨⟨el.pfs, el.pfs_prop⟩, el.pfd⟩
 
 /-- {lean}`(pf f g h).obj` and {name}`Cobj` are isomorphic. -/
 public def curryObjIso {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
@@ -110,14 +110,14 @@ public def bc (X : Type u) (Y : FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj (FamEl 
 /-- The dependent-sum functor across slices of {lean}`Type` induced by a type family. -/
 @[expose]
 public def ds (Y : Type u) (X : FamSl.Obj Y) : FamSl.Obj (FamEl X) ⥤ FamSl.Obj Y where
-  obj A y := Σ x : X y, A ⟨ y , x ⟩
-  map g y a := ⟨ a.1 , g ⟨ y, a.1 ⟩ a.2 ⟩
+  obj A y := Σ x : X y, A ⟨y, x⟩
+  map g y a := ⟨a.1, g ⟨y, a.1⟩ a.2⟩
 
 /-- The dependent-product functor across slices of {lean}`Type` induced by a type family. -/
 @[expose]
 public def dp (Y : Type u) (X : FamSl.Obj Y) : FamSl.Obj (FamEl X) ⥤ FamSl.Obj Y where
-  obj A y := (x : X y) → A ⟨ y, x ⟩
-  map g y a x := g ⟨ y, x ⟩ (a x)
+  obj A y := (x : X y) → A ⟨y, x⟩
+  map g y a x := g ⟨y, x⟩ (a x)
 
 /-- Dependent product following base change -- the right-adjoint component of a
 polynomial functor across slices of {lean}`Type` induced by type families. -/
@@ -153,7 +153,7 @@ public def raIsodpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
     naturality A B f := rfl
   }
   inv := {
-    app A z f x e := f ⟨ x , e ⟩
+    app A z f x e := f ⟨x , e⟩
     naturality A B f := rfl
   }
 
@@ -167,7 +167,7 @@ public def pf {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
 /-- Explicit form of {name}`pf`, for documentation and rewriting. -/
 public theorem obj_eq {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
     (A : FamSl.Obj W) (z : Z) :
-        (pf T1 E_T).obj A z = (Σ s : T1 z, (w : W) → E_T ⟨ z, s ⟩ w → A w) :=
+        (pf T1 E_T).obj A z = (Σ s : T1 z, (w : W) → E_T ⟨z, s⟩ w → A w) :=
   rfl
 
 end FamAdj

@@ -89,16 +89,16 @@ a {name}`FamSl.Obj` of a dependent-sum type. -/
 public def famElSwap {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
     FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x)) ⥤
     FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x)) where
-  obj := fun e f ↦ e ⟨ f.2.1 , f.1 , f.2.2 ⟩
-  map := fun e f ↦ e ⟨ f.2.1 , f.1 , f.2.2 ⟩
+  obj := fun e f ↦ e ⟨f.2.1, f.1, f.2.2⟩
+  map := fun e f ↦ e ⟨f.2.1, f.1, f.2.2⟩
 
 /-- Invert {name}`famElSwap`. -/
 @[expose]
 public def famElSwapInv {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
     FamSl.Obj (FamEl (fun z : Z ↦ Σ x : X, E z x)) ⥤
     FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x)) where
-  obj := fun e f ↦ e ⟨ f.2.1 , f.1 , f.2.2 ⟩
-  map := fun e f ↦ e ⟨ f.2.1 , f.1 , f.2.2 ⟩
+  obj := fun e f ↦ e ⟨f.2.1, f.1, f.2.2⟩
+  map := fun e f ↦ e ⟨f.2.1, f.1, f.2.2⟩
 
 /-- {name}`famElSwap` as a morphism in the category of categories. -/
 @[expose]
