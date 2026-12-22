@@ -29,7 +29,8 @@ variable [CCat : CategoryTheory.Category.{v₁, u₁} C]
 variable [DCat : CategoryTheory.Category.{v₂, u₂} D]
 variable (F : C ⥤ D) (G : D ⥤ C)
 
-/-- Isomorphism (in {lean}`Type`) of constructive and classical definitions
+/--
+Isomorphism (in {lean}`Type`) of constructive and classical definitions
 of adjunctions.
 -/
 public def adjIso :

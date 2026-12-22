@@ -52,8 +52,10 @@ public def transportMap {X Y : Obj F} (f g : X.base ⟶ Y.base) (eqfg : f = g) :
 public structure Hom (X Y : Obj F) : Type (max v v₂) where
   /-- A morphism between the base objects. -/
   base : X.base ⟶ Y.base
-  /-- A morphism from the {lean}`F.map` of the domain fiber object to
-  the codomain fiber object. -/
+  /--
+  A morphism from the {lean}`F.map` of the domain fiber object to
+  the codomain fiber object.
+  -/
   fiber : (F.map base).toFunctor.obj X.fiber ⟶ Y.fiber
 
 /-- Lift an equality of base morphisms to an equality of their maps. -/

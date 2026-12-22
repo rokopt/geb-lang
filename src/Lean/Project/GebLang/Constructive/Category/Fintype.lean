@@ -23,9 +23,11 @@ namespace SkelType
 open FintypeCat (Skeleton)
 open TypeFam (FamSl.Obj)
 
-/-- {name}`Fin` type of the cardinality of a {name}`FintypeCat.Skeleton` object.
+/--
+{name}`Fin` type of the cardinality of a {name}`FintypeCat.Skeleton` object.
 This is the object-map component of an inclusion of {lean}`FintypeCat.Skeleton.{0}`
-into {lean}`Type 0`. -/
+into {lean}`Type 0`.
+-/
 @[expose]
 public def Obj (S : Skeleton.{0}) : Type 0 := Fin S.len
 

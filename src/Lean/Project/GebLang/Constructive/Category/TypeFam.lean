@@ -74,9 +74,11 @@ namespace FamElCat
 open Sigma (fst)
 open ConstructiveCat (constructiveCat)
 
-/-- Shorthand for spelled-out {lit}`Σ` -- the category of elements of
+/--
+Shorthand for spelled-out {lit}`Σ` -- the category of elements of
 a type family viewed as a presheaf over the underlying type viewed as
-a discrete category. -/
+a discrete category.
+-/
 @[expose]
 public def FamEl {X : Type u} : FamSl.Obj.{u} X → Type u := Sigma
 
@@ -84,8 +86,10 @@ public def FamEl {X : Type u} : FamSl.Obj.{u} X → Type u := Sigma
 @[expose]
 public def fe1 {X : Type u} {Y : FamSl.Obj.{u} X} : FamEl Y ⟶ X := TypeCat.ofHom fst
 
-/-- Swap between representations of a parameterized {name}`FamSl.Obj` as
-a {name}`FamSl.Obj` of a dependent-sum type. -/
+/--
+Swap between representations of a parameterized {name}`FamSl.Obj` as
+a {name}`FamSl.Obj` of a dependent-sum type.
+-/
 @[expose]
 public def famElSwap {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
     FamSl.Obj (FamEl (fun x : X ↦ Σ z : Z, E z x)) ⥤

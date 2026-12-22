@@ -20,8 +20,10 @@ namespace GebLang.Category.CategoryEq
 
 universe u v
 
-/-- Definitional equality of constructive and classical category instances
-for the category of categories. -/
+/--
+Definitional equality of constructive and classical category instances
+for the category of categories.
+-/
 public theorem cat_eq :
     ConstructiveCat.constructiveCat.{u, v} = CategoryTheory.Cat.category.{v, u} :=
   rfl

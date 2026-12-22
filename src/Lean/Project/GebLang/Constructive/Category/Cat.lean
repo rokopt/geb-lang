@@ -56,8 +56,10 @@ end ConstructiveFunctorComp
 
 namespace ConstructiveCat
 
-/-- Abbreviation for mathlib's type of morphisms in the category of
-categories, which we reuse. -/
+/--
+Abbreviation for mathlib's type of morphisms in the category of
+categories, which we reuse.
+-/
 public abbrev Hom : Cat.{v, u} → Cat.{v, u} → Type (max u v) := CategoryTheory.Cat.Hom.{v, u}
 
 /-- Identity in the category of categories, without {name}`Classical.choice`. -/
@@ -91,8 +93,10 @@ public theorem assoc {W X Y Z : Cat.{v, u}} (f : W ⟶ X) (g : X ⟶ Y) (h : Y �
     (f ≫ g) ≫ h = f ≫ g ≫ h := by
   aesop_cat
 
-/-- {name}`LargeCategory` instance for the wrapped category of categories,
-without {name}`Classical.choice`. -/
+/--
+{name}`LargeCategory` instance for the wrapped category of categories,
+without {name}`Classical.choice`.
+-/
 public instance constructiveCat : LargeCategory.{max v u} Cat.{v, u} where
   toCategoryStruct := categoryStruct
   id_comp := id_comp

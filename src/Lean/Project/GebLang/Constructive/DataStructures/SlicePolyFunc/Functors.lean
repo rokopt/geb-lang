@@ -49,14 +49,18 @@ public def dp {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X ⥤ FamSl.Obj Y where
   obj A y := (x : X) → f x = y → A x
   map g _ a x in_image := g x <| a x in_image
 
-/-- Dependent product following base change -- the right-adjoint component of a
-polynomial functor across slices of {lean}`Type` induced by morphisms. -/
+/--
+Dependent product following base change -- the right-adjoint component of a
+polynomial functor across slices of {lean}`Type` induced by morphisms.
+-/
 @[expose]
 public def ra {X Y Z : Type u} (f : Y ⟶ X) (g : Y ⟶ Z) : FamSl.Obj X ⥤ FamSl.Obj Z :=
   fcomp (bc f) (dp g)
 
-/-- Dependent sum following dependent product following base change --
-the polynomial functor across slices of {lean}`Type` induced by morphisms. -/
+/--
+Dependent sum following dependent product following base change --
+the polynomial functor across slices of {lean}`Type` induced by morphisms.
+-/
 @[expose]
 public def pf {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z) :
     FamSl.Obj W ⥤ FamSl.Obj Z :=
@@ -122,17 +126,21 @@ public def dp (Y : Type u) (X : FamSl.Obj Y) : FamSl.Obj (FamEl X) ⥤ FamSl.Obj
   obj A y := (x : X y) → A ⟨y, x⟩
   map g y a x := g ⟨y, x⟩ (a x)
 
-/-- Dependent product following base change -- the right-adjoint component of a
-polynomial functor across slices of {lean}`Type` induced by type families. -/
+/--
+Dependent product following base change -- the right-adjoint component of a
+polynomial functor across slices of {lean}`Type` induced by type families.
+-/
 @[expose]
 public def ra {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj Z where
   obj A z := (x : X) → E z x → A x
   map f _ a x := f x ∘ a x
 
-/-- Compose the isomorphism {name}`famElSwap` before {name}`dp` to flip the
+/--
+Compose the isomorphism {name}`famElSwap` before {name}`dp` to flip the
 parameters of the sigma type of the domain slice object, thus making it match
 the codomain of the base change which, when composed before the composite,
-produces the right-adjoint component of a polynomial functor. -/
+produces the right-adjoint component of a polynomial functor.
+-/
 @[expose]
 public def dpCompSwap {X Z : Type u} (E : Z → FamSl.Obj X) :
     FamSl.Obj (FamEl fun x ↦ Σ z : Z, E z x) ⥤ FamSl.Obj Z :=
@@ -143,8 +151,10 @@ public def dpCompSwap {X Z : Type u} (E : Z → FamSl.Obj X) :
     (famElSwap E)
     (dp Z (fun z ↦ Σ x : X, E z x))
 
-/-- Compose {name}`dp` and {name}`bc` (connected by an isomorphism of
-{name}`FamSl.Obj` categories given by {name}`famElSwap`). -/
+/--
+Compose {name}`dp` and {name}`bc` (connected by an isomorphism of
+{name}`FamSl.Obj` categories given by {name}`famElSwap`).
+-/
 @[expose]
 public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj Z :=
   fcomp
@@ -154,9 +164,11 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ Fam
     (bc X (fun x ↦ Σ z : Z, E z x)) <|
   dpCompSwap (X := X) (Z := Z) E
 
-/-- {name}`ra` is (naturally isomorphic to) a composite of
+/--
+{name}`ra` is (naturally isomorphic to) a composite of
 {name}`dp` and {name}`bc` (connected by an isomorphism of
-{name}`FamSl.Obj` categories given by {name}`famElSwap`). -/
+{name}`FamSl.Obj` categories given by {name}`famElSwap`).
+-/
 public def raIsodpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
     @CategoryTheory.Iso (FamSl.Obj X ⥤ FamSl.Obj Z) constructiveFunctorCat
       (ra (X := X) (Z := Z) E) (dpCompBC (X := X) (Z := Z) E) where
@@ -169,8 +181,10 @@ public def raIsodpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
     naturality A B f := rfl
   }
 
-/-- Dependent sum following dependent product following base change --
-the polynomial functor across slices of {lean}`Type` induced by type families. -/
+/--
+Dependent sum following dependent product following base change --
+the polynomial functor across slices of {lean}`Type` induced by type families.
+-/
 @[expose]
 public def pf {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W) :
     FamSl.Obj W ⥤ FamSl.Obj Z :=

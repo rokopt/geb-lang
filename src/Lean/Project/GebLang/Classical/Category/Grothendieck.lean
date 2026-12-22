@@ -31,7 +31,8 @@ variable
     @CategoryTheory.Functor.{v, max u₂ v₂, u, max u₂ v₂ + 1} C CCat Cat.{v₂, u₂}
       ConstructiveCat.constructiveCat.{u₂, v₂})
 
-/-- Isomorphism (in {lean}`Type`) of constructive and classical definitions
+/--
+Isomorphism (in {lean}`Type`) of constructive and classical definitions
 of objects of Grothendieck constructions.
 -/
 public def grothendieckObjIso :
@@ -40,7 +41,8 @@ public def grothendieckObjIso :
   hom := ↾ (fun X ↦ ⟨X.base, X.fiber⟩)
   inv := ↾ (fun X ↦ ⟨X.base, X.fiber⟩)
 
-/-- Isomorphism (in {lean}`Type`) of constructive and classical definitions
+/--
+Isomorphism (in {lean}`Type`) of constructive and classical definitions
 of morphisms of Grothendieck constructions, with objects transferred along
 {lean}`(grothendieckObjIso F).hom` (i.e. with the objects of the constructive
 type).
@@ -53,7 +55,8 @@ public def grothendieckHomIsoConstructiveObj
   hom := ↾ (fun f ↦ ⟨f.base, f.fiber⟩)
   inv := ↾ (fun f ↦ ⟨f.base, f.fiber⟩)
 
-/-- Isomorphism (in {lean}`Type`) of constructive and classical definitions
+/--
+Isomorphism (in {lean}`Type`) of constructive and classical definitions
 of morphisms of Grothendieck constructions, with objects transferred along
 {lean}`(grothendieckObjIso F).inv` (i.e. with the objects of the classical
 type).
