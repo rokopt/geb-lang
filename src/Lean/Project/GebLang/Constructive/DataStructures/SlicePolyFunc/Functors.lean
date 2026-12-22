@@ -5,7 +5,6 @@ Authors: Terence Rokop
 -/
 module
 
-import Mathlib.Tactic.SetLike
 public import GebLang.Constructive.Category.Functor
 public import GebLang.Constructive.Category.TypeFam
 

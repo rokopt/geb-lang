@@ -5,7 +5,6 @@ Authors: Terence Rokop
 -/
 module
 
-import Mathlib.Tactic.Finiteness.Attr
 public import Mathlib.CategoryTheory.NatTrans
 
 /-! # Constructive {lean}`CategoryTheory.Category` instance for {lean}`CategoryTheory.Functor`
