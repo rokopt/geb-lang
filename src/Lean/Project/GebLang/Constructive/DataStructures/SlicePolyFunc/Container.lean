@@ -54,9 +54,9 @@ public def Obj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.S
 /-- Explicit form of {name}`Obj`, for documentation and rewriting. -/
 public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z : Fin Z.len) :
     Obj C A z =
-    Σ s : { s' : Fin C.shape.len // ULift.down (C.dsum (ULift.up s')) = z },
+    Σ s : { s' : Fin C.shape.len // SkelType.map C.dsum s' = z},
       ((d : SkelType.Obj C.dir) → ULift.down (C.dprod (ULift.up d)) = s →
-        A (ULift.down <| C.bc (ULift.up d))) :=
+        A (SkelType.map C.bc d)) :=
   HomAdj.obj_eq
     (W := SkelType.Obj W) (X := SkelType.Obj C.dir)
     (Y := SkelType.Obj C.shape) (Z := SkelType.Obj Z)
@@ -83,10 +83,10 @@ public inductive Fix (W : Skeleton.{0}) (C : Cont W W) : SkelType.SlObj W where
   /-- Provides every constructor (differentiated via shape) of {name}`Fix`. -/
   | mk (w : SkelType.Obj W)
     (s : SkelType.Obj C.shape)
-    (shape_prop : ULift.down (C.dsum (ULift.up s)) = w)
+    (shape_prop : SkelType.map C.dsum s = w)
     (cf :
-      (d : SkelType.Obj C.dir) → (ULift.down (C.dprod (ULift.up d)) = s) →
-      Fix W C (ULift.down <| C.bc (ULift.up d))) :
+      (d : SkelType.Obj C.dir) → SkelType.map C.dprod d = s →
+      Fix W C (SkelType.map C.bc d)) :
     Fix W C w
 
 /-- The morphism component of the initial algebra of the functor induced
