@@ -5,8 +5,8 @@ Authors: Terence Rokop
 -/
 module
 
-public import GebLang.Constructive.Category.TypeFam
 public import GebLang.Constructive.Category.Functor
+public import GebLang.Constructive.Category.TypeFam
 
 /-! # Slice polynomial functors
 

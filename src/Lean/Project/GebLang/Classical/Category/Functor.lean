@@ -5,8 +5,8 @@ Authors: Terence Rokop
 -/
 module
 
-public import Mathlib.CategoryTheory.Functor.Category
 public import GebLang.Constructive.Category.Functor
+public import Mathlib.CategoryTheory.Functor.Category
 
 /-! # Equality of {name}`CategoryTheory.Category` instances for functor categories
 

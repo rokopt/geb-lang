@@ -5,8 +5,8 @@ Authors: Terence Rokop
 -/
 module
 
-public import Mathlib.CategoryTheory.FintypeCat
 public import GebLang.Constructive.Category.TypeFam
+public import Mathlib.CategoryTheory.FintypeCat
 
 /-! # Categories internal to {name}`FintypeCat` (finite categories) -/
 

@@ -1,7 +1,7 @@
 module
 
-import GebLang.Manual.TitlePage
 import GebLang.Manual.Index
+import GebLang.Manual.TitlePage
 
 /-! # Manual root module
 

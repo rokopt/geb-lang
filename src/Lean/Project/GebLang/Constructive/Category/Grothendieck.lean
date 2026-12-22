@@ -6,6 +6,7 @@ Authors: Terence Rokop
 module
 
 public import GebLang.Constructive.Category.Cat
+
 import Aesop.Main
 
 /-! # Constructive {lit}`Mathlib.CategoryTheory.Grothendieck` definitions
