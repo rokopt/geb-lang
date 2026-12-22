@@ -5,7 +5,6 @@ Authors: Terence Rokop
 -/
 module
 
-public import GebLang.Constructive.Category.Functor
 public import GebLang.Constructive.Category.TypeFam
 
 /-! # Slice polynomial functors
@@ -99,7 +98,6 @@ end HomAdj
 
 namespace FamAdj
 
-open GebLang.Category.ConstructiveFunctorCat (constructiveFunctorCat)
 open GebLang.Category.TypeFam.FamSl.FamElCat (FamEl fe1 famElSwap)
 
 /-- The base-change functor across slices of {lean}`Type` induced by a type family. -/
