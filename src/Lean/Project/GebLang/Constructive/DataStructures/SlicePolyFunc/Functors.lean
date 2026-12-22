@@ -134,8 +134,8 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ Fam
     (C := Cat.of (FamSl.Obj X))
     (D := Cat.of (FamSl.Obj (FamEl fun x ↦ (z : Z) × E z x)))
     (E := Cat.of (FamSl.Obj Z))
-    (bc X (fun x ↦ Σ z : Z, E z x))
-  <| fcomp
+    (bc X (fun x ↦ Σ z : Z, E z x)) <|
+  fcomp
     (C := Cat.of (FamSl.Obj (FamEl fun x ↦ (z : Z) × E z x)))
     (D := Cat.of (FamSl.Obj (FamEl fun z ↦ (x : X) × E z x)))
     (E := Cat.of (FamSl.Obj Z))

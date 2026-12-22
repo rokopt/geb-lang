@@ -83,8 +83,8 @@ public theorem comp_id : ∀ {X Y : Cat} (f : Hom X Y), comp f (id Y) = f :=
 
 /-- Associativity law in the wrapped category of categories, without {name}`Classical.choice`. -/
 public theorem assoc {W X Y Z : Cat} (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) :
-    (f ≫ g) ≫ h = f ≫ g ≫ h :=
-  by aesop_cat
+    (f ≫ g) ≫ h = f ≫ g ≫ h := by
+  aesop_cat
 
 /-- {name}`LargeCategory` instance for the wrapped category of categories,
 without {name}`Classical.choice`. -/

@@ -49,17 +49,17 @@ public instance categoryStruct : CategoryStruct.{max u₁ v₂} (C ⥤ D) where
   comp := comp
 
 /-- Left-identity law in the functor category, without {name}`Classical.choice`. -/
-public theorem id_comp {F G : C ⥤ D} (α : Hom F G) : comp (id F) α = α :=
-  by unfold comp id; simp
+public theorem id_comp {F G : C ⥤ D} (α : Hom F G) : comp (id F) α = α := by
+  unfold comp id; simp
 
 /-- Right-identity law in the functor category, without {name}`Classical.choice`. -/
-public theorem comp_id {F G : C ⥤ D} (α : Hom F G) : comp α (id G) = α :=
-  by unfold comp id; simp
+public theorem comp_id {F G : C ⥤ D} (α : Hom F G) : comp α (id G) = α := by
+  unfold comp id; simp
 
 /-- Associativity law in the functor category, without {name}`Classical.choice`. -/
 public theorem assoc {F G H J : C ⥤ D} (α : Hom F G) (β : Hom G H) (γ : Hom H J) :
-    comp (comp α β) γ = comp α (comp β γ) :=
-  by unfold comp; simp
+    comp (comp α β) γ = comp α (comp β γ) := by
+  unfold comp; simp
 
 /-- Constructive {name}`Category` instance for functor categories. -/
 public instance constructiveFunctorCat : Category.{max u₁ v₂} (C ⥤ D) where
