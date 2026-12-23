@@ -74,34 +74,14 @@ public def comp {X Y Z : Cat.{v, u}} (F : Hom X Y) (G : Hom Y Z) : (Hom X Z) whe
       (CategoryTheory.Cat.Hom.toFunctor F)
       (CategoryTheory.Cat.Hom.toFunctor G)
 
-/-- Operations in the category of categories, without {name}`Classical.choice`. -/
-public instance categoryStruct : CategoryStruct.{max v u} Cat.{v, u} where
-  Hom := Hom
-  id := id
-  comp := comp
-
-/-- Left-identity law in the wrapped category of categories, without {name}`Classical.choice`. -/
-public theorem id_comp : ∀ {X Y : Cat.{v, u}} (f : Hom X Y), comp (id X) f = f :=
-  fun _ ↦ rfl
-
-/-- Right-identity law in the wrapped category of categories, without {name}`Classical.choice`. -/
-public theorem comp_id : ∀ {X Y : Cat.{v, u}} (f : Hom X Y), comp f (id Y) = f :=
-  fun _ ↦ rfl
-
-/-- Associativity law in the wrapped category of categories, without {name}`Classical.choice`. -/
-public theorem assoc {W X Y Z : Cat.{v, u}} (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) :
-    (f ≫ g) ≫ h = f ≫ g ≫ h := by
-  aesop_cat
-
 /--
 {name}`LargeCategory` instance for the wrapped category of categories,
 without {name}`Classical.choice`.
 -/
 public instance constructiveCat : LargeCategory.{max v u} Cat.{v, u} where
-  toCategoryStruct := categoryStruct
-  id_comp := id_comp
-  comp_id := comp_id
-  assoc := assoc
+  Hom := Hom
+  id := id
+  comp := comp
 
 end ConstructiveCat
 
