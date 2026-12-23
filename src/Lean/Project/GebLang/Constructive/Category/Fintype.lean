@@ -34,7 +34,7 @@ public def Obj (S : Skeleton.{0}) : Type 0 := Fin S.len
 /-- Morphism-map component which makes {name}`Obj` into a functor. -/
 @[expose]
 public def map {S S' : Skeleton.{0}} (f : S ⟶ S') : Obj S ⟶ Obj S' :=
-  ↾ (ULift.down ∘ f ∘ ULift.up)
+  ↾(ULift.down ∘ f ∘ ULift.up)
 
 /-- Inclusion of {name}`FintypeCat.Skeleton` into {lean}`Type 0`. -/
 @[expose]

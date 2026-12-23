@@ -28,7 +28,7 @@ variable [CCat : Category.{v₁, u₁} C] [DCat : Category.{v₂, u₂} D]
 
 /--
 Abbreviation for mathlib's type of natural transformations between
-functors from {name}`CCat` to {name}`DCat`.
+functors from {name}`C` to {name}`D`.
 -/
 public abbrev Hom : C ⥤ D → C ⥤ D → Type (max u₁ v₂) := @NatTrans C CCat D DCat
 
@@ -40,7 +40,7 @@ public def id (F : C ⥤ D) : Hom F F where
 
 /-- Composition in the functor category, without {name}`Classical.choice`. -/
 @[expose]
-public def comp {F G H : C ⥤ D} (α : Hom F G) (β : Hom G H) : (Hom F H) where
+public def comp {F G H : C ⥤ D} (α : Hom F G) (β : Hom G H) : Hom F H where
   app X := α.app X ≫ β.app X
   naturality X Y f := by simp
 

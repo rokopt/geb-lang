@@ -41,7 +41,7 @@ public def bc {X Y : Type u} (f : Y ⟶ X) : FamSl.Obj X ⥤ FamSl.Obj Y where
 @[expose]
 public def ds {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X ⥤ FamSl.Obj Y where
   obj A y := Σ (x : { x' : X // f x' = y }), A x
-  map g _ a := ⟨⟨a.1.val , a.1.property⟩, g a.1.val a.2⟩
+  map g _ a := ⟨⟨a.1.val, a.1.property⟩, g a.1.val a.2⟩
 
 /-- The dependent-product functor across slices of {lean}`Type` induced by a morphism. -/
 @[expose]
@@ -87,7 +87,7 @@ public structure Cobj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ 
 @[expose]
 public def curryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) : FamSl.Hom ((pf f g h).obj A) (Cobj f g h A) :=
-  fun _ el ↦ { pfs := el.1.val , pfs_prop := el.1.property , pfd := el.2 }
+  fun _ el ↦ { pfs := el.1.val, pfs_prop := el.1.property, pfd := el.2 }
 
 /-- Uncurry {lean}`(pf f g h).obj`. -/
 @[expose]
@@ -181,7 +181,7 @@ public def raIsoDpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
     naturality A B f := rfl
   }
   inv := {
-    app A z f x e := f ⟨x , e⟩
+    app A z f x e := f ⟨x, e⟩
     naturality A B f := rfl
   }
 

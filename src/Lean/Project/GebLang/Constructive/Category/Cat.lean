@@ -46,7 +46,7 @@ public theorem comp_id : ∀ {X : Cat.{v, u}} {Y : Cat.{v₁, u₁}} (f : X ⥤ 
   fun _ ↦ rfl
 
 /-- Associativity law of functor composition, without {name}`Classical.choice`. -/
-public theorem comp_assoc :
+public theorem assoc :
     ∀ {W : Cat.{v, u}} {X : Cat.{v₁, u₁}} {Y : Cat.{v₂, u₂}} {Z : Cat.{v₃, u₃}}
     (f : ↑W ⥤ ↑X) (g : ↑X ⥤ ↑Y) (h : ↑Y ⥤ ↑Z),
     comp (comp f g) h = comp f (comp g h) :=
@@ -75,7 +75,7 @@ public def comp {X Y Z : Cat.{v, u}} (F : Hom X Y) (G : Hom Y Z) : (Hom X Z) whe
       (CategoryTheory.Cat.Hom.toFunctor G)
 
 /--
-{name}`LargeCategory` instance for the wrapped category of categories,
+{name}`LargeCategory` instance for the category of categories,
 without {name}`Classical.choice`.
 -/
 public instance constructiveCat : LargeCategory.{max v u} Cat.{v, u} where

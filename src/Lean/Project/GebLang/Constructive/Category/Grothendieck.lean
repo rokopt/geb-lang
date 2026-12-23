@@ -67,7 +67,7 @@ public theorem congr_hom_map {X Y : Obj F} (f g : Hom F X Y) (eq_base : f.base =
 /-- Extensional equality for morphisms of constructive Grothendieck construction. -/
 @[ext (iff := false)]
 public theorem ext {X Y : Obj F} (f g : Hom F X Y) (eq_base : f.base = g.base)
-    (eq_fiber : (transportMap F g.base f.base eq_base.symm) ≫ f.fiber = g.fiber) : f = g := by
+    (eq_fiber : transportMap F g.base f.base eq_base.symm ≫ f.fiber = g.fiber) : f = g := by
   unfold transportMap at eq_fiber
   cases f; cases g
   congr

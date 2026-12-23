@@ -34,7 +34,7 @@ public def Hom {X : Type u} (A B : Obj X) : Type u := (x : X) → A x → B x
 
 /-- The identity of a {name}`FamSl.Obj`. -/
 @[expose]
-public def id {X : Type u} (A : Obj X) : Hom A A := fun x ↦ _root_.id (α := A x)
+public def id {X : Type u} (A : Obj X) : Hom A A := fun _ a ↦ a
 
 /-- The composition of two {name}`FamSl.Hom`s. -/
 @[expose]
