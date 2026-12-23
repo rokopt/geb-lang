@@ -109,7 +109,7 @@ end HomAdj
 namespace FamAdj
 
 open GebLang.Category.ConstructiveFunctorCat (constructiveFunctorCat)
-open GebLang.Category.TypeFam.FamSl.FamElCat (FamEl fe1 famElSwap)
+open GebLang.Category.TypeFam.FamSl.FamElCat (FamEl fe1 famElSwap FamSl1 FamSl2 FamEl1 FamEl2)
 
 /-- The base-change functor across slices of {lean}`Type` induced by a type family. -/
 @[expose]
@@ -145,13 +145,13 @@ produces the right-adjoint component of a polynomial functor.
 -/
 @[expose]
 public def dpCompSwap {X Z : Type u} (E : Z → FamSl.Obj X) :
-    FamSl.Obj (FamEl fun x ↦ Σ z : Z, E z x) ⥤ FamSl.Obj Z :=
+    FamSl.Obj (FamEl1 E) ⥤ FamSl.Obj Z :=
   fcomp
-    (C := Cat.of (FamSl.Obj (FamEl fun x ↦ Σ z : Z, E z x)))
-    (D := Cat.of (FamSl.Obj (FamEl fun z ↦ Σ x : X, E z x)))
+    (C := Cat.of (FamSl.Obj (FamEl1 E)))
+    (D := Cat.of (FamSl.Obj (FamEl2 E)))
     (E := Cat.of (FamSl.Obj Z))
     (famElSwap E)
-    (dp (fun z ↦ Σ x : X, E z x))
+    (dp (FamSl2 E))
 
 /--
 Compose {name}`dp` and {name}`bc` (connected by an isomorphism of
@@ -161,10 +161,10 @@ Compose {name}`dp` and {name}`bc` (connected by an isomorphism of
 public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj Z :=
   fcomp
     (C := Cat.of (FamSl.Obj X))
-    (D := Cat.of (FamSl.Obj (FamEl fun x ↦ Σ z : Z, E z x)))
+    (D := Cat.of (FamSl.Obj (FamEl1 E)))
     (E := Cat.of (FamSl.Obj Z))
-    (bc (fun x ↦ Σ z : Z, E z x)) <|
-  dpCompSwap (X := X) (Z := Z) E
+    (bc (fun x ↦ Σ z : Z, E z x))
+    (dpCompSwap (X := X) (Z := Z) E)
 
 /--
 {name}`ra` is (naturally isomorphic to) a composite of
