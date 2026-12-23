@@ -127,9 +127,9 @@ open FintypeCat (Skeleton)
 
 /--
 Container for a polynomial functor internal to {name}`FintypeCat.Skeleton`,
-in discrete-presheaf style with a (finite) slice of the codomain {name}`W` (the
+in discrete-presheaf style with a (finite) slice of the codomain {name}`Z` (the
 type of shapes, {name}`Cont.shape`) and a mapping from its sigma type to a (finite)
-slice of the domain {name}`Z` (the type of directions, {name}`Cont.dir`).
+slice of the domain {name}`W` (the type of directions, {name}`Cont.dir`).
 -/
 public structure Cont (W Z : Skeleton.{0}) : Type 0 where
   /-- Number of shapes per codomain element -/
