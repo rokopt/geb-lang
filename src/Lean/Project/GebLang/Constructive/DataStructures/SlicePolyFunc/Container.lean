@@ -92,7 +92,7 @@ endofunctor on a slice of {lean}`Type 0` over a finite type.
 -/
 public inductive Fix (W : Skeleton.{0}) (C : Cont W W) : SkelType.SlObj W where
   /-- Provides every constructor (differentiated via shape) of {name}`Fix`. -/
-  | mk (w : SkelType.Obj W)
+  | private mk (w : SkelType.Obj W)
     (s : SkelType.Obj C.shape)
     (shape_prop : SkelType.map C.dsum s = w)
     (cf :
@@ -173,7 +173,7 @@ endofunctor on a slice of {lean}`Type 0` over a finite type.
 -/
 public inductive Fix (W : Skeleton.{0}) (C : Cont W W) : SkelType.SlObj W where
   /-- Provides every constructor (differentiated via shape) of {name}`Fix`. -/
-  | mk (w : SkelType.Obj W)
+  | private mk (w : SkelType.Obj W)
     (s : SkelType.Obj <| C.shape w)
     (cf : (d : SkelType.Obj W) → (SkelType.Obj <| C.dir w s d) → Fix W C d) :
     Fix W C w
