@@ -22,8 +22,9 @@ open scoped CategoryTheory
 
 namespace SkelType
 
+open CategoryTheory (LargeCategory)
 open FintypeCat (Skeleton)
-open TypeFam (FamSl.Obj)
+open TypeFam (FamSl.Obj FamSl.famSlCat)
 
 /--
 {name}`Fin` type of the cardinality of a {name}`FintypeCat.Skeleton` object.
@@ -47,6 +48,10 @@ public def incl : Skeleton.{0} ⥤ Type 0 where
 /-- Object of a slice of {lean}`Type` over a {name}`Fin` type. -/
 @[expose]
 public def SlObj (X : Skeleton) : Type 1 := FamSl.Obj (SkelType.Obj X)
+
+/-- Category instance for {name}`FamSl.Obj`. -/
+public instance slObjCat (X : Skeleton) : LargeCategory.{0} (SlObj X) :=
+  FamSl.famSlCat (SkelType.Obj X)
 
 end SkelType
 

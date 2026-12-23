@@ -30,6 +30,7 @@ namespace HomSPF
 
 open GebLang.Category (SkelType.Obj SkelType.SlObj SkelType.map)
 open GebLang.Category.TypeFam (FamSl.Hom)
+open scoped CategoryTheory
 open FintypeCat (Skeleton)
 
 /--
@@ -51,12 +52,20 @@ public structure Cont (W Z : Skeleton.{0}) : Type 0 where
   dsum : shape ⟶ Z
 
 /--
+The the induced polynomial functor across slices of {lean}`Type` over
+{name}`Fin` types.
+-/
+@[expose]
+public def pf {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W ⥤ SkelType.SlObj Z :=
+  HomAdj.pf (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)
+
+/--
 The object-map component of the induced polynomial functor across
 slices of {lean}`Type` over {name}`Fin` types.
 -/
 @[expose]
 public def Obj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.SlObj Z :=
-  (HomAdj.pf (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)).obj
+  (pf C).obj
 
 /-- Explicit form of {name}`Obj`, for documentation and rewriting. -/
 public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z : Fin Z.len) :
@@ -82,9 +91,9 @@ The morphism-map component of the induced polynomial functor across
 slices of {lean}`Type` over {name}`Fin` types.
 -/
 @[expose]
-public def hom {W Z : Skeleton} (C : Cont W Z)
+public def map {W Z : Skeleton} (C : Cont W Z)
     {A B : SkelType.SlObj W} : FamSl.Hom A B → FamSl.Hom (Obj C A) (Obj C B) :=
-  (HomAdj.pf (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)).map
+  (pf C).map
 
 /--
 The least fixpoint, or object component of the initial algebra, of a polynomial
@@ -123,6 +132,7 @@ namespace FamSPF
 
 open GebLang.Category (SkelType.Obj SkelType.SlObj)
 open GebLang.Category.TypeFam (FamSl.Hom)
+open scoped CategoryTheory
 open FintypeCat (Skeleton)
 
 /--
@@ -138,14 +148,21 @@ public structure Cont (W Z : Skeleton.{0}) : Type 0 where
   dir : (z : SkelType.Obj Z) → SkelType.Obj (shape z) → SkelType.Obj W → Skeleton.{0}
 
 /--
+The induced polynomial functor across slices of {lean}`Type` over {name}`Fin` types.
+-/
+@[expose]
+public def pf {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W ⥤ SkelType.SlObj Z :=
+  FamAdj.pf
+    (W := SkelType.Obj W) (Z := SkelType.Obj Z)
+    (SkelType.Obj ∘ C.shape) (fun s ↦ SkelType.Obj ∘ C.dir s.1 s.2)
+
+/--
 The object-map component of the induced polynomial functor across
 slices of {lean}`Type` over {name}`Fin` types.
 -/
 @[expose]
 public def Obj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.SlObj Z :=
-  (FamAdj.pf
-    (W := SkelType.Obj W) (Z := SkelType.Obj Z)
-    (SkelType.Obj ∘ C.shape) (fun s ↦ SkelType.Obj ∘ C.dir s.1 s.2)).obj
+  (pf C).obj
 
 /-- Explicit form of {name}`Obj`, for documentation and rewriting. -/
 public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z : SkelType.Obj Z) :
@@ -161,11 +178,9 @@ The morphism-map component of the induced polynomial functor across
 slices of {lean}`Type` over {name}`Fin` types.
 -/
 @[expose]
-public def hom {W Z : Skeleton} (C : Cont W Z)
+public def map {W Z : Skeleton} (C : Cont W Z)
     {A B : SkelType.SlObj W} : FamSl.Hom A B → FamSl.Hom (Obj C A) (Obj C B) :=
-  (FamAdj.pf
-    (W := SkelType.Obj W) (Z := SkelType.Obj Z)
-    (SkelType.Obj ∘ C.shape) (fun s ↦ SkelType.Obj ∘ C.dir s.1 s.2)).map
+  (pf C).map
 
 /--
 The least fixpoint, or object component of the initial algebra, of a polynomial
