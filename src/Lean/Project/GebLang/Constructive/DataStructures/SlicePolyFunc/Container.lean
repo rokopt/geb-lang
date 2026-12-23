@@ -45,9 +45,9 @@ public structure Cont (W Z : Skeleton.{0}) : Type 0 where
   shape : Skeleton.{0}
   /-- Base change: map directions to domain -/
   bc : dir ⟶ W
-  /-- Dependent product : map directions to shapes -/
+  /-- Dependent product: map directions to shapes -/
   dprod : dir ⟶ shape
-  /-- Dependent sum : map shapes to codomain -/
+  /-- Dependent sum: map shapes to codomain -/
   dsum : shape ⟶ Z
 
 /--

@@ -69,8 +69,7 @@ public def pf {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z) :
 /-- Explicit form of {lean}`(pf f g h).obj`, for documentation and rewriting. -/
 public theorem obj_eq {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) (z : Z) :
-        (pf f g h).obj A z =
-        Σ s : { s' : Y // h s' = z }, ((d : X) → g d = s → A (f d)) :=
+    (pf f g h).obj A z = Σ s : { s' : Y // h s' = z }, ((d : X) → g d = s → A (f d)) :=
   rfl
 
 /-- Curried form of {lean}`(pf f g h).obj`. -/
@@ -114,18 +113,18 @@ open GebLang.Category.TypeFam.FamSl.FamElCat (FamEl fe1 famElSwap)
 
 /-- The base-change functor across slices of {lean}`Type` induced by a type family. -/
 @[expose]
-public def bc (X : Type u) (Y : FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj (FamEl Y) :=
+public def bc {X : Type u} (Y : FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj (FamEl Y) :=
   HomAdj.bc (fe1 (X := X) (Y := Y))
 
 /-- The dependent-sum functor across slices of {lean}`Type` induced by a type family. -/
 @[expose]
-public def ds (Y : Type u) (X : FamSl.Obj Y) : FamSl.Obj (FamEl X) ⥤ FamSl.Obj Y where
+public def ds {Y : Type u} (X : FamSl.Obj Y) : FamSl.Obj (FamEl X) ⥤ FamSl.Obj Y where
   obj A y := Σ x : X y, A ⟨y, x⟩
   map g y a := ⟨a.1, g ⟨y, a.1⟩ a.2⟩
 
 /-- The dependent-product functor across slices of {lean}`Type` induced by a type family. -/
 @[expose]
-public def dp (Y : Type u) (X : FamSl.Obj Y) : FamSl.Obj (FamEl X) ⥤ FamSl.Obj Y where
+public def dp {Y : Type u} (X : FamSl.Obj Y) : FamSl.Obj (FamEl X) ⥤ FamSl.Obj Y where
   obj A y := (x : X y) → A ⟨y, x⟩
   map g y a x := g ⟨y, x⟩ (a x)
 
@@ -152,7 +151,7 @@ public def dpCompSwap {X Z : Type u} (E : Z → FamSl.Obj X) :
     (D := Cat.of (FamSl.Obj (FamEl fun z ↦ Σ x : X, E z x)))
     (E := Cat.of (FamSl.Obj Z))
     (famElSwap E)
-    (dp Z (fun z ↦ Σ x : X, E z x))
+    (dp (fun z ↦ Σ x : X, E z x))
 
 /--
 Compose {name}`dp` and {name}`bc` (connected by an isomorphism of
@@ -164,7 +163,7 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ Fam
     (C := Cat.of (FamSl.Obj X))
     (D := Cat.of (FamSl.Obj (FamEl fun x ↦ Σ z : Z, E z x)))
     (E := Cat.of (FamSl.Obj Z))
-    (bc X (fun x ↦ Σ z : Z, E z x)) <|
+    (bc (fun x ↦ Σ z : Z, E z x)) <|
   dpCompSwap (X := X) (Z := Z) E
 
 /--
@@ -178,12 +177,10 @@ public def raIsoDpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
       (ra (X := X) (Z := Z) E) (dpCompBC (X := X) (Z := Z) E) where
   hom := {
     app A z f e := f e.1 e.2
-    naturality A B f := rfl
-  }
+    naturality A B f := rfl }
   inv := {
     app A z f x e := f ⟨x, e⟩
-    naturality A B f := rfl
-  }
+    naturality A B f := rfl }
 
 /--
 Dependent sum following dependent product following base change --
@@ -192,12 +189,12 @@ the polynomial functor across slices of {lean}`Type` induced by type families.
 @[expose]
 public def pf {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W) :
     FamSl.Obj W ⥤ FamSl.Obj Z :=
-  fcomp (ra E_T) (ds Z T1)
+  fcomp (ra E_T) (ds T1)
 
 /-- Explicit form of {name}`pf`, for documentation and rewriting. -/
 public theorem obj_eq {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
     (A : FamSl.Obj W) (z : Z) :
-        (pf T1 E_T).obj A z = (Σ s : T1 z, (w : W) → E_T ⟨z, s⟩ w → A w) :=
+    (pf T1 E_T).obj A z = (Σ s : T1 z, (w : W) → E_T ⟨z, s⟩ w → A w) :=
   rfl
 
 end FamAdj
