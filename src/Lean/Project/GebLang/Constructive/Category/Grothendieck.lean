@@ -44,6 +44,7 @@ public theorem congr_map {X Y : Obj F} (f g : X.base ⟶ Y.base) (eqfg : f = g) 
     X.fiber
 
 /-- Transport between the maps of equal base morphisms. -/
+@[expose]
 public def transportMap {X Y : Obj F} (f g : X.base ⟶ Y.base) (eqfg : f = g) :
     (F.map f).toFunctor.obj X.fiber ⟶ (F.map g).toFunctor.obj X.fiber :=
   eqToHom (congr_map F f g eqfg)
