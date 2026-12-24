@@ -19,7 +19,6 @@ namespace GebLang.Category
 
 universe u₁ u₂ v₁ v₂
 
-open ConstructiveFunctorCat (Hom)
 open ConstructiveFunctorComp (comp)
 open scoped CategoryTheory
 
