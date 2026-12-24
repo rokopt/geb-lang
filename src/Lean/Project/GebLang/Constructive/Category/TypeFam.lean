@@ -145,15 +145,15 @@ a {name}`FamSl.Obj` of a (discrete) category of elements.
 @[expose]
 public def famElSwap {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
     FamSl.Obj (FamEl2 E) ⥤ FamSl.Obj (FamEl1 E) where
-  obj e f := e ⟨f.2.1, f.1, f.2.2⟩
-  map e f := e ⟨f.2.1, f.1, f.2.2⟩
+  obj e2 e1 := e2 ⟨e1.2.1, e1.1, e1.2.2⟩
+  map m e1 := m ⟨e1.2.1, e1.1, e1.2.2⟩
 
 /-- Invert {name}`famElSwap`. -/
 @[expose]
 public def famElSwapInv {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
     FamSl.Obj (FamEl1 E) ⥤ FamSl.Obj (FamEl2 E) where
-  obj e f := e ⟨f.2.1, f.1, f.2.2⟩
-  map e f := e ⟨f.2.1, f.1, f.2.2⟩
+  obj e1 e2 := e1 ⟨e2.2.1, e2.1, e2.2.2⟩
+  map m e2 := m ⟨e2.2.1, e2.1, e2.2.2⟩
 
 /-- {name}`famElSwap` as a morphism in the category of categories. -/
 @[expose]
