@@ -8,7 +8,7 @@ module
 public import Mathlib.CategoryTheory.NatTrans
 
 /-!
-# Constructive {name}`CategoryTheory.Category` definition for {name}`CategoryTheory.Functor`
+# Constructive {name}`CategoryTheory.Category` instantiation for {name}`CategoryTheory.Functor`
 
 Since mathlib's {lit}`CategoryTheory.Functor.category` instance of
 {name}`CategoryTheory.Category` for functor categories (with natural
@@ -57,7 +57,7 @@ public theorem assoc {F G H J : C ⥤ D} (α : Hom F G) (β : Hom G H) (γ : Hom
     comp (comp α β) γ = comp α (comp β γ) := by
   unfold comp; simp
 
-/-- Constructive {name}`Category` definition for functor categories. -/
+/-- Constructive {name}`Category` instantiation for functor categories. -/
 @[expose, instance_reducible]
 public def constructiveFunctorCat : Category.{max u₁ v₂} (C ⥤ D) where
   Hom := Hom

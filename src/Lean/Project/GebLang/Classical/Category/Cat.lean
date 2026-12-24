@@ -8,7 +8,7 @@ module
 public import GebLang.Constructive.Category.Cat
 
 /-!
-# Equality of {name}`CategoryTheory.Category` definitions for {name}`CategoryTheory.Cat`
+# Equality of {name}`CategoryTheory.Category` instantiations for {name}`CategoryTheory.Cat`
 
 We show that our constructive definition of {name}`CategoryTheory.Category` for
 {name}`CategoryTheory.Cat` -- exhibiting the category of categories as a category --
@@ -21,7 +21,7 @@ namespace GebLang.Category.CategoryEq
 universe u v
 
 /--
-Definitional equality of constructive and classical category definitions
+Definitional equality of constructive and classical category instantiations
 for the category of categories.
 -/
 public theorem constructiveCat_eq_Cat_category :

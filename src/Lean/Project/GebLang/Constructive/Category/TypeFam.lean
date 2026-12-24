@@ -114,7 +114,7 @@ public def fe1 {X : Type u} {Y : FamSl.Obj.{u} X} : FamEl Y ⟶ X := ↾fst
 
 /--
 Interpret a parameterized {name}`FamSl.Obj` as a {name}`FamSl.Obj` of a
-dependent-sum type over the (first) parameter.
+dependent-sum type parameterized by the first (outside the {name}`FamSl.Obj`) parameter.
 -/
 @[expose]
 public def FamSl1 {X Z : Type u} (E : Z → FamSl.Obj.{u} X) : FamSl.Obj.{u} Z :=
@@ -122,7 +122,7 @@ public def FamSl1 {X Z : Type u} (E : Z → FamSl.Obj.{u} X) : FamSl.Obj.{u} Z :
 
 /--
 Interpret a parameterized {name}`FamSl.Obj` as a {name}`FamSl.Obj` of a
-dependent-sum type over the second (inside the {name}`FamSl.Obj`) parameter.
+dependent-sum type parameterized by the second (inside the {name}`FamSl.Obj`) parameter.
 -/
 @[expose]
 public def FamSl2 {X Z : Type u} : (Z → FamSl.Obj.{u} X) → FamSl.Obj.{u} X :=
