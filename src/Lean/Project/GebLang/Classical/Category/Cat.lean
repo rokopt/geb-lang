@@ -24,7 +24,7 @@ universe u v
 Definitional equality of constructive and classical category definitions
 for the category of categories.
 -/
-public theorem cat_eq :
+public theorem constructiveCat_eq_Cat_category :
     ConstructiveCat.constructiveCat.{u, v} = CategoryTheory.Cat.category.{v, u} :=
   rfl
 

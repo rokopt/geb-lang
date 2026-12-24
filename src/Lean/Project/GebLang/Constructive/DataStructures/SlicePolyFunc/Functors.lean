@@ -68,7 +68,7 @@ public def pf {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z) :
   fcomp (ra f g) (ds h)
 
 /-- Explicit form of {lean}`(pf f g h).obj`, for documentation and rewriting. -/
-public theorem obj_eq {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+public theorem obj_explicit {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) (z : Z) :
     (pf f g h).obj A z = Σ s : { s' : Y // h s' = z }, ((d : X) → g d = s → A (f d)) :=
   rfl
@@ -194,7 +194,7 @@ public def pf {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
   fcomp (ra E_T) (ds T1)
 
 /-- Explicit form of {name}`pf`, for documentation and rewriting. -/
-public theorem obj_eq {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
+public theorem obj_explicit {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
     (A : FamSl.Obj W) (z : Z) :
     (pf T1 E_T).obj A z = (Σ s : T1 z, (w : W) → E_T ⟨z, s⟩ w → A w) :=
   rfl
