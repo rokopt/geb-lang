@@ -32,8 +32,8 @@ public def comp {C : Type u₁} {D : Type u₂} {E : Type u₃}
     (F : C ⥤ D) (G : D ⥤ E) : C ⥤ E where
   obj A := G.obj (F.obj A)
   map m := G.map (F.map m)
-  map_id C := by simp
-  map_comp f g := by simp
+  map_id _ := by simp
+  map_comp _ _ := by simp
 
 /-- Left-identity law of functor composition, without {name}`Classical.choice`. -/
 public theorem id_comp : ∀ {X : Cat.{v, u}} {Y : Cat.{v₁, u₁}} (f : X ⥤ Y),
