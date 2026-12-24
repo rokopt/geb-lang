@@ -60,7 +60,7 @@ namespace ConstructiveCat
 Abbreviation for mathlib's type of morphisms in the category of
 categories, which we reuse.
 -/
-public abbrev CatHom : Cat.{v, u} → Cat.{v, u} → Type (max u v) := CategoryTheory.Cat.Hom.{v, u}
+public abbrev CatHom : Cat.{v, u} → Cat.{v, u} → Type (max u v) := Cat.Hom.{v, u}
 
 /-- Identity in the category of categories, without {name}`Classical.choice`. -/
 @[expose]
@@ -71,8 +71,8 @@ public def id (X : Cat.{v, u}) : CatHom X X := { toFunctor := Functor.id X }
 public def comp {X Y Z : Cat.{v, u}} (F : CatHom X Y) (G : CatHom Y Z) : CatHom X Z where
   toFunctor :=
     ConstructiveFunctorComp.comp
-      (CategoryTheory.Cat.Hom.toFunctor F)
-      (CategoryTheory.Cat.Hom.toFunctor G)
+      (Cat.Hom.toFunctor F)
+      (Cat.Hom.toFunctor G)
 
 /--
 {name}`LargeCategory` instantiation for the category of categories,

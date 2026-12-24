@@ -177,12 +177,10 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ Fam
 public def raIsoDpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
     @CategoryTheory.Iso (FamSl.Obj X ⥤ FamSl.Obj Z) constructiveFunctorCat
       (ra (X := X) (Z := Z) E) (dpCompBC (X := X) (Z := Z) E) where
-  hom := {
-    app A z f e := f e.1 e.2
-    naturality A B f := rfl }
-  inv := {
-    app A z f x e := f ⟨x, e⟩
-    naturality A B f := rfl }
+  hom.app A z f e := f e.1 e.2
+  hom.naturality A B f := rfl
+  inv.app A z f x e := f ⟨x, e⟩
+  inv.naturality A B f := rfl
 
 /--
 Dependent sum following dependent product following base change --
