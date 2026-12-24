@@ -8,7 +8,7 @@ module
 public import Mathlib.CategoryTheory.Category.Cat
 
 /-!
-# Constructive {name}`CategoryTheory.Category` instance for {name}`CategoryTheory.Cat`
+# Constructive {name}`CategoryTheory.Category` definition for {name}`CategoryTheory.Cat`
 
 Since mathlib's {name}`CategoryTheory.Cat.category` instance of {name}`CategoryTheory.Category` for
 {name}`CategoryTheory.Cat` -- exhibiting the category of categories as a category --
@@ -75,7 +75,7 @@ public def comp {X Y Z : Cat.{v, u}} (F : Hom X Y) (G : Hom Y Z) : Hom X Z where
       (CategoryTheory.Cat.Hom.toFunctor G)
 
 /--
-{name}`LargeCategory` instance for the category of categories,
+{name}`LargeCategory` definition for the category of categories,
 without {name}`Classical.choice`.
 -/
 @[expose, instance_reducible]

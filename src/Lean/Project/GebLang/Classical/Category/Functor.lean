@@ -9,10 +9,10 @@ public import GebLang.Constructive.Category.Functor
 public import Mathlib.CategoryTheory.Functor.Category
 
 /-!
-# Equality of {name}`CategoryTheory.Category` instances for functor categories
+# Equality of {name}`CategoryTheory.Category` definitions for functor categories
 
-We show that our constructive instance of {name}`CategoryTheory.Category` for
-functor categories is definitionally equal to mathlib's version (which depends
+We show that our constructive definition of {name}`CategoryTheory.Category` for
+functor categories is definitionally equal to mathlib's instance (which depends
 unnecessarily on {name}`Classical.choice`).
 -/
 
@@ -30,7 +30,7 @@ variable {C : Type u₁} {D : Type u₂}
 variable [CCat : Category.{v₁, u₁} C] [DCat : Category.{v₂, u₂} D]
 
 /--
-Definitional equality of constructive and classical category instances
+Definitional equality of constructive and classical category definitions
 for functor categories.
 -/
 public theorem functor_cat_eq :
