@@ -16,7 +16,7 @@ Families of {lean}`Type`s indexed by individual {lean}`Type`s, as a category.
 namespace GebLang.Category
 
 open scoped CategoryTheory
-open CategoryTheory (CategoryStruct LargeCategory Cat.of Functor.toCatHom Cat)
+open CategoryTheory (CategoryStruct LargeCategory Cat.of Cat)
 open ConstructiveCat (constructiveCat)
 
 universe u
@@ -157,13 +157,13 @@ public def famElSwapInv {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
 @[expose]
 public def famElSwapIsoHom {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
     constructiveCat.Hom (Cat.of (FamSl.Obj (FamEl1 E))) (Cat.of (FamSl.Obj (FamEl2 E))) :=
-  Functor.toCatHom <| famElSwap E
+  Cat.Hom.ofFunctor <| famElSwap E
 
 /-- {name}`famElSwapInv` as a morphism in the category of categories. -/
 @[expose]
 public def famElSwapIsoInv {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
     constructiveCat.Hom (Cat.of (FamSl.Obj (FamEl2 E))) (Cat.of (FamSl.Obj (FamEl1 E))) :=
-  Functor.toCatHom <| famElSwapInv E
+  Cat.Hom.ofFunctor <| famElSwapInv E
 
 /-- {name}`famElSwap` and {name}`famElSwapInv` form an isomorphism in {name}`Cat`. -/
 @[expose]
