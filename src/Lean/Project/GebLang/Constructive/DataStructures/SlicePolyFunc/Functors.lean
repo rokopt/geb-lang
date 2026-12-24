@@ -18,7 +18,8 @@ For an extensive reference on polynomial functors, see
 -/
 
 /-!
-## Base change and adjoints induced by {lean}`Type` morphisms -/
+## Base change and adjoints induced by {lean}`Type` morphisms
+-/
 
 namespace GebLang.DataStructures.SlicePolyFunc
 
@@ -104,7 +105,8 @@ public def curryObjIso {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶
 end HomAdj
 
 /-!
-## Base change and adjoints induced by {lean}`Type` families -/
+## Base change and adjoints induced by {lean}`Type` families
+-/
 
 namespace FamAdj
 

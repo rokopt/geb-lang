@@ -50,7 +50,7 @@ public def incl : Skeleton.{0} ⥤ Type 0 where
 public def SlObj (X : Skeleton) : Type 1 := FamSl.Obj (SkelType.Obj X)
 
 /-- Category instance for {name}`FamSl.Obj`. -/
-public instance slObjCat (X : Skeleton) : LargeCategory.{0} (SlObj X) :=
+public instance instSlObjCat (X : Skeleton) : LargeCategory.{0} (SlObj X) :=
   FamSl.instFamSlCat (SkelType.Obj X)
 
 end SkelType

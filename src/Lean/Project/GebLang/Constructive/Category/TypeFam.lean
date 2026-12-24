@@ -17,7 +17,7 @@ namespace GebLang.Category
 
 open scoped CategoryTheory
 open CategoryTheory (CategoryStruct LargeCategory Cat.of Functor.toCatHom Cat)
-open ConstructiveCat (constructiveCat)
+open ConstructiveCat (instConstructiveCat)
 
 universe u
 
@@ -53,23 +53,26 @@ public instance instFamSlCat (X : Type u) : LargeCategory.{u} (Obj X) where
 public def famSlCat (X : Type u) : CategoryTheory.Cat.{u, u + 1} :=
   @Cat.of (Obj X) (instFamSlCat X)
 
-/-- Mathlib's `Category.pi` as a category object. -/
+/-- Mathlib's {name}`CategoryTheory.pi` as a category object. -/
 @[expose]
 public def piCat (X : Type u) : CategoryTheory.Cat.{u, u + 1} :=
   @Cat.of (Obj X) (@CategoryTheory.pi X (fun _ ↦ Type u) (fun _ ↦ CategoryTheory.types))
 
-/-- Interpret a {name}`FamSl.Obj` as an object of a specialization
-of mathlib's {name}`CategoryTheory.pi`. -/
+/--
+Interpret a {name}`FamSl.Obj` as an object of a specialization
+of mathlib's {name}`CategoryTheory.pi`.
+-/
 public def famSlToPi (X : Type u) : famSlCat X ⥤ piCat X where
-  obj A x := A x
+  obj A := A
   map f x := ↾(fun h ↦ f x h)
 
-/-- Interpret a particular kind of specialization of mathlib's
+/--
+Interpret a particular kind of specialization of mathlib's
 {name}`CategoryTheory.pi` as a {name}`FamSl.Obj`.
 -/
 public def piToFamSl (X : Type u) : piCat X ⥤ famSlCat X where
-  obj A x := A x
-  map f x := ↾(fun h ↦ f x h)
+  obj A := A
+  map f x := f x
 
 /--
 This isomorphism (not just equivalence) in the category of categories
@@ -77,8 +80,8 @@ shows that {name}`FamSl.Obj` is effectively the specialization of {name}`Categor
 to {name}`CategoryTheory.types` (we have simply elided the morphism wrappers around
 functions of {lit}`Type`).
 -/
-public def famSlPi (X : Type u) :
-    @CategoryTheory.Iso _ constructiveCat.{u + 1, u} (famSlCat X) (piCat X) where
+public def famSlPiIso (X : Type u) :
+    @CategoryTheory.Iso _ instConstructiveCat.{u + 1, u} (famSlCat X) (piCat X) where
   hom := Cat.Hom.ofFunctor (famSlToPi X)
   inv := Cat.Hom.ofFunctor (piToFamSl X)
 
@@ -93,7 +96,7 @@ public def FamSlSwap {X Z : Type u} : (Z → FamSl.Obj.{u} X) → (X → FamSl.O
 namespace FamElCat
 
 open Sigma (fst)
-open ConstructiveCat (constructiveCat)
+open ConstructiveCat (instConstructiveCat)
 
 /--
 Shorthand for spelled-out {lit}`Σ` -- the category of elements of
@@ -165,7 +168,7 @@ public def famElSwapIsoInv {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
 /-- {name}`famElSwap` and {name}`famElSwapInv` form an isomorphism in {name}`Cat`. -/
 @[expose]
 public def famElSwapIso {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
-    @CategoryTheory.Iso Cat constructiveCat
+    @CategoryTheory.Iso Cat instConstructiveCat
       (Cat.of (FamSl.Obj (FamEl1 E))) (Cat.of (FamSl.Obj (FamEl2 E))) where
   hom := famElSwapIsoHom E
   inv := famElSwapIsoInv E

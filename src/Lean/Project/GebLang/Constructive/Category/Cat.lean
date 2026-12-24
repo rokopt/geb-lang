@@ -68,7 +68,7 @@ public def id (X : Cat.{v, u}) : Hom X X := { toFunctor := Functor.id X }
 
 /-- Composition in the category of categories, without {name}`Classical.choice`. -/
 @[expose]
-public def comp {X Y Z : Cat.{v, u}} (F : Hom X Y) (G : Hom Y Z) : (Hom X Z) where
+public def comp {X Y Z : Cat.{v, u}} (F : Hom X Y) (G : Hom Y Z) : Hom X Z where
   toFunctor :=
     ConstructiveFunctorComp.comp
       (CategoryTheory.Cat.Hom.toFunctor F)
@@ -78,7 +78,7 @@ public def comp {X Y Z : Cat.{v, u}} (F : Hom X Y) (G : Hom Y Z) : (Hom X Z) whe
 {name}`LargeCategory` instance for the category of categories,
 without {name}`Classical.choice`.
 -/
-public instance constructiveCat : LargeCategory.{max v u} Cat.{v, u} where
+public instance instConstructiveCat : LargeCategory.{max v u} Cat.{v, u} where
   Hom := Hom
   id := id
   comp := comp
