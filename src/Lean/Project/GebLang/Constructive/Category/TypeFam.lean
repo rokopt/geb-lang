@@ -43,7 +43,6 @@ public def comp {X : Type u} {A B C : Obj X} (f : Hom A B) (g : Hom B C) : Hom A
   fun x ↦ g x ∘ f x
 
 /-- Category instance for {name}`FamSl.Obj`. -/
-@[instance_reducible]
 public instance instFamSlCat (X : Type u) : LargeCategory.{u} (Obj X) where
   Hom := Hom
   id := id
@@ -157,13 +156,13 @@ public def famElSwapInv {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
 /-- {name}`famElSwap` as a morphism in the category of categories. -/
 @[expose]
 public def famElSwapIsoHom {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
-    Cat.of (FamSl.Obj (FamEl1 E)) ⟶ Cat.of (FamSl.Obj (FamEl2 E)) :=
+    constructiveCat.Hom (Cat.of (FamSl.Obj (FamEl1 E))) (Cat.of (FamSl.Obj (FamEl2 E))) :=
   Functor.toCatHom <| famElSwap E
 
 /-- {name}`famElSwapInv` as a morphism in the category of categories. -/
 @[expose]
 public def famElSwapIsoInv {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
-    Cat.of (FamSl.Obj (FamEl2 E)) ⟶ Cat.of (FamSl.Obj (FamEl1 E)) :=
+    constructiveCat.Hom (Cat.of (FamSl.Obj (FamEl2 E))) (Cat.of (FamSl.Obj (FamEl1 E))) :=
   Functor.toCatHom <| famElSwapInv E
 
 /-- {name}`famElSwap` and {name}`famElSwapInv` form an isomorphism in {name}`Cat`. -/
