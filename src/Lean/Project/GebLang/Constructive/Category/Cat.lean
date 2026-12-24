@@ -79,7 +79,7 @@ public def comp {X Y Z : Cat.{v, u}} (F : Hom X Y) (G : Hom Y Z) : Hom X Z where
 without {name}`Classical.choice`.
 -/
 @[expose, instance_reducible]
-public def instConstructiveCat : LargeCategory.{max v u} Cat.{v, u} where
+public def constructiveCat : LargeCategory.{max v u} Cat.{v, u} where
   Hom := Hom
   id := id
   comp := comp

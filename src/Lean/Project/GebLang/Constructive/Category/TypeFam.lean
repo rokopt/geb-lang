@@ -17,7 +17,7 @@ namespace GebLang.Category
 
 open scoped CategoryTheory
 open CategoryTheory (CategoryStruct LargeCategory Cat.of Functor.toCatHom Cat)
-open ConstructiveCat (instConstructiveCat)
+open ConstructiveCat (constructiveCat)
 
 universe u
 
@@ -83,7 +83,7 @@ to {name}`CategoryTheory.types` (we have simply elided the morphism wrappers aro
 functions of {lean}`Type`).
 -/
 public def famSlPiIso (X : Type u) :
-    @CategoryTheory.Iso _ instConstructiveCat.{u + 1, u} (famSlCat X) (piCat X) where
+    @CategoryTheory.Iso _ constructiveCat.{u + 1, u} (famSlCat X) (piCat X) where
   hom := Cat.Hom.ofFunctor (famSlToPi X)
   inv := Cat.Hom.ofFunctor (piToFamSl X)
 
@@ -169,7 +169,7 @@ public def famElSwapIsoInv {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
 /-- {name}`famElSwap` and {name}`famElSwapInv` form an isomorphism in {name}`Cat`. -/
 @[expose]
 public def famElSwapIso {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
-    @CategoryTheory.Iso Cat instConstructiveCat
+    @CategoryTheory.Iso Cat constructiveCat
       (Cat.of (FamSl.Obj (FamEl1 E))) (Cat.of (FamSl.Obj (FamEl2 E))) where
   hom := famElSwapIsoHom E
   inv := famElSwapIsoInv E
