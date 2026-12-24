@@ -36,21 +36,21 @@ public def comp {C : Type u₁} {D : Type u₂} {E : Type u₃}
   map_comp _ _ := by simp
 
 /-- Left-identity law of functor composition, without {name}`Classical.choice`. -/
-public theorem id_comp : ∀ {X : Cat.{v, u}} {Y : Cat.{v₁, u₁}} (f : X ⥤ Y),
+protected theorem id_comp {X : Cat.{v, u}} {Y : Cat.{v₁, u₁}} (f : X ⥤ Y) :
     comp (Functor.id X) f = f :=
-  fun _ ↦ rfl
+  rfl
 
 /-- Right-identity law of functor composition, without {name}`Classical.choice`. -/
-public theorem comp_id : ∀ {X : Cat.{v, u}} {Y : Cat.{v₁, u₁}} (f : X ⥤ Y),
+protected theorem comp_id {X : Cat.{v, u}} {Y : Cat.{v₁, u₁}} (f : X ⥤ Y) :
     comp f (Functor.id Y) = f :=
-  fun _ ↦ rfl
+  rfl
 
 /-- Associativity law of functor composition, without {name}`Classical.choice`. -/
-public theorem assoc :
-    ∀ {W : Cat.{v, u}} {X : Cat.{v₁, u₁}} {Y : Cat.{v₂, u₂}} {Z : Cat.{v₃, u₃}}
-    (f : ↑W ⥤ ↑X) (g : ↑X ⥤ ↑Y) (h : ↑Y ⥤ ↑Z),
+protected theorem assoc
+    {W : Cat.{v, u}} {X : Cat.{v₁, u₁}} {Y : Cat.{v₂, u₂}} {Z : Cat.{v₃, u₃}}
+    (f : ↑W ⥤ ↑X) (g : ↑X ⥤ ↑Y) (h : ↑Y ⥤ ↑Z) :
     comp (comp f g) h = comp f (comp g h) :=
-  fun _ _ _ ↦ rfl
+  rfl
 
 end ConstructiveFunctorComp
 
