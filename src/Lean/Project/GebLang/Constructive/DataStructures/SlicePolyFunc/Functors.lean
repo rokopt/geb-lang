@@ -68,9 +68,15 @@ public def pf {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z) :
   fcomp (ra f g) (ds h)
 
 /-- Explicit form of {lean}`(pf f g h).obj`, for documentation and rewriting. -/
-public theorem obj_explicit {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+@[expose]
+public def pfExplicit {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+    (A : FamSl.Obj W) (z : Z) : Type u :=
+  Σ s : { s' : Y // h s' = z }, ((d : X) → g d = s → A (f d))
+
+/-- Proof of validity of explicit form of {lean}`(pf f g h).obj`. -/
+public theorem pf_eq_pf_explicit {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) (z : Z) :
-    (pf f g h).obj A z = Σ s : { s' : Y // h s' = z }, ((d : X) → g d = s → A (f d)) :=
+    (pf f g h).obj A z = pfExplicit f g h A z :=
   rfl
 
 /-- Curried form of {lean}`(pf f g h).obj`. -/
@@ -192,9 +198,15 @@ public def pf {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
   fcomp (ra E_T) (ds T1)
 
 /-- Explicit form of {name}`pf`, for documentation and rewriting. -/
-public theorem obj_explicit {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
+@[expose]
+public def pfExplicit {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
+    (A : FamSl.Obj W) (z : Z) : Type u :=
+  Σ s : T1 z, (w : W) → E_T ⟨z, s⟩ w → A w
+
+/-- Proof of validity of explicit form of {name}`pf`. -/
+public theorem pf_eq_pf_explicit {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
     (A : FamSl.Obj W) (z : Z) :
-    (pf T1 E_T).obj A z = (Σ s : T1 z, (w : W) → E_T ⟨z, s⟩ w → A w) :=
+    (pf T1 E_T).obj A z = pfExplicit T1 E_T A z :=
   rfl
 
 end FamAdj

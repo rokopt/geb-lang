@@ -45,26 +45,26 @@ public def comp {F G H : C ⥤ D} (α : Hom F G) (β : Hom G H) : Hom F H where
   naturality X Y f := by simp
 
 /-- Left-identity law in the functor category, without {name}`Classical.choice`. -/
-public theorem id_comp {F G : C ⥤ D} (α : Hom F G) : comp (id F) α = α := by
+public protected theorem id_comp {F G : C ⥤ D} (α : Hom F G) : comp (id F) α = α := by
   unfold comp id; simp
 
 /-- Right-identity law in the functor category, without {name}`Classical.choice`. -/
-public theorem comp_id {F G : C ⥤ D} (α : Hom F G) : comp α (id G) = α := by
+public protected theorem comp_id {F G : C ⥤ D} (α : Hom F G) : comp α (id G) = α := by
   unfold comp id; simp
 
 /-- Associativity law in the functor category, without {name}`Classical.choice`. -/
-public theorem assoc {F G H J : C ⥤ D} (α : Hom F G) (β : Hom G H) (γ : Hom H J) :
+public protected theorem assoc {F G H J : C ⥤ D} (α : Hom F G) (β : Hom G H) (γ : Hom H J) :
     comp (comp α β) γ = comp α (comp β γ) := by
   unfold comp; simp
 
 /-- Constructive {name}`Category` instantiation for functor categories. -/
 @[expose, instance_reducible]
-public def category : Category.{max u₁ v₂} (C ⥤ D) where
+public protected def category : Category.{max u₁ v₂} (C ⥤ D) where
   Hom := Hom
   id := id
   comp := comp
-  id_comp := id_comp
-  comp_id := comp_id
-  assoc := assoc
+  id_comp := ConstructiveFunctorCat.id_comp
+  comp_id := ConstructiveFunctorCat.comp_id
+  assoc := ConstructiveFunctorCat.assoc
 
 end GebLang.Category.ConstructiveFunctorCat

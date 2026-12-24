@@ -32,18 +32,18 @@ This is the object-map component of an inclusion of {lean}`FintypeCat.Skeleton.{
 into {lean}`Type 0`.
 -/
 @[expose]
-public def Obj (S : Skeleton.{0}) : Type 0 := Fin S.len
+public protected def Obj (S : Skeleton.{0}) : Type 0 := Fin S.len
 
-/-- Morphism-map component which makes {name}`Obj` into a functor. -/
+/-- Morphism-map component which makes {name}`SkelType.Obj` into a functor. -/
 @[expose]
-public def map {S S' : Skeleton.{0}} (f : S ⟶ S') : Obj S ⟶ Obj S' :=
+public protected def map {S S' : Skeleton.{0}} (f : S ⟶ S') : SkelType.Obj S ⟶ SkelType.Obj S' :=
   ↾(ULift.down ∘ f ∘ ULift.up)
 
 /-- Inclusion of {name}`FintypeCat.Skeleton` into {lean}`Type 0`. -/
 @[expose]
 public def incl : Skeleton.{0} ⥤ Type 0 where
-  obj := Obj
-  map := map
+  obj := SkelType.Obj
+  map := SkelType.map
 
 /-- Object of a slice of {lean}`Type` over a {name}`Fin` type. -/
 @[expose]

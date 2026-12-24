@@ -68,12 +68,18 @@ public def Obj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.S
   (pf C).obj
 
 /-- Explicit form of {name}`Obj`, for documentation and rewriting. -/
-public theorem obj_explicit {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z : Fin Z.len) :
-    Obj C A z =
-    Σ s : { s' : Fin C.shape.len // SkelType.map C.dsum s' = z },
-      ((d : SkelType.Obj C.dir) → ULift.down (C.dprod (ULift.up d)) = s →
-        A (SkelType.map C.bc d)) :=
-  HomAdj.obj_explicit
+@[expose]
+public def ObjExplicit {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z : Fin Z.len) :
+    Type 0 :=
+  Σ s : { s' : Fin C.shape.len // SkelType.map C.dsum s' = z },
+    ((d : SkelType.Obj C.dir) → ULift.down (C.dprod (ULift.up d)) = s →
+      A (SkelType.map C.bc d))
+
+/-- Proof of validity of explicit form of {name}`Obj`. -/
+public theorem obj_eq_obj_explicit {W Z : Skeleton} (C : Cont W Z)
+    (A : SkelType.SlObj W) (z : Fin Z.len) :
+    Obj C A z = ObjExplicit C A z :=
+  HomAdj.pf_eq_pf_explicit
     (W := SkelType.Obj W) (X := SkelType.Obj C.dir)
     (Y := SkelType.Obj C.shape) (Z := SkelType.Obj Z)
     (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)
@@ -166,11 +172,16 @@ public def Obj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.S
   (pf C).obj
 
 /-- Explicit form of {name}`Obj`, for documentation and rewriting. -/
-public theorem obj_explicit {W Z : Skeleton} (C : Cont W Z)
+@[expose]
+public def ObjExplicit {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z : Fin Z.len) :
+    Type 0 :=
+  Σ s : SkelType.Obj (C.shape z), (w : SkelType.Obj W) → SkelType.Obj (C.dir z s w) → A w
+
+/-- Proof of validity of explicit form of {name}`Obj`. -/
+public theorem obj_eq_obj_explicit {W Z : Skeleton} (C : Cont W Z)
     (A : SkelType.SlObj W) (z : SkelType.Obj Z) :
-    Obj C A z =
-    Σ s : SkelType.Obj (C.shape z), (w : SkelType.Obj W) → SkelType.Obj (C.dir z s w) → A w :=
-  FamAdj.obj_explicit
+    Obj C A z = ObjExplicit C A z :=
+  FamAdj.pf_eq_pf_explicit
     (W := SkelType.Obj W) (Z := SkelType.Obj Z)
     (SkelType.Obj ∘ C.shape) (fun s ↦ SkelType.Obj ∘ C.dir s.1 s.2)
     A z
