@@ -19,7 +19,7 @@ definitionally-equal constructive version.
 namespace GebLang.Category
 
 open scoped CategoryTheory
-open CategoryTheory (Category Cat Functor.id CategoryStruct LargeCategory)
+open CategoryTheory (Category Cat Functor.id LargeCategory)
 
 universe u v u₁ u₂ u₃ v₁ v₂ v₃
 
@@ -28,7 +28,7 @@ namespace ConstructiveFunctorComp
 /-- Functor composition without {name}`Classical.choice`. -/
 @[expose]
 public def comp {C : Type u₁} {D : Type u₂} {E : Type u₃}
-    [CCat : Category.{v₁, u₁} C] [DCat : Category.{v₂, u₂} D] [ECat : Category.{v₃, u₃} E]
+    [Category.{v₁, u₁} C] [Category.{v₂, u₂} D] [Category.{v₃, u₃} E]
     (F : C ⥤ D) (G : D ⥤ E) : C ⥤ E where
   obj A := G.obj (F.obj A)
   map m := G.map (F.map m)

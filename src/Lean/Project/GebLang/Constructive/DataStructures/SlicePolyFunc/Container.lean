@@ -52,7 +52,7 @@ public structure Cont (W Z : Skeleton.{0}) : Type 0 where
   dsum : shape ⟶ Z
 
 /--
-The the induced polynomial functor across slices of {lean}`Type` over
+The induced polynomial functor across slices of {lean}`Type` over
 {name}`Fin` types.
 -/
 @[expose]
@@ -70,7 +70,7 @@ public def Obj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.S
 /-- Explicit form of {name}`Obj`, for documentation and rewriting. -/
 public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z : Fin Z.len) :
     Obj C A z =
-    Σ s : { s' : Fin C.shape.len // SkelType.map C.dsum s' = z},
+    Σ s : { s' : Fin C.shape.len // SkelType.map C.dsum s' = z },
       ((d : SkelType.Obj C.dir) → ULift.down (C.dprod (ULift.up d)) = s →
         A (SkelType.map C.bc d)) :=
   HomAdj.obj_eq
@@ -80,6 +80,7 @@ public theorem obj_eq {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z 
     A z
 
 /-- Curried form of {name}`Obj`. -/
+@[expose]
 public def Cobj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.SlObj Z :=
   HomAdj.Cobj
     (W := SkelType.Obj W) (X := SkelType.Obj C.dir)

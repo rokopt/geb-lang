@@ -16,7 +16,7 @@ Families of {lean}`Type`s indexed by individual {lean}`Type`s, as a category.
 namespace GebLang.Category
 
 open scoped CategoryTheory
-open CategoryTheory (CategoryStruct LargeCategory Cat.of Cat)
+open CategoryTheory (LargeCategory Cat.of Cat)
 open ConstructiveCat (constructiveCat)
 
 universe u
@@ -50,12 +50,12 @@ public instance instFamSlCat (X : Type u) : LargeCategory.{u} (Obj X) where
 
 /-- Category object for {name}`FamSl.Obj`. -/
 @[expose]
-public def famSlCat (X : Type u) : Cat.{u, u + 1} :=
+public def famSlCatObj (X : Type u) : Cat.{u, u + 1} :=
   @Cat.of (Obj X) (instFamSlCat X)
 
 /-- Mathlib's {name}`CategoryTheory.pi` as a category object. -/
 @[expose]
-public def piCat (X : Type u) : Cat.{u, u + 1} :=
+public def piCatObj (X : Type u) : Cat.{u, u + 1} :=
   @Cat.of (Obj X) (@CategoryTheory.pi X (fun _ ↦ Type u) (fun _ ↦ CategoryTheory.types))
 
 /--
@@ -63,7 +63,7 @@ Interpret a {name}`FamSl.Obj` as an object of a specialization
 of mathlib's {name}`CategoryTheory.pi`.
 -/
 @[expose]
-public def famSlToPi (X : Type u) : famSlCat X ⥤ piCat X where
+public def famSlToPi (X : Type u) : famSlCatObj X ⥤ piCatObj X where
   obj A := A
   map f x := ↾(fun h ↦ f x h)
 
@@ -72,7 +72,7 @@ Interpret a particular kind of specialization of mathlib's
 {name}`CategoryTheory.pi` as a {name}`FamSl.Obj`.
 -/
 @[expose]
-public def piToFamSl (X : Type u) : piCat X ⥤ famSlCat X where
+public def piToFamSl (X : Type u) : piCatObj X ⥤ famSlCatObj X where
   obj A := A
   map f x := f x
 
@@ -84,7 +84,7 @@ functions of {lean}`Type`).
 -/
 @[expose]
 public def famSlPiIso (X : Type u) :
-    @CategoryTheory.Iso _ constructiveCat.{u + 1, u} (famSlCat X) (piCat X) where
+    @CategoryTheory.Iso _ constructiveCat.{u + 1, u} (famSlCatObj X) (piCatObj X) where
   hom := Cat.Hom.ofFunctor (famSlToPi X)
   inv := Cat.Hom.ofFunctor (piToFamSl X)
 

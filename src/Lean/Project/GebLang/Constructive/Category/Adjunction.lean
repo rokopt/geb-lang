@@ -23,8 +23,8 @@ open ConstructiveFunctorComp (comp)
 open scoped CategoryTheory
 
 variable {C : Type u₁} {D : Type u₂}
-variable [CCat : CategoryTheory.Category.{v₁, u₁} C]
-variable [DCat : CategoryTheory.Category.{v₂, u₂} D]
+variable [CategoryTheory.Category.{v₁, u₁} C]
+variable [CategoryTheory.Category.{v₂, u₂} D]
 
 /--
 A definition of adjunction which is practically equal to
@@ -48,9 +48,5 @@ public structure ConstructiveAdjunction (F : C ⥤ D) (G : D ⥤ C) where
   -/
   right_triangle_components (Y : D) :
     unit.app (G.obj Y) ≫ G.map (counit.app Y) = 𝟙 (G.obj Y)
-
-namespace ConstructiveAdjunction
-
-end ConstructiveAdjunction
 
 end GebLang.Category

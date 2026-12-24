@@ -19,7 +19,7 @@ we implement a definitionally-equal constructive version.
 namespace GebLang.Category.ConstructiveFunctorCat
 
 open scoped CategoryTheory
-open CategoryTheory (Category NatTrans CategoryStruct)
+open CategoryTheory (Category NatTrans)
 
 universe u₁ u₂ v₁ v₂
 
