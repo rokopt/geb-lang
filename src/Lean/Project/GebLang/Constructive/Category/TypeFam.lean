@@ -71,6 +71,7 @@ public def famSlToPi (X : Type u) : famSlCat X ⥤ piCat X where
 Interpret a particular kind of specialization of mathlib's
 {name}`CategoryTheory.pi` as a {name}`FamSl.Obj`.
 -/
+@[expose]
 public def piToFamSl (X : Type u) : piCat X ⥤ famSlCat X where
   obj A := A
   map f x := f x
@@ -81,6 +82,7 @@ shows that {name}`FamSl.Obj` is effectively the specialization of {name}`Categor
 to {name}`CategoryTheory.types` (we have simply elided the morphism wrappers around
 functions of {lean}`Type`).
 -/
+@[expose]
 public def famSlPiIso (X : Type u) :
     @CategoryTheory.Iso _ constructiveCat.{u + 1, u} (famSlCat X) (piCat X) where
   hom := Cat.Hom.ofFunctor (famSlToPi X)
