@@ -24,7 +24,7 @@ namespace SkelType
 
 open CategoryTheory (LargeCategory)
 open FintypeCat (Skeleton)
-open TypeFam (FamSl.Obj FamSl.famSlCat)
+open TypeFam (FamSl.Obj FamSl.instFamSlCat)
 
 /--
 {name}`Fin` type of the cardinality of a {name}`FintypeCat.Skeleton` object.
@@ -51,7 +51,7 @@ public def SlObj (X : Skeleton) : Type 1 := FamSl.Obj (SkelType.Obj X)
 
 /-- Category instance for {name}`FamSl.Obj`. -/
 public instance slObjCat (X : Skeleton) : LargeCategory.{0} (SlObj X) :=
-  FamSl.famSlCat (SkelType.Obj X)
+  FamSl.instFamSlCat (SkelType.Obj X)
 
 end SkelType
 

@@ -17,6 +17,7 @@ namespace GebLang.Category
 
 open scoped CategoryTheory
 open CategoryTheory (CategoryStruct LargeCategory Cat.of Functor.toCatHom Cat)
+open ConstructiveCat (constructiveCat)
 
 universe u
 
@@ -42,10 +43,44 @@ public def comp {X : Type u} {A B C : Obj X} (f : Hom A B) (g : Hom B C) : Hom A
   fun x ↦ g x ∘ f x
 
 /-- Category instance for {name}`FamSl.Obj`. -/
-public instance famSlCat (X : Type u) : LargeCategory.{u} (Obj X) where
+public instance instFamSlCat (X : Type u) : LargeCategory.{u} (Obj X) where
   Hom := Hom
   id := id
   comp := comp
+
+/-- Category object for {name}`FamSl.Obj`. -/
+@[expose]
+public def famSlCat (X : Type u) : CategoryTheory.Cat.{u, u + 1} :=
+  @Cat.of (Obj X) (instFamSlCat X)
+
+/-- Mathlib's `Category.pi` as a category object. -/
+@[expose]
+public def piCat (X : Type u) : CategoryTheory.Cat.{u, u + 1} :=
+  @Cat.of (Obj X) (@CategoryTheory.pi X (fun _ ↦ Type u) (fun _ ↦ CategoryTheory.types))
+
+/-- Interpret a {name}`FamSl.Obj` as an object of a specialization
+of mathlib's {name}`CategoryTheory.pi`. -/
+public def famSlToPi (X : Type u) : famSlCat X ⥤ piCat X where
+  obj A x := A x
+  map f x := ↾(fun h ↦ f x h)
+
+/-- Interpret a particular kind of specialization of mathlib's
+{name}`CategoryTheory.pi` as a {name}`FamSl.Obj`.
+-/
+public def piToFamSl (X : Type u) : piCat X ⥤ famSlCat X where
+  obj A x := A x
+  map f x := ↾(fun h ↦ f x h)
+
+/--
+This isomorphism (not just equivalence) in the category of categories
+shows that {name}`FamSl.Obj` is effectively the specialization of {name}`CategoryTheory.pi`
+to {name}`CategoryTheory.types` (we have simply elided the morphism wrappers around
+functions of {lit}`Type`).
+-/
+public def famSlPi (X : Type u) :
+    @CategoryTheory.Iso _ constructiveCat.{u + 1, u} (famSlCat X) (piCat X) where
+  hom := Cat.Hom.ofFunctor (famSlToPi X)
+  inv := Cat.Hom.ofFunctor (piToFamSl X)
 
 /--
 Interpret a parameterized {name}`FamSl.Obj` as parameterized over the
