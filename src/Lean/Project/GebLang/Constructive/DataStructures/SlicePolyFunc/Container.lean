@@ -8,16 +8,18 @@ module
 public import GebLang.Constructive.Category.Fintype
 public import GebLang.Constructive.DataStructures.SlicePolyFunc.Functors
 
+import Batteries.Linter.Basic
+
 /-!
 # Finitary slice polynomial functors
 
 Structures ("containers") representing a finitary sub-category of slice
 polynomial functors.
 
-The fixpoints of the induced functors are the only inductive types in
-Geb, and the bodies of their definitions are not exposed, so other
-modules can interact with them -- and therefore with induction itself --
-only through their universal properties.
+The fixpoints of the induced functors are the only recursive types in
+Geb, and they wrap their recursive ({lit}`inductive`) implementations
+in private definitions so that other modules can interact with them -- and
+therefore with induction itself -- only through their universal properties.
 -/
 
 namespace GebLang.DataStructures.SlicePolyFunc
@@ -197,14 +199,55 @@ public def map {W Z : Skeleton} (C : Cont W Z)
 
 /--
 The least fixpoint, or object component of the initial algebra, of a polynomial
-endofunctor on a slice of {lean}`Type 0` over a finite type.
+endofunctor on a slice of {lean}`Type 0` over a finite type. We make it private
+and use it in a private {lit}`def` below, and use that in turn to hide that
+{lit}`Fix` uses this type, which is exported because all {lit}`inductive`s are.
 -/
-public inductive Fix (W : Skeleton.{0}) (C : Cont W W) : SkelType.SlObj W where
-  /-- Provides every constructor (differentiated via shape) of {name}`Fix`. -/
-  | private mk (w : SkelType.Obj W)
-    (s : SkelType.Obj <| C.shape w)
-    (cf : (d : SkelType.Obj W) → (SkelType.Obj <| C.dir w s d) → Fix W C d) :
-    Fix W C w
+private inductive FixPriv (W : Skeleton.{0}) (C : Cont W W) : SkelType.SlObj W where
+  /-- Provides every constructor (differentiated via shape) of {name}`FixPriv`. -/
+  | mk (w : SkelType.Obj W)
+    (s : SkelType.Obj (C.shape w))
+    (cf : (d : SkelType.Obj W) → SkelType.Obj (C.dir w s d) → FixPriv W C d) :
+    FixPriv W C w
+
+/--
+The private version of the morphism component of the initial algebra of the functor
+induced by a {name}`Cont`.
+-/
+private def fInPriv {W : Skeleton.{0}} {C : Cont W W} :
+    FamSl.Hom (X := SkelType.Obj W) (Obj C (FixPriv W C)) (FixPriv W C) :=
+  fun w el ↦ FixPriv.mk w el.1 el.2
+
+/--
+The inverse of the private version of the morphism component of the initial algebra of
+the functor induced by a {name}`Cont`.
+-/
+private def fOutPriv {W : Skeleton.{0}} {C : Cont W W} :
+    FamSl.Hom (X := SkelType.Obj W) (FixPriv W C) (Obj C (FixPriv W C)) :=
+  fun w el ↦ match el with | FixPriv.mk w s cf => ⟨s, cf⟩
+
+/--
+A private {lit}`def` wrapper for {name}`FixPriv` which we use below in
+{lit}`Fix` because even a private {lit}`inductive` is exported, whereas
+a private {lit}`def` is not.
+-/
+private def FixInternal (W : Skeleton.{0}) (C : Cont W W) (w : SkelType.Obj W) : Type 0 :=
+  FixPriv W C w
+
+/--
+The least fixpoint, or object component of the initial algebra, of a polynomial
+endofunctor on a slice of {lean}`Type 0` over a finite type. We give it only a
+private field of a private type to ensure that external uses can only be
+through its exported universal properties.
+
+This structure cannot be in {lean}`Prop`, but as of this writing a linter bug
+causes an internal error when {lit}`lint` is run on it, so we skip linting
+that aspect of it.
+-/
+@[nolint structureInType]
+public structure Fix (W : Skeleton.{0}) (C : Cont W W) (w : SkelType.Obj W) : Type 0 where
+  /-- The private definition which in turn wraps the {lit}`inductive`. -/
+  private internal : FixInternal W C w
 
 /--
 The morphism component of the initial algebra of the functor induced
@@ -212,7 +255,7 @@ by a {name}`Cont`.
 -/
 public def fIn {W : Skeleton.{0}} {C : Cont W W} :
     FamSl.Hom (X := SkelType.Obj W) (Obj C (Fix W C)) (Fix W C) :=
-  fun w el ↦ Fix.mk w el.1 el.2
+  fun w el ↦ { internal := fInPriv w ⟨el.1, fun w' d ↦ (el.2 w' d).internal⟩ }
 
 /--
 The inverse of the morphism component of the initial algebra of the functor induced
@@ -220,7 +263,8 @@ by a {name}`Cont`.
 -/
 public def fOut {W : Skeleton.{0}} {C : Cont W W} :
     FamSl.Hom (X := SkelType.Obj W) (Fix W C) (Obj C (Fix W C)) :=
-  fun w el ↦ match el with | Fix.mk w s cf => ⟨s, cf⟩
+  fun w el ↦ match fOutPriv w el.internal with
+    | ⟨s, cf⟩ => ⟨s, fun w' d ↦ { internal := cf w' d }⟩
 
 end FamSPF
 
