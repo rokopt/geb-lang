@@ -59,7 +59,7 @@ public theorem assoc {F G H J : C ⥤ D} (α : Hom F G) (β : Hom G H) (γ : Hom
 
 /-- Constructive {name}`Category` instantiation for functor categories. -/
 @[expose, instance_reducible]
-public def constructiveFunctorCat : Category.{max u₁ v₂} (C ⥤ D) where
+public def category : Category.{max u₁ v₂} (C ⥤ D) where
   Hom := Hom
   id := id
   comp := comp

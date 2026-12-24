@@ -29,13 +29,13 @@ variable {C : Type u} [CCat : Category.{v, u} C]
 variable
   (F :
     @CategoryTheory.Functor.{v, max u₂ v₂, u, max u₂ v₂ + 1} C CCat Cat.{v₂, u₂}
-      ConstructiveCat.constructiveCat.{u₂, v₂})
+      ConstructiveCat.category.{u₂, v₂})
 
 /--
 Isomorphism (in {lean}`Type`) of constructive and classical definitions
 of objects of Grothendieck constructions.
 -/
-public def grothendieckObjIso :
+public def objIso :
     ConstructiveGrothendieck.Obj.{u, v, u₂, v₂} F ≅
     CategoryTheory.Grothendieck.{u, v, u₂, v₂} F where
   hom := ↾(fun X ↦ ⟨X.base, X.fiber⟩)
@@ -44,27 +44,27 @@ public def grothendieckObjIso :
 /--
 Isomorphism (in {lean}`Type`) of constructive and classical definitions
 of morphisms of Grothendieck constructions, with objects transferred along
-{lean}`(grothendieckObjIso F).hom` (i.e. with the objects of the constructive
+{lean}`(objIso F).hom` (i.e. with the objects of the constructive
 type).
 -/
 public def grothendieckHomIsoConstructiveObj
     (X Y : ConstructiveGrothendieck.Obj.{u, v, u₂, v₂} F) :
     ConstructiveGrothendieck.Hom.{u, v, u₂, v₂} F X Y ≅
     CategoryTheory.Grothendieck.Hom.{u, v, u₂, v₂} (F := F)
-      ((grothendieckObjIso F).hom X) ((grothendieckObjIso F).hom Y) where
+      ((objIso F).hom X) ((objIso F).hom Y) where
   hom := ↾(fun f ↦ ⟨f.base, f.fiber⟩)
   inv := ↾(fun f ↦ ⟨f.base, f.fiber⟩)
 
 /--
 Isomorphism (in {lean}`Type`) of constructive and classical definitions
 of morphisms of Grothendieck constructions, with objects transferred along
-{lean}`(grothendieckObjIso F).inv` (i.e. with the objects of the classical
+{lean}`(objIso F).inv` (i.e. with the objects of the classical
 type).
 -/
 public def grothendieckHomIsoClassicalObj
     (X Y : CategoryTheory.Grothendieck.{u, v, u₂, v₂} F) :
     ConstructiveGrothendieck.Hom.{u, v, u₂, v₂} F
-      ((grothendieckObjIso F).inv X) ((grothendieckObjIso F).inv Y) ≅
+      ((objIso F).inv X) ((objIso F).inv Y) ≅
     CategoryTheory.Grothendieck.Hom.{u, v, u₂, v₂} (F := F) X Y where
   hom := ↾(fun f ↦ ⟨f.base, f.fiber⟩)
   inv := ↾(fun f ↦ ⟨f.base, f.fiber⟩)

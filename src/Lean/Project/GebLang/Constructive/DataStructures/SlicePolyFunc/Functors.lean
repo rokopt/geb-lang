@@ -110,7 +110,7 @@ end HomAdj
 
 namespace FamAdj
 
-open GebLang.Category.ConstructiveFunctorCat (constructiveFunctorCat)
+open GebLang.Category.ConstructiveFunctorCat (category)
 open GebLang.Category.TypeFam.FamSl.FamElCat (FamEl fe1 famElSwap FamSl2 FamSl1 FamEl2 FamEl1)
 
 /-- The base-change functor across slices of {lean}`Type` induced by a type family. -/
@@ -175,7 +175,7 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ Fam
 -/
 @[expose]
 public def raIsoDpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
-    @CategoryTheory.Iso (FamSl.Obj X ⥤ FamSl.Obj Z) constructiveFunctorCat
+    @CategoryTheory.Iso (FamSl.Obj X ⥤ FamSl.Obj Z) category
       (ra (X := X) (Z := Z) E) (dpCompBC (X := X) (Z := Z) E) where
   hom.app A z f e := f e.1 e.2
   hom.naturality A B f := rfl
