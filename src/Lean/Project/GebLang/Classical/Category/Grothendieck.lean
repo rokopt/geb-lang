@@ -62,10 +62,10 @@ of morphisms of Grothendieck constructions, with objects transferred along
 type).
 -/
 public def grothendieckHomIsoClassicalObj
-        (X Y : CategoryTheory.Grothendieck.{u, v, u₂, v₂} F) :
+    (X Y : CategoryTheory.Grothendieck.{u, v, u₂, v₂} F) :
     ConstructiveGrothendieck.Hom.{u, v, u₂, v₂} F
-        ((grothendieckObjIso F).inv X) ((grothendieckObjIso F).inv Y) ≅
-    CategoryTheory.Grothendieck.Hom.{u, v, u₂, v₂} (F := F) X Y where
+      ((grothendieckObjIso F).inv X) ((grothendieckObjIso F).inv Y) ≅
+      CategoryTheory.Grothendieck.Hom.{u, v, u₂, v₂} (F := F) X Y where
   hom := ↾(fun f ↦ ⟨f.base, f.fiber⟩)
   inv := ↾(fun f ↦ ⟨f.base, f.fiber⟩)
 

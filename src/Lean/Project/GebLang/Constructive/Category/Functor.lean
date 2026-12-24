@@ -58,7 +58,8 @@ public theorem assoc {F G H J : C ⥤ D} (α : Hom F G) (β : Hom G H) (γ : Hom
   unfold comp; simp
 
 /-- Constructive {name}`Category` instance for functor categories. -/
-public instance constructiveFunctorCat : Category.{max u₁ v₂} (C ⥤ D) where
+@[expose, instance_reducible]
+public def constructiveFunctorCat : Category.{max u₁ v₂} (C ⥤ D) where
   Hom := Hom
   id := id
   comp := comp

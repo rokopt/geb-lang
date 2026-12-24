@@ -165,7 +165,7 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ Fam
     (C := Cat.of (FamSl.Obj X))
     (D := Cat.of (FamSl.Obj (FamEl1 E)))
     (E := Cat.of (FamSl.Obj Z))
-    (bc (fun x ↦ Σ z : Z, E z x))
+    (bc (FamSl1 E))
     (dpCompSwap (X := X) (Z := Z) E)
 
 /--

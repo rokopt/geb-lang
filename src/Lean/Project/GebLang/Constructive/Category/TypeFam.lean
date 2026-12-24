@@ -43,6 +43,7 @@ public def comp {X : Type u} {A B C : Obj X} (f : Hom A B) (g : Hom B C) : Hom A
   fun x ↦ g x ∘ f x
 
 /-- Category instance for {name}`FamSl.Obj`. -/
+@[instance_reducible]
 public instance instFamSlCat (X : Type u) : LargeCategory.{u} (Obj X) where
   Hom := Hom
   id := id
@@ -50,18 +51,19 @@ public instance instFamSlCat (X : Type u) : LargeCategory.{u} (Obj X) where
 
 /-- Category object for {name}`FamSl.Obj`. -/
 @[expose]
-public def famSlCat (X : Type u) : CategoryTheory.Cat.{u, u + 1} :=
+public def famSlCat (X : Type u) : Cat.{u, u + 1} :=
   @Cat.of (Obj X) (instFamSlCat X)
 
 /-- Mathlib's {name}`CategoryTheory.pi` as a category object. -/
 @[expose]
-public def piCat (X : Type u) : CategoryTheory.Cat.{u, u + 1} :=
+public def piCat (X : Type u) : Cat.{u, u + 1} :=
   @Cat.of (Obj X) (@CategoryTheory.pi X (fun _ ↦ Type u) (fun _ ↦ CategoryTheory.types))
 
 /--
 Interpret a {name}`FamSl.Obj` as an object of a specialization
 of mathlib's {name}`CategoryTheory.pi`.
 -/
+@[expose]
 public def famSlToPi (X : Type u) : famSlCat X ⥤ piCat X where
   obj A := A
   map f x := ↾(fun h ↦ f x h)
@@ -78,7 +80,7 @@ public def piToFamSl (X : Type u) : piCat X ⥤ famSlCat X where
 This isomorphism (not just equivalence) in the category of categories
 shows that {name}`FamSl.Obj` is effectively the specialization of {name}`CategoryTheory.pi`
 to {name}`CategoryTheory.types` (we have simply elided the morphism wrappers around
-functions of {lit}`Type`).
+functions of {lean}`Type`).
 -/
 public def famSlPiIso (X : Type u) :
     @CategoryTheory.Iso _ instConstructiveCat.{u + 1, u} (famSlCat X) (piCat X) where
@@ -96,7 +98,6 @@ public def FamSlSwap {X Z : Type u} : (Z → FamSl.Obj.{u} X) → (X → FamSl.O
 namespace FamElCat
 
 open Sigma (fst)
-open ConstructiveCat (instConstructiveCat)
 
 /--
 Shorthand for spelled-out {lit}`Σ` -- the category of elements of
@@ -112,7 +113,7 @@ public def fe1 {X : Type u} {Y : FamSl.Obj.{u} X} : FamEl Y ⟶ X := ↾fst
 
 /--
 Interpret a parameterized {name}`FamSl.Obj` as a {name}`FamSl.Obj` of a
-dependent-sum type (by uncurrying the second parameter).
+dependent-sum type.
 -/
 @[expose]
 public def FamSl2 {X Z : Type u} (E : Z → FamSl.Obj.{u} X) : FamSl.Obj.{u} Z :=
@@ -120,7 +121,7 @@ public def FamSl2 {X Z : Type u} (E : Z → FamSl.Obj.{u} X) : FamSl.Obj.{u} Z :
 
 /--
 Interpret a parameterized {name}`FamSl.Obj` as a {name}`FamSl.Obj` of a
-dependent-sum type (by uncurrying the first parameter).
+dependent-sum type.
 -/
 @[expose]
 public def FamSl1 {X Z : Type u} : (Z → FamSl.Obj.{u} X) → FamSl.Obj.{u} X :=
