@@ -47,7 +47,7 @@ of morphisms of Grothendieck constructions, with objects transferred along
 {lean}`(objIso F).hom` (i.e. with the objects of the constructive
 type).
 -/
-public def grothendieckHomIsoConstructiveObj
+public def homIsoConstructiveObj
     (X Y : ConstructiveGrothendieck.Obj.{u, v, u₂, v₂} F) :
     ConstructiveGrothendieck.Hom.{u, v, u₂, v₂} F X Y ≅
     CategoryTheory.Grothendieck.Hom.{u, v, u₂, v₂} (F := F)
@@ -61,7 +61,7 @@ of morphisms of Grothendieck constructions, with objects transferred along
 {lean}`(objIso F).inv` (i.e. with the objects of the classical
 type).
 -/
-public def grothendieckHomIsoClassicalObj
+public def homIsoClassicalObj
     (X Y : CategoryTheory.Grothendieck.{u, v, u₂, v₂} F) :
     ConstructiveGrothendieck.Hom.{u, v, u₂, v₂} F
       ((objIso F).inv X) ((objIso F).inv Y) ≅
