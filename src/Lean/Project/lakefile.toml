@@ -37,7 +37,7 @@ rev = "9f7d1e50aa9fe18a0223a66b9863f496a3d46440"
 name = "Canonical-min"
 scope = "rokopt"
 git = "https://github.com/rokopt/Canonical-min"
-rev = "f25da4b92014120cac55e30fcfe0eeaed1e3556f"
+rev = "50cfc54b11051afa0caecd04702c428ec498a162"
 
 [[require]]
 name = "Canonical"
