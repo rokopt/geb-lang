@@ -76,7 +76,7 @@ public def PfExplicit {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ 
 /-- Proof of validity of explicit form of {lean}`(pf f g h).obj`. -/
 public theorem pfObj_eq_PfExplicit {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) (z : Z) :
-    (pf f g h).obj A z = PfExplicit f g h A z :=
+    PfExplicit f g h A z = (pf f g h).obj A z :=
   rfl
 
 /-- Curried form of {lean}`(pf f g h).obj`. -/
@@ -206,7 +206,7 @@ public def PfExplicit {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamS
 /-- Proof of validity of explicit form of {name}`pf`. -/
 public theorem pfObj_eq_PfExplicit {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
     (A : FamSl.Obj W) (z : Z) :
-    (pf T1 E_T).obj A z = PfExplicit T1 E_T A z :=
+    PfExplicit T1 E_T A z = (pf T1 E_T).obj A z :=
   rfl
 
 end FamAdj

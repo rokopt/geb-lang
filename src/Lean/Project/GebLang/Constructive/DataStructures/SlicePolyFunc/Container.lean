@@ -80,7 +80,7 @@ public def ObjExplicit {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z
 /-- Proof of validity of explicit form of {name}`Obj`. -/
 public theorem obj_eq_ObjExplicit {W Z : Skeleton} (C : Cont W Z)
     (A : SkelType.SlObj W) (z : Fin Z.len) :
-    Obj C A z = ObjExplicit C A z :=
+    ObjExplicit C A z = Obj C A z :=
   HomAdj.pfObj_eq_PfExplicit
     (W := SkelType.Obj W) (X := SkelType.Obj C.dir)
     (Y := SkelType.Obj C.shape) (Z := SkelType.Obj Z)
@@ -231,7 +231,7 @@ public def ObjExplicit {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z
 /-- Proof of validity of explicit form of {name}`Obj`. -/
 public theorem obj_eq_ObjExplicit {W Z : Skeleton} (C : Cont W Z)
     (A : SkelType.SlObj W) (z : SkelType.Obj Z) :
-    Obj C A z = ObjExplicit C A z :=
+    ObjExplicit C A z = Obj C A z :=
   FamAdj.pfObj_eq_PfExplicit
     (W := SkelType.Obj W) (Z := SkelType.Obj Z)
     (SkelType.Obj ∘ C.shape) (fun s ↦ SkelType.Obj ∘ C.dir s.1 s.2)
