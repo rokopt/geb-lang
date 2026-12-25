@@ -19,7 +19,6 @@ namespace GebLang.Category
 
 universe u₁ u₂ v₁ v₂
 
-open ConstructiveFunctorComp (comp)
 open scoped CategoryTheory
 
 variable {C : Type u₁} {D : Type u₂}
@@ -33,9 +32,9 @@ than mathlib's composition which depends on {name}`Classical.choice`.
 -/
 public structure ConstructiveAdjunction (F : C ⥤ D) (G : D ⥤ C) where
   /-- Unit natural transformation -/
-  unit : ConstructiveFunctorCat.Hom (𝟭 C) (comp F G)
+  unit : ConstructiveFunctorCat.Hom (𝟭 C) (ConstructiveFunctorComp.comp F G)
   /-- Counit natural transformation -/
-  counit : ConstructiveFunctorCat.Hom (comp G F) (𝟭 D)
+  counit : ConstructiveFunctorCat.Hom (ConstructiveFunctorComp.comp G F) (𝟭 D)
   /--
   Componentwise identity of composition of counit after unit with
   identity natural transformation
