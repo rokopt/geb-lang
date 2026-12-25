@@ -87,9 +87,9 @@ public structure Cont (W Z : Skeleton.{0}) : Type 0 where
   /-- Base change: map directions to domain -/
   bc : dir ⟶ W
   /-- Dependent product: map directions to shapes -/
-  dprod : dir ⟶ shape
+  dp : dir ⟶ shape
   /-- Dependent sum: map shapes to codomain -/
-  dsum : shape ⟶ Z
+  ds : shape ⟶ Z
 
 /--
 The induced polynomial functor across slices of {lean}`Type` over
@@ -97,7 +97,7 @@ The induced polynomial functor across slices of {lean}`Type` over
 -/
 @[expose]
 public def pf {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W ⥤ SkelType.SlObj Z :=
-  HomAdj.pf (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)
+  HomAdj.pf (SkelType.map C.bc) (SkelType.map C.dp) (SkelType.map C.ds)
 
 /--
 The object-map component of the induced polynomial functor across
@@ -111,8 +111,8 @@ public def Obj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.S
 @[expose]
 public def ObjExplicit {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z : SkelType.Obj Z) :
     Type 0 :=
-  Σ s : { s' : SkelType.Obj C.shape // SkelType.map C.dsum s' = z },
-    ((d : SkelType.Obj C.dir) → SkelType.map C.dprod d = s →
+  Σ s : { s' : SkelType.Obj C.shape // SkelType.map C.ds s' = z },
+    ((d : SkelType.Obj C.dir) → SkelType.map C.dp d = s →
       A (SkelType.map C.bc d))
 
 /-- Proof that the "explicit form" {name}`ObjExplicit` does equal {name}`Obj`. -/
@@ -122,7 +122,7 @@ public theorem obj_eq_objExplicit {W Z : Skeleton} (C : Cont W Z)
   HomAdj.pf_obj_eq_pfExplicit
     (W := SkelType.Obj W) (X := SkelType.Obj C.dir)
     (Y := SkelType.Obj C.shape) (Z := SkelType.Obj Z)
-    (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)
+    (SkelType.map C.bc) (SkelType.map C.dp) (SkelType.map C.ds)
     A z
 
 /-- Curried form of {name}`Obj`. -/
@@ -131,7 +131,7 @@ public def ObjCurried {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → Ske
   HomAdj.PfCurried
     (W := SkelType.Obj W) (X := SkelType.Obj C.dir)
     (Y := SkelType.Obj C.shape) (Z := SkelType.Obj Z)
-    (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)
+    (SkelType.map C.bc) (SkelType.map C.dp) (SkelType.map C.ds)
 
 /--
 The morphism-map component of the induced polynomial functor across
@@ -152,9 +152,9 @@ private inductive FixPriv (W : Skeleton.{0}) (C : Cont W W) : SkelType.SlObj W w
   /-- Provides every constructor (differentiated via shape) of {name}`FixPriv`. -/
   | mk (w : SkelType.Obj W)
     (s : SkelType.Obj C.shape)
-    (s_prop : SkelType.map C.dsum s = w)
+    (s_prop : SkelType.map C.ds s = w)
     (m :
-      (d : SkelType.Obj C.dir) → SkelType.map C.dprod d = s →
+      (d : SkelType.Obj C.dir) → SkelType.map C.dp d = s →
       FixPriv W C (SkelType.map C.bc d)) :
     FixPriv W C w
 
