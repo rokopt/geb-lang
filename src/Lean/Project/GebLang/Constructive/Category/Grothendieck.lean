@@ -37,17 +37,17 @@ public structure Obj : Type (max u u₂) where
   fiber : F.obj base
 
 /-- Lift an equality of base morphisms to an equality of their maps. -/
-public theorem congr_map {X Y : Obj F} (f g : X.base ⟶ Y.base) (eqfg : f = g) :
+public theorem congr_map {X Y : Obj F} (f g : X.base ⟶ Y.base) (eq_base : f = g) :
     (F.map f).toFunctor.obj X.fiber = (F.map g).toFunctor.obj X.fiber :=
   congrFun
-    (congrArg CategoryTheory.Functor.obj <| congrArg Cat.Hom.toFunctor <| congrArg F.map eqfg)
+    (congrArg CategoryTheory.Functor.obj <| congrArg Cat.Hom.toFunctor <| congrArg F.map eq_base)
     X.fiber
 
 /-- Transport between the maps of equal base morphisms. -/
 @[expose]
-public def transportMap {X Y : Obj F} (f g : X.base ⟶ Y.base) (eqfg : f = g) :
+public def transportMap {X Y : Obj F} (f g : X.base ⟶ Y.base) (eq_base : f = g) :
     (F.map f).toFunctor.obj X.fiber ⟶ (F.map g).toFunctor.obj X.fiber :=
-  eqToHom (congr_map F f g eqfg)
+  eqToHom (congr_map F f g eq_base)
 
 /-- Constructive version of mathlib's {lit}`CategoryTheory.Grothendieck.Hom`. -/
 public structure Hom (X Y : Obj F) : Type (max v v₂) where
