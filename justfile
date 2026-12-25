@@ -43,6 +43,7 @@ bibtool-write: bibtool-format && bibtool-move
 jekyll-build:
 	(cd docs && bundle exec jekyll build)
 
+[default]
 build:
 	lake build
 	lake lint
