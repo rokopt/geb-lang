@@ -20,10 +20,12 @@ For an extensive reference on polynomial functors, see
 
 We use the following names for slice-polynomial-functor concepts:
 
-- *shape* for the domain-dependent index of the type family ("container")
-  whose data determine a slice polynomial functor
-- *direction-type* or *directions* for the type dependent on the shape, as well
-  as the domain
+- *container* for the pair of a codomain-dependent type and a
+  type family indexed by it and the domain type which determine
+  a slice polynomial functor
+- *shape* for the codomain-dependent index-type of a container
+- *direction-type* or *directions* for the type family of a container
+- *direction* for a (generalized, but often global) element of the direction-type
 - *morphism* for the assignment of a direction-type at a given shape to
   the argument type of the functor
 - *element (of the polynomial functor)* for a choice of shape and morphism together;
@@ -32,15 +34,13 @@ We use the following names for slice-polynomial-functor concepts:
   direction (i.e. the assignment of one particular direction at a given shape
   to an element of the argument type); this corresponds to category theory's
   "generalized element" of the argument type, which we can obtain by composing
-  the morphism (assignment of all directions) after a generalized element
-  of the direction-type
+  the morphism (assignment of all directions) after a direction
 
 In particular we avoid "position" because the Topos Institute
 polynomial-functor community tends to use it to refer to what we call "shape",
 whereas the container community tends to use it to refer to what we call
 "direction" (as noted in [Niu and Spivak's book][niu2023polynomial]). Thus we
-use the container community's "shape" and the dynamical-systems community's
-"direction".
+use the container community's "shape" and the Topos Institute's "direction".
 -/
 
 /-!
@@ -57,19 +57,22 @@ universe u
 
 namespace HomAdj
 
-/-- The base-change functor across slices of {lean}`Type` induced by a diagram. -/
+/-- The base-change functor across slices of {lean}`Type` induced by a diagram
+(comprising a pair of objects and a single morphism). -/
 @[expose]
 public def bc {X Y : Type u} (f : Y ⟶ X) : FamSl.Obj X ⥤ FamSl.Obj Y where
   obj A := A ∘ f
   map g q := g (f q)
 
-/-- The dependent-sum functor across slices of {lean}`Type` induced by a diagram. -/
+/-- The dependent-sum functor across slices of {lean}`Type` induced by a diagram
+(comprising a pair of objects and a single morphism). -/
 @[expose]
 public def ds {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X ⥤ FamSl.Obj Y where
   obj A y := Σ (x : { x' : X // f x' = y }), A x
   map g _ dsel := ⟨⟨dsel.1.val, dsel.1.property⟩, g dsel.1.val dsel.2⟩
 
-/-- The dependent-product functor across slices of {lean}`Type` induced by a diagram. -/
+/-- The dependent-product functor across slices of {lean}`Type` induced by a diagram
+(comprising a pair of objects and a single morphism). -/
 @[expose]
 public def dp {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X ⥤ FamSl.Obj Y where
   obj A y := (x : X) → f x = y → A x
