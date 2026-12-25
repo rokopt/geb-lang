@@ -15,6 +15,28 @@ For an extensive reference on polynomial functors, see
 [Polynomial Functors: A Mathematical Theory of Interaction][niu2023polynomial].
 
 [niu2023polynomial]: https://arxiv.org/abs/2312.00990
+
+## Names
+
+We use the following names for slice-polynomial-functor concepts:
+
+- *shape* for the index of the type family, itself dependent on the codomain
+- *direction* for the type dependent on the shape, as well as the domain
+- *morphism* for the assignment of a direction-type at a given shape to
+  the input type of the functor
+- *element (of the polynomial functor)* for a choice of shape and morphism together;
+  this corresponds to category theory's "category of elements"
+- *element (at a direction)* for the evaluation of a morphism at a particular
+  direction (i.e. the assignment of one particular direction at a given shape
+  to an element of the input type); this corresponds to category theory's
+  "generalized element" of the input type, which we can obtain by composing
+  the morphism (assignment of all directions) after a generalized element
+  of the domain type
+
+In particular we avoid "position" because the dynamical-systems community tends
+to use it to refer to what we call "shape", where as the container community
+tends to use it to refer to what we call "direction".  Thus we use the
+container community's "shape" and the dynamical-systems community's "direction".
 -/
 
 /-!
