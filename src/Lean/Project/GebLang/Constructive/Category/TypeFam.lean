@@ -62,7 +62,7 @@ of mathlib's {name}`CategoryTheory.pi`.
 @[expose]
 public def toPi (X : Type u) : catObj X ⥤ piCatObj X where
   obj A := A
-  map f x := ↾(fun h ↦ f x h)
+  map g x := ↾(fun h ↦ g x h)
 
 /--
 Interpret a particular kind of specialization of mathlib's
@@ -71,7 +71,7 @@ Interpret a particular kind of specialization of mathlib's
 @[expose]
 public def fromPi (X : Type u) : piCatObj X ⥤ catObj X where
   obj A := A
-  map f x := f x
+  map g x := g x
 
 /--
 This isomorphism (not just equivalence) in the category of categories
@@ -141,14 +141,14 @@ an {name}`Obj` of a (discrete) category of elements.
 public def elSwap {X Z : Type u} (E : Z → Obj X) :
     Obj (El2 E) ⥤ Obj (El1 E) where
   obj e2 e1 := e2 ⟨e1.2.1, e1.1, e1.2.2⟩
-  map m e1 := m ⟨e1.2.1, e1.1, e1.2.2⟩
+  map g e1 := g ⟨e1.2.1, e1.1, e1.2.2⟩
 
 /-- Invert {name}`elSwap`. -/
 @[expose]
 public def elSwapInv {X Z : Type u} (E : Z → Obj X) :
     Obj (El1 E) ⥤ Obj (El2 E) where
   obj e1 e2 := e1 ⟨e2.2.1, e2.1, e2.2.2⟩
-  map m e2 := m ⟨e2.2.1, e2.1, e2.2.2⟩
+  map g e2 := g ⟨e2.2.1, e2.1, e2.2.2⟩
 
 /-- {name}`elSwap` as a morphism in the category of categories. -/
 @[expose]

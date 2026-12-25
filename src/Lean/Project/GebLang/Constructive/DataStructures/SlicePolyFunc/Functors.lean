@@ -47,7 +47,7 @@ public def ds {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X ⥤ FamSl.Obj Y where
 @[expose]
 public def dp {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X ⥤ FamSl.Obj Y where
   obj A y := (x : X) → f x = y → A x
-  map g _ pfel x in_image := g x <| pfel x in_image
+  map g _ pfel x x_prop := g x <| pfel x x_prop
 
 /--
 Dependent product following base change -- the right-adjoint component of a
@@ -85,8 +85,8 @@ public structure Cobj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ 
   s : Y
   /-- A proof that {name}`Cobj.s` has the expected codomain. -/
   s_prop : h s = z
-  /-- A morphism from direction-type at the chosen shape to {name}`A`. -/
-  m : (d : X) → (dir_prop : g d = s) → A (f d)
+  /-- A morphism from the direction-type at the chosen shape to {name}`A`. -/
+  m : (d : X) → (d_prop : g d = s) → A (f d)
 
 /-- Curry {lean}`(pf f g h).obj`. -/
 @[expose]
@@ -142,7 +142,7 @@ polynomial functor across slices of {lean}`Type` induced by type families.
 @[expose]
 public def ra {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj Z where
   obj A z := FamSl.Hom (E z) A
-  map g _ pfel := FamSl.comp pfel g
+  map g _ rael := FamSl.comp rael g
 
 /--
 Compose the isomorphism {name}`FamSl.elSwap` before {name}`dp` to flip the
@@ -182,9 +182,9 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ Fam
 public def raIsoDpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
     @CategoryTheory.Iso (FamSl.Obj X ⥤ FamSl.Obj Z) ConstructiveFunctorCat.category
       (ra (X := X) (Z := Z) E) (dpCompBC (X := X) (Z := Z) E) where
-  hom.app A z rael e := rael e.1 e.2
+  hom.app A z rael xd := rael xd.1 xd.2
   hom.naturality A B g := rfl
-  inv.app A z dpCompBcEl x e := dpCompBcEl ⟨x, e⟩
+  inv.app A z dpbcel x d := dpbcel ⟨x, d⟩
   inv.naturality A B g := rfl
 
 /--

@@ -113,7 +113,7 @@ private inductive FixPriv (W : Skeleton.{0}) (C : Cont W W) : SkelType.SlObj W w
   /-- Provides every constructor (differentiated via shape) of {name}`FixPriv`. -/
   | mk (w : SkelType.Obj W)
     (s : SkelType.Obj C.shape)
-    (shape_prop : SkelType.map C.dsum s = w)
+    (s_prop : SkelType.map C.dsum s = w)
     (m :
       (d : SkelType.Obj C.dir) → SkelType.map C.dprod d = s →
       FixPriv W C (SkelType.map C.bc d)) :
@@ -134,7 +134,7 @@ the functor induced by a {name}`Cont`.
 private def fOutPriv {W : Skeleton.{0}} {C : Cont W W} :
     FamSl.Hom (X := SkelType.Obj W) (FixPriv W C) (Obj C (FixPriv W C)) :=
   fun w fel ↦ match fel with
-    | FixPriv.mk w s shape_prop m => ⟨⟨s, shape_prop⟩, m⟩
+    | FixPriv.mk w s s_prop m => ⟨⟨s, s_prop⟩, m⟩
 
 /--
 A private {lit}`def` wrapper for {name}`FixPriv` which we use below in
