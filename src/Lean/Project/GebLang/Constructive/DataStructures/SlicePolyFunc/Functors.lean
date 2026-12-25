@@ -20,22 +20,24 @@ For an extensive reference on polynomial functors, see
 
 We use the following names for slice-polynomial-functor concepts:
 
-- *shape* for the index of the type family, itself dependent on the codomain
-- *direction* for the type dependent on the shape, as well as the domain
+- *shape* for the domain-dependent index of the type family ("container")
+  whose data determine a slice polynomial functor
+- *direction-type* or *directions* for the type dependent on the shape, as well
+  as the domain
 - *morphism* for the assignment of a direction-type at a given shape to
-  the input type of the functor
+  the argument type of the functor
 - *element (of the polynomial functor)* for a choice of shape and morphism together;
-  this corresponds to category theory's "category of elements"
+  this corresponds to an object of category theory's "category of elements"
 - *element (at a direction)* for the evaluation of a morphism at a particular
   direction (i.e. the assignment of one particular direction at a given shape
-  to an element of the input type); this corresponds to category theory's
-  "generalized element" of the input type, which we can obtain by composing
+  to an element of the argument type); this corresponds to category theory's
+  "generalized element" of the argument type, which we can obtain by composing
   the morphism (assignment of all directions) after a generalized element
-  of the domain type
+  of the direction-type
 
 In particular we avoid "position" because the dynamical-systems community tends
-to use it to refer to what we call "shape", where as the container community
-tends to use it to refer to what we call "direction".  Thus we use the
+to use it to refer to what we call "shape", whereas the container community
+tends to use it to refer to what we call "direction". Thus we use the
 container community's "shape" and the dynamical-systems community's "direction".
 -/
 
