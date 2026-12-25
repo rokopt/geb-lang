@@ -117,7 +117,7 @@ end HomAdj
 namespace FamAdj
 
 open GebLang.Category (ConstructiveFunctorCat.category)
-open GebLang.Category.TypeFam.FamSl.FamElCat (FamEl fe1 famElSwap FamSl2 FamSl1 FamEl2 FamEl1)
+open GebLang.Category.TypeFam.FamSl (FamEl fe1 famElSwap FamSl2 FamSl1 FamEl2 FamEl1)
 
 /-- The base-change functor across slices of {lean}`Type` induced by a type family. -/
 @[expose]

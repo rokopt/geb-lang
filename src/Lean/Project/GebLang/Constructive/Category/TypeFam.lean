@@ -95,8 +95,6 @@ base type of the slice category (by swapping parameters).
 public def Swap {X Z : Type u} : (Z → FamSl.Obj.{u} X) → (X → FamSl.Obj.{u} Z) :=
   Function.swap
 
-namespace FamElCat
-
 open Sigma (fst)
 
 /--
@@ -173,8 +171,6 @@ public def famElSwapIso {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
       (Cat.of (FamSl.Obj (FamEl2 E))) (Cat.of (FamSl.Obj (FamEl1 E))) where
   hom := famElSwapIsoHom E
   inv := famElSwapIsoInv E
-
-end FamElCat
 
 end FamSl
 
