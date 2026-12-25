@@ -112,7 +112,7 @@ Interpret a parameterized {name}`Obj` as an {name}`Obj` of a
 dependent-sum type parameterized by the first (outside the {name}`Obj`) parameter.
 -/
 @[expose]
-public def ElSl1 {X Z : Type u} (E : Z → Obj X) : Obj Z :=
+public def ElSlOut {X Z : Type u} (E : Z → Obj X) : Obj Z :=
   El ∘ E
 
 /--
@@ -120,18 +120,18 @@ Interpret a parameterized {name}`Obj` as an {name}`Obj` of a
 dependent-sum type parameterized by the second (inside the {name}`Obj`) parameter.
 -/
 @[expose]
-public def ElSl2 {X Z : Type u} : (Z → Obj X) → Obj X :=
-  ElSl1 ∘ Swap
+public def ElSlIn {X Z : Type u} : (Z → Obj X) → Obj X :=
+  ElSlOut ∘ Swap
 
-/-- The (discrete) category of elements of a {name}`ElSl1`. -/
+/-- The (discrete) category of elements of a {name}`ElSlOut`. -/
 @[expose]
-public def El1 {X Z : Type u} : (Z → Obj X) → Type u :=
-  El ∘ ElSl1
+public def ElOut {X Z : Type u} : (Z → Obj X) → Type u :=
+  El ∘ ElSlOut
 
-/-- The (discrete) category of elements of a {name}`ElSl2`. -/
+/-- The (discrete) category of elements of a {name}`ElSlIn`. -/
 @[expose]
-public def El2 {X Z : Type u} : (Z → Obj X) → Type u :=
-  El ∘ ElSl2
+public def ElIn {X Z : Type u} : (Z → Obj X) → Type u :=
+  El ∘ ElSlIn
 
 /--
 Swap between representations of a parameterized {name}`Obj` as
@@ -139,34 +139,34 @@ an {name}`Obj` of a (discrete) category of elements.
 -/
 @[expose]
 public def elSwap {X Z : Type u} (E : Z → Obj X) :
-    Obj (El2 E) ⥤ Obj (El1 E) where
+    Obj (ElIn E) ⥤ Obj (ElOut E) where
   obj e2 e1 := e2 ⟨e1.2.1, e1.1, e1.2.2⟩
   map g e1 := g ⟨e1.2.1, e1.1, e1.2.2⟩
 
 /-- Invert {name}`elSwap`. -/
 @[expose]
 public def elSwapInv {X Z : Type u} (E : Z → Obj X) :
-    Obj (El1 E) ⥤ Obj (El2 E) where
+    Obj (ElOut E) ⥤ Obj (ElIn E) where
   obj e1 e2 := e1 ⟨e2.2.1, e2.1, e2.2.2⟩
   map g e2 := g ⟨e2.2.1, e2.1, e2.2.2⟩
 
 /-- {name}`elSwap` as a morphism in the category of categories. -/
 @[expose]
 public def elSwapIsoHom {X Z : Type u} (E : Z → Obj X) :
-    ConstructiveCat.Hom (Cat.of (Obj (El2 E))) (Cat.of (Obj (El1 E))) :=
+    ConstructiveCat.Hom (Cat.of (Obj (ElIn E))) (Cat.of (Obj (ElOut E))) :=
   Cat.Hom.ofFunctor <| elSwap E
 
 /-- {name}`elSwapInv` as a morphism in the category of categories. -/
 @[expose]
 public def elSwapIsoInv {X Z : Type u} (E : Z → Obj X) :
-    ConstructiveCat.Hom (Cat.of (Obj (El1 E))) (Cat.of (Obj (El2 E))) :=
+    ConstructiveCat.Hom (Cat.of (Obj (ElOut E))) (Cat.of (Obj (ElIn E))) :=
   Cat.Hom.ofFunctor <| elSwapInv E
 
 /-- {name}`elSwap` and {name}`elSwapInv` form an isomorphism in {name}`Cat`. -/
 @[expose]
 public def elSwapIso {X Z : Type u} (E : Z → Obj X) :
     @CategoryTheory.Iso Cat ConstructiveCat.category
-      (Cat.of (Obj (El2 E))) (Cat.of (Obj (El1 E))) where
+      (Cat.of (Obj (ElIn E))) (Cat.of (Obj (ElOut E))) where
   hom := elSwapIsoHom E
   inv := elSwapIsoInv E
 
