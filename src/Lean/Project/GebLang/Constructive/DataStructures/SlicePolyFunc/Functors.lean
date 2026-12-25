@@ -47,7 +47,7 @@ public def ds {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X ⥤ FamSl.Obj Y where
 @[expose]
 public def dp {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X ⥤ FamSl.Obj Y where
   obj A y := (x : X) → f x = y → A x
-  map g _ a x in_image := g x <| a x in_image
+  map m _ a x in_image := m x <| a x in_image
 
 /--
 Dependent product following base change -- the right-adjoint component of a
@@ -85,20 +85,20 @@ public structure Cobj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ 
   pfs : Y
   /-- A proof that {name}`Cobj.pfs` has the expected codomain. -/
   pfs_prop : h pfs = z
-  /-- An assignment of a domain element to each direction at the chosen shape. -/
-  pfd : (d : X) → (dir_prop : g d = pfs) → A (f d)
+  /-- An morphism from domain to direction at the chosen shape. -/
+  m : (d : X) → (dir_prop : g d = pfs) → A (f d)
 
 /-- Curry {lean}`(pf f g h).obj`. -/
 @[expose]
 public def curryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) : FamSl.Hom ((pf f g h).obj A) (Cobj f g h A) :=
-  fun _ pfel ↦ { pfs := pfel.1.val, pfs_prop := pfel.1.property, pfd := pfel.2 }
+  fun _ pfel ↦ { pfs := pfel.1.val, pfs_prop := pfel.1.property, m := pfel.2 }
 
 /-- Uncurry {lean}`(pf f g h).obj`. -/
 @[expose]
 public def uncurryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) : FamSl.Hom (X := Z) (Cobj f g h A) ((pf f g h).obj A) :=
-  fun _ cel ↦ ⟨⟨cel.pfs, cel.pfs_prop⟩, cel.pfd⟩
+  fun _ cel ↦ ⟨⟨cel.pfs, cel.pfs_prop⟩, cel.m⟩
 
 /-- {lean}`(pf f g h).obj` and {name}`Cobj` are isomorphic. -/
 @[expose]
@@ -133,7 +133,7 @@ public def ds {Y : Type u} (X : FamSl.Obj Y) : FamSl.Obj (FamSl.El X) ⥤ FamSl.
 @[expose]
 public def dp {Y : Type u} (X : FamSl.Obj Y) : FamSl.Obj (FamSl.El X) ⥤ FamSl.Obj Y where
   obj A y := (x : X y) → A ⟨y, x⟩
-  map g y a x := g ⟨y, x⟩ (a x)
+  map m y a x := m ⟨y, x⟩ (a x)
 
 /--
 Dependent product following base change -- the right-adjoint component of a
@@ -142,7 +142,7 @@ polynomial functor across slices of {lean}`Type` induced by type families.
 @[expose]
 public def ra {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj Z where
   obj A z := (x : X) → E z x → A x
-  map f _ a x := f x ∘ a x
+  map m _ a x := m x ∘ a x
 
 /--
 Compose the isomorphism {name}`FamSl.elSwap` before {name}`dp` to flip the
