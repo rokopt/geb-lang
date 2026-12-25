@@ -32,7 +32,7 @@ public def Obj (X : Type u) : Type (u + 1) := X → Type u
 @[expose]
 public def Hom {X : Type u} (A B : Obj X) : Type u := (x : X) → A x → B x
 
-/-- The identity of a {name}`FamSl.Obj`. -/
+/-- The identity of an {name}`Obj`. -/
 @[expose]
 public protected def id {X : Type u} (A : Obj X) : Hom A A := fun _ a ↦ a
 
@@ -41,13 +41,13 @@ public protected def id {X : Type u} (A : Obj X) : Hom A A := fun _ a ↦ a
 public protected def comp {X : Type u} {A B C : Obj X} (f : Hom A B) (g : Hom B C) : Hom A C :=
   fun x ↦ g x ∘ f x
 
-/-- Category instance for {name}`FamSl.Obj`. -/
+/-- Category instance for {name}`Obj`. -/
 public instance instCat (X : Type u) : LargeCategory.{u} (Obj X) where
   Hom := Hom
   id := FamSl.id
   comp := FamSl.comp
 
-/-- Category object for {name}`FamSl.Obj`. -/
+/-- Category object for {name}`Obj`. -/
 @[expose]
 public def catObj (X : Type u) : Cat.{u, u + 1} :=
   @Cat.of (Obj X) (instCat X)
@@ -58,7 +58,7 @@ public def piCatObj (X : Type u) : Cat.{u, u + 1} :=
   @Cat.of (Obj X) (@CategoryTheory.pi X (fun _ ↦ Type u) (fun _ ↦ CategoryTheory.types))
 
 /--
-Interpret a {name}`FamSl.Obj` as an object of a specialization
+Interpret an {name}`Obj` as an object of a specialization
 of mathlib's {name}`CategoryTheory.pi`.
 -/
 @[expose]
@@ -68,7 +68,7 @@ public def toPi (X : Type u) : catObj X ⥤ piCatObj X where
 
 /--
 Interpret a particular kind of specialization of mathlib's
-{name}`CategoryTheory.pi` as a {name}`FamSl.Obj`.
+{name}`CategoryTheory.pi` as an {name}`Obj`.
 -/
 @[expose]
 public def fromPi (X : Type u) : piCatObj X ⥤ catObj X where
@@ -77,7 +77,7 @@ public def fromPi (X : Type u) : piCatObj X ⥤ catObj X where
 
 /--
 This isomorphism (not just equivalence) in the category of categories
-shows that {name}`FamSl.Obj` is effectively the specialization of {name}`CategoryTheory.pi`
+shows that {name}`Obj` is effectively the specialization of {name}`CategoryTheory.pi`
 to {name}`CategoryTheory.types` (we have simply elided the morphism wrappers around
 functions of {lean}`Type`).
 -/
@@ -88,11 +88,11 @@ public def piIso (X : Type u) :
   inv := Cat.Hom.ofFunctor (fromPi X)
 
 /--
-Interpret a parameterized {name}`FamSl.Obj` as parameterized over the
+Interpret a parameterized {name}`Obj` as parameterized over the
 base type of the slice category (by swapping parameters).
 -/
 @[expose]
-public def Swap {X Z : Type u} : (Z → FamSl.Obj.{u} X) → (X → FamSl.Obj.{u} Z) :=
+public def Swap {X Z : Type u} : (Z → Obj X) → (X → Obj Z) :=
   Function.swap
 
 open Sigma (fst)
@@ -103,72 +103,72 @@ a type family viewed as a presheaf over the underlying type viewed as
 a discrete category.
 -/
 @[expose]
-public def El {X : Type u} : FamSl.Obj.{u} X → Type u := Sigma
+public def El {X : Type u} : Obj X → Type u := Sigma
 
 /-- First projection of {name}`El`. -/
 @[expose]
-public def fe1 {X : Type u} {Y : FamSl.Obj.{u} X} : El Y ⟶ X := ↾fst
+public def fe1 {X : Type u} {Y : Obj X} : El Y ⟶ X := ↾fst
 
 /--
-Interpret a parameterized {name}`FamSl.Obj` as a {name}`FamSl.Obj` of a
-dependent-sum type parameterized by the first (outside the {name}`FamSl.Obj`) parameter.
+Interpret a parameterized {name}`Obj` as an {name}`Obj` of a
+dependent-sum type parameterized by the first (outside the {name}`Obj`) parameter.
 -/
 @[expose]
-public def ElSl1 {X Z : Type u} (E : Z → FamSl.Obj.{u} X) : FamSl.Obj.{u} Z :=
+public def ElSl1 {X Z : Type u} (E : Z → Obj X) : Obj Z :=
   El ∘ E
 
 /--
-Interpret a parameterized {name}`FamSl.Obj` as a {name}`FamSl.Obj` of a
-dependent-sum type parameterized by the second (inside the {name}`FamSl.Obj`) parameter.
+Interpret a parameterized {name}`Obj` as an {name}`Obj` of a
+dependent-sum type parameterized by the second (inside the {name}`Obj`) parameter.
 -/
 @[expose]
-public def ElSl2 {X Z : Type u} : (Z → FamSl.Obj.{u} X) → FamSl.Obj.{u} X :=
+public def ElSl2 {X Z : Type u} : (Z → Obj X) → Obj X :=
   ElSl1 ∘ Swap
 
 /-- The (discrete) category of elements of a {name}`ElSl1`. -/
 @[expose]
-public def El1 {X Z : Type u} : (Z → FamSl.Obj.{u} X) → Type u :=
+public def El1 {X Z : Type u} : (Z → Obj X) → Type u :=
   El ∘ ElSl1
 
 /-- The (discrete) category of elements of a {name}`ElSl2`. -/
 @[expose]
-public def El2 {X Z : Type u} : (Z → FamSl.Obj.{u} X) → Type u :=
+public def El2 {X Z : Type u} : (Z → Obj X) → Type u :=
   El ∘ ElSl2
 
 /--
-Swap between representations of a parameterized {name}`FamSl.Obj` as
-a {name}`FamSl.Obj` of a (discrete) category of elements.
+Swap between representations of a parameterized {name}`Obj` as
+an {name}`Obj` of a (discrete) category of elements.
 -/
 @[expose]
-public def famElSwap {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
-    FamSl.Obj (El2 E) ⥤ FamSl.Obj (El1 E) where
+public def famElSwap {X Z : Type u} (E : Z → Obj X) :
+    Obj (El2 E) ⥤ Obj (El1 E) where
   obj e2 e1 := e2 ⟨e1.2.1, e1.1, e1.2.2⟩
   map m e1 := m ⟨e1.2.1, e1.1, e1.2.2⟩
 
 /-- Invert {name}`famElSwap`. -/
 @[expose]
-public def famElSwapInv {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
-    FamSl.Obj (El1 E) ⥤ FamSl.Obj (El2 E) where
+public def famElSwapInv {X Z : Type u} (E : Z → Obj X) :
+    Obj (El1 E) ⥤ Obj (El2 E) where
   obj e1 e2 := e1 ⟨e2.2.1, e2.1, e2.2.2⟩
   map m e2 := m ⟨e2.2.1, e2.1, e2.2.2⟩
 
 /-- {name}`famElSwap` as a morphism in the category of categories. -/
 @[expose]
-public def famElSwapIsoHom {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
-    ConstructiveCat.Hom (Cat.of (FamSl.Obj (El2 E))) (Cat.of (FamSl.Obj (El1 E))) :=
+public def famElSwapIsoHom {X Z : Type u} (E : Z → Obj X) :
+    ConstructiveCat.Hom (Cat.of (Obj (El2 E))) (Cat.of (Obj (El1 E))) :=
   Cat.Hom.ofFunctor <| famElSwap E
 
 /-- {name}`famElSwapInv` as a morphism in the category of categories. -/
 @[expose]
-public def famElSwapIsoInv {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
-    ConstructiveCat.Hom (Cat.of (FamSl.Obj (El1 E))) (Cat.of (FamSl.Obj (El2 E))) :=
+public def famElSwapIsoInv {X Z : Type u} (E : Z → Obj X) :
+    ConstructiveCat.Hom (Cat.of (Obj (El1 E))) (Cat.of (Obj (El2 E))) :=
   Cat.Hom.ofFunctor <| famElSwapInv E
 
 /-- {name}`famElSwap` and {name}`famElSwapInv` form an isomorphism in {name}`Cat`. -/
 @[expose]
-public def famElSwapIso {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
+public def famElSwapIso {X Z : Type u} (E : Z → Obj X) :
     @CategoryTheory.Iso Cat ConstructiveCat.category
-      (Cat.of (FamSl.Obj (El2 E))) (Cat.of (FamSl.Obj (El1 E))) where
+      (Cat.of (Obj (El2 E))) (Cat.of (Obj (El1 E))) where
   hom := famElSwapIsoHom E
   inv := famElSwapIsoInv E
 
