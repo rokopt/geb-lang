@@ -124,13 +124,13 @@ end HomAdj
 
 namespace FamAdj
 
-open GebLang.Category (ConstructiveFunctorCat.category FamSl.El FamSl.fe1
+open GebLang.Category (ConstructiveFunctorCat.category FamSl.El FamSl.elProj
   FamSl.elSwap FamSl.ElSl1 FamSl.ElSl2 FamSl.El1 FamSl.El2)
 
 /-- The base-change functor across slices of {lean}`Type` induced by a type family. -/
 @[expose]
 public def bc {X : Type u} (Y : FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj (FamSl.El Y) :=
-  HomAdj.bc (FamSl.fe1 (X := X) (Y := Y))
+  HomAdj.bc (FamSl.elProj (X := X) (Y := Y))
 
 /-- The dependent-sum functor across slices of {lean}`Type` induced by a type family. -/
 @[expose]

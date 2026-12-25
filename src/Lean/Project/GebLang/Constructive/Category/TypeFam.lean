@@ -105,7 +105,7 @@ public def El {X : Type u} : Obj X → Type u := Sigma
 
 /-- First projection of {name}`El`. -/
 @[expose]
-public def fe1 {X : Type u} {Y : Obj X} : El Y ⟶ X := ↾fst
+public def elProj {X : Type u} {Y : Obj X} : El Y ⟶ X := ↾fst
 
 /--
 Interpret a parameterized {name}`Obj` as an {name}`Obj` of a
