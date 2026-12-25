@@ -31,7 +31,7 @@ namespace GebLang.DataStructures.SlicePolyFunc
 namespace HomSPF
 
 open GebLang.Category (SkelType.Obj SkelType.SlObj SkelType.map)
-open GebLang.Category.TypeFam (FamSl.Hom)
+open GebLang.Category.TypeFam (FamSl.Hom FamSl.comp)
 open scoped CategoryTheory
 open FintypeCat (Skeleton)
 
@@ -174,7 +174,7 @@ by a {name}`Cont`.
 -/
 public def fIn {W : Skeleton.{0}} {C : Cont W W} :
     FamSl.Hom (X := SkelType.Obj W) (Obj C (Fix W C)) (Fix W C) :=
-  fun w ↦ fixMk w ∘ fInPriv w ∘ map C fixPriv w
+  FamSl.comp (map C fixPriv) (FamSl.comp fInPriv fixMk)
 
 /--
 The inverse of the morphism component of the initial algebra of the functor induced
@@ -182,14 +182,14 @@ by a {name}`Cont`.
 -/
 public def fOut {W : Skeleton.{0}} {C : Cont W W} :
     FamSl.Hom (X := SkelType.Obj W) (Fix W C) (Obj C (Fix W C)) :=
-  fun w ↦ map C fixMk w ∘ fOutPriv w ∘ fixPriv w
+  FamSl.comp fixPriv (FamSl.comp fOutPriv (map C fixMk))
 
 end HomSPF
 
 namespace FamSPF
 
 open GebLang.Category (SkelType.Obj SkelType.SlObj)
-open GebLang.Category.TypeFam (FamSl.Hom)
+open GebLang.Category.TypeFam (FamSl.Hom FamSl.comp)
 open scoped CategoryTheory
 open FintypeCat (Skeleton)
 
@@ -312,7 +312,7 @@ by a {name}`Cont`.
 -/
 public def fIn {W : Skeleton.{0}} {C : Cont W W} :
     FamSl.Hom (X := SkelType.Obj W) (Obj C (Fix W C)) (Fix W C) :=
-  fun w ↦ fixMk w ∘ fInPriv w ∘ map C fixPriv w
+  FamSl.comp (map C fixPriv) (FamSl.comp fInPriv fixMk)
 
 /--
 The inverse of the morphism component of the initial algebra of the functor induced
@@ -320,7 +320,7 @@ by a {name}`Cont`.
 -/
 public def fOut {W : Skeleton.{0}} {C : Cont W W} :
     FamSl.Hom (X := SkelType.Obj W) (Fix W C) (Obj C (Fix W C)) :=
-  fun w ↦ map C fixMk w ∘ fOutPriv w ∘ fixPriv w
+  FamSl.comp fixPriv (FamSl.comp fOutPriv (map C fixMk))
 
 end FamSPF
 
