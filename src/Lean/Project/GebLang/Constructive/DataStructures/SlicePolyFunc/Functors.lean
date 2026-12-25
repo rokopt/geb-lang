@@ -16,7 +16,7 @@ For an extensive reference on polynomial functors, see
 
 [niu2023polynomial]: https://arxiv.org/abs/2312.00990
 
-## Names
+## Naming conventions
 
 We use the following names for slice-polynomial-functor concepts:
 
@@ -35,14 +35,16 @@ We use the following names for slice-polynomial-functor concepts:
   the morphism (assignment of all directions) after a generalized element
   of the direction-type
 
-In particular we avoid "position" because the dynamical-systems community tends
-to use it to refer to what we call "shape", whereas the container community
-tends to use it to refer to what we call "direction". Thus we use the
-container community's "shape" and the dynamical-systems community's "direction".
+In particular we avoid "position" because the Topos Institute
+polynomial-functor community tends to use it to refer to what we call "shape",
+whereas the container community tends to use it to refer to what we call
+"direction" (as noted in [Niu and Spivak's book][niu2023polynomial]). Thus we
+use the container community's "shape" and the dynamical-systems community's
+"direction".
 -/
 
 /-!
-## Base change and adjoints induced by {lean}`Type` morphisms
+## Base change and adjoints induced by diagrams in {lean}`Type`
 -/
 
 namespace GebLang.DataStructures.SlicePolyFunc
@@ -55,19 +57,19 @@ universe u
 
 namespace HomAdj
 
-/-- The base-change functor across slices of {lean}`Type` induced by a morphism. -/
+/-- The base-change functor across slices of {lean}`Type` induced by a diagram. -/
 @[expose]
 public def bc {X Y : Type u} (f : Y ⟶ X) : FamSl.Obj X ⥤ FamSl.Obj Y where
   obj A := A ∘ f
   map g q := g (f q)
 
-/-- The dependent-sum functor across slices of {lean}`Type` induced by a morphism. -/
+/-- The dependent-sum functor across slices of {lean}`Type` induced by a diagram. -/
 @[expose]
 public def ds {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X ⥤ FamSl.Obj Y where
   obj A y := Σ (x : { x' : X // f x' = y }), A x
   map g _ dsel := ⟨⟨dsel.1.val, dsel.1.property⟩, g dsel.1.val dsel.2⟩
 
-/-- The dependent-product functor across slices of {lean}`Type` induced by a morphism. -/
+/-- The dependent-product functor across slices of {lean}`Type` induced by a diagram. -/
 @[expose]
 public def dp {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X ⥤ FamSl.Obj Y where
   obj A y := (x : X) → f x = y → A x
@@ -75,7 +77,7 @@ public def dp {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X ⥤ FamSl.Obj Y where
 
 /--
 Dependent product following base change -- the right-adjoint component of a
-polynomial functor across slices of {lean}`Type` induced by morphisms.
+polynomial functor across slices of {lean}`Type` induced by a diagram.
 -/
 @[expose]
 public def ra {X Y Z : Type u} (f : Y ⟶ X) (g : Y ⟶ Z) : FamSl.Obj X ⥤ FamSl.Obj Z :=
@@ -83,7 +85,7 @@ public def ra {X Y Z : Type u} (f : Y ⟶ X) (g : Y ⟶ Z) : FamSl.Obj X ⥤ Fam
 
 /--
 Dependent sum following dependent product following base change --
-the polynomial functor across slices of {lean}`Type` induced by morphisms.
+the polynomial functor across slices of {lean}`Type` induced by a diagram.
 -/
 @[expose]
 public def pf {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z) :
