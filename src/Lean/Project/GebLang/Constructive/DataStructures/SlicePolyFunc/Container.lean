@@ -201,7 +201,7 @@ public structure Cont (W Z : Skeleton.{0}) : Type 0 where
   /-- Number of shapes per codomain element -/
   shape : SkelType.Obj Z → Skeleton.{0}
   /-- Number of directions per codomain element, shape at that element,
-      and domain element -/
+  and domain element -/
   dir : (z : SkelType.Obj Z) → SkelType.Obj (shape z) → SkelType.Obj W → Skeleton.{0}
 
 /--

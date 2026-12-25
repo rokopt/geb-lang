@@ -24,9 +24,11 @@ We use the following names for slice-polynomial-functor concepts:
   a slice polynomial functor:
     - the pair of a codomain-dependent type and a type family indexed by it and
       the domain type
-    - a diagram (in the usual category theory sense) with morphisms from
-      direction-type to domain, direction-type to shape-type, and
-      shape-type to codomain
+    - a diagram (in the usual category theory sense) with a type
+      corresponding to the total space of the type family in the type-family
+      formulation, a type corresponding to the index type in the type-family
+      formulation, and morphisms from total space to domain, total space
+      to index type, and index type to codomain
 - *shape-type* or *shapes* for the codomain-dependent index-type of a container
 - *shape* for a (generalized, but often global) element of the shape-type
 - *direction-type* or *directions* for the type family of a container
