@@ -41,13 +41,13 @@ public def bc {X Y : Type u} (f : Y ⟶ X) : FamSl.Obj X ⥤ FamSl.Obj Y where
 @[expose]
 public def ds {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X ⥤ FamSl.Obj Y where
   obj A y := Σ (x : { x' : X // f x' = y }), A x
-  map g _ pfel := ⟨⟨pfel.1.val, pfel.1.property⟩, g pfel.1.val pfel.2⟩
+  map g _ dsel := ⟨⟨dsel.1.val, dsel.1.property⟩, g dsel.1.val dsel.2⟩
 
 /-- The dependent-product functor across slices of {lean}`Type` induced by a morphism. -/
 @[expose]
 public def dp {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X ⥤ FamSl.Obj Y where
   obj A y := (x : X) → f x = y → A x
-  map g _ pfel x x_prop := g x <| pfel x x_prop
+  map g _ dpel x x_prop := g x <| dpel x x_prop
 
 /--
 Dependent product following base change -- the right-adjoint component of a
@@ -127,13 +127,13 @@ public def bc {X : Type u} (Y : FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj (FamSl.
 @[expose]
 public def ds {Y : Type u} (X : FamSl.Obj Y) : FamSl.Obj (FamSl.El X) ⥤ FamSl.Obj Y where
   obj A y := Σ x : X y, A ⟨y, x⟩
-  map g y pfel := ⟨pfel.1, g ⟨y, pfel.1⟩ pfel.2⟩
+  map g y dsel := ⟨dsel.1, g ⟨y, dsel.1⟩ dsel.2⟩
 
 /-- The dependent-product functor across slices of {lean}`Type` induced by a type family. -/
 @[expose]
 public def dp {Y : Type u} (X : FamSl.Obj Y) : FamSl.Obj (FamSl.El X) ⥤ FamSl.Obj Y where
   obj A y := (x : X y) → A ⟨y, x⟩
-  map g y pfel x := g ⟨y, x⟩ (pfel x)
+  map g y dpel x := g ⟨y, x⟩ (dpel x)
 
 /--
 Dependent product following base change -- the right-adjoint component of a
