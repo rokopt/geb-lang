@@ -20,10 +20,15 @@ For an extensive reference on polynomial functors, see
 
 We use the following names for slice-polynomial-functor concepts:
 
-- *container* for the pair of a codomain-dependent type and a
-  type family indexed by it and the domain type which determine
-  a slice polynomial functor
-- *shape* for the codomain-dependent index-type of a container
+- *container* for either of the two equivalent ways of specifying
+  a slice polynomial functor:
+    - the pair of a codomain-dependent type and a type family indexed by it and
+      the domain type
+    - a diagram (in the usual category theory sense) with morphisms from
+      direction-type to domain, direction-type to shape-type, and
+      shape-type to codomain
+- *shape-type* or *shapes* for the codomain-dependent index-type of a container
+- *shape* for a (generalized, but often global) element of the shape-type
 - *direction-type* or *directions* for the type family of a container
 - *direction* for a (generalized, but often global) element of the direction-type
 - *morphism* for the assignment of a direction-type at a given shape to
