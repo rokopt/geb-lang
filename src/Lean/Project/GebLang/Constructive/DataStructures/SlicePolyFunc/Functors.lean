@@ -88,33 +88,33 @@ public theorem pf_obj_eq_pfExplicit {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ 
   rfl
 
 /-- Curried form of {lean}`(pf f g h).obj`. -/
-public structure Cobj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+public structure PfCurried {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) (z : Z) : Type u where
   /-- A choice of shape. -/
   s : Y
-  /-- A proof that {name}`Cobj.s` has the expected codomain. -/
+  /-- A proof that {name}`PfCurried.s` has the expected codomain. -/
   s_prop : h s = z
   /-- A morphism from the direction-type at the chosen shape to {name}`A`. -/
   m : (d : X) → (d_prop : g d = s) → A (f d)
 
 /-- Curry {lean}`(pf f g h).obj`. -/
 @[expose]
-public def curryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
-    (A : FamSl.Obj W) : FamSl.Hom ((pf f g h).obj A) (Cobj f g h A) :=
+public def curryPf {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+    (A : FamSl.Obj W) : FamSl.Hom ((pf f g h).obj A) (PfCurried f g h A) :=
   fun _ pfel ↦ { s := pfel.1.val, s_prop := pfel.1.property, m := pfel.2 }
 
 /-- Uncurry {lean}`(pf f g h).obj`. -/
 @[expose]
-public def uncurryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
-    (A : FamSl.Obj W) : FamSl.Hom (X := Z) (Cobj f g h A) ((pf f g h).obj A) :=
+public def uncurryPf {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+    (A : FamSl.Obj W) : FamSl.Hom (X := Z) (PfCurried f g h A) ((pf f g h).obj A) :=
   fun _ cel ↦ ⟨⟨cel.s, cel.s_prop⟩, cel.m⟩
 
-/-- {lean}`(pf f g h).obj` and {name}`Cobj` are isomorphic. -/
+/-- {lean}`(pf f g h).obj` and {name}`PfCurried` are isomorphic. -/
 @[expose]
-public def curryObjIso {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
-    (A : FamSl.Obj W) : (pf f g h).obj A ≅ Cobj f g h A where
-  hom := curryObj f g h A
-  inv := uncurryObj f g h A
+public def curryPfIso {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+    (A : FamSl.Obj W) : (pf f g h).obj A ≅ PfCurried f g h A where
+  hom := curryPf f g h A
+  inv := uncurryPf f g h A
 
 end HomAdj
 

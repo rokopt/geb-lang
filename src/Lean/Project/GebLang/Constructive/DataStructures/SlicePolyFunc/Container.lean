@@ -127,8 +127,8 @@ public theorem obj_eq_objExplicit {W Z : Skeleton} (C : Cont W Z)
 
 /-- Curried form of {name}`Obj`. -/
 @[expose]
-public def Cobj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.SlObj Z :=
-  HomAdj.Cobj
+public def ObjCurried {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.SlObj Z :=
+  HomAdj.PfCurried
     (W := SkelType.Obj W) (X := SkelType.Obj C.dir)
     (Y := SkelType.Obj C.shape) (Z := SkelType.Obj Z)
     (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)
