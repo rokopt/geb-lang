@@ -82,7 +82,7 @@ to {name}`CategoryTheory.types` (we have simply elided the morphism wrappers aro
 functions of {lean}`Type`).
 -/
 @[expose]
-public def famSlPiIso (X : Type u) :
+public def piIso (X : Type u) :
     @CategoryTheory.Iso _ ConstructiveCat.category.{u + 1, u} (catObj X) (piCatObj X) where
   hom := Cat.Hom.ofFunctor (toPi X)
   inv := Cat.Hom.ofFunctor (fromPi X)
