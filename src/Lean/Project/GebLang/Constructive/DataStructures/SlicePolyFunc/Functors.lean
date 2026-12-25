@@ -25,8 +25,7 @@ namespace GebLang.DataStructures.SlicePolyFunc
 
 open scoped CategoryTheory
 open CategoryTheory (Cat.of)
-open GebLang.Category (ConstructiveFunctor.comp)
-open GebLang.Category.TypeFam (FamSl.Obj FamSl.Hom)
+open GebLang.Category (ConstructiveFunctor.comp FamSl.Obj FamSl.Hom)
 
 universe u
 
@@ -116,9 +115,8 @@ end HomAdj
 
 namespace FamAdj
 
-open GebLang.Category (ConstructiveFunctorCat.category)
-open GebLang.Category.TypeFam (FamSl.El FamSl.fe1 FamSl.elSwap FamSl.ElSl1 FamSl.ElSl2
-  FamSl.El1 FamSl.El2)
+open GebLang.Category (ConstructiveFunctorCat.category FamSl.Obj FamSl.El FamSl.fe1
+  FamSl.elSwap FamSl.ElSl1 FamSl.ElSl2 FamSl.El1 FamSl.El2)
 
 /-- The base-change functor across slices of {lean}`Type` induced by a type family. -/
 @[expose]

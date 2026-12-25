@@ -20,8 +20,6 @@ open CategoryTheory (LargeCategory Cat.of Cat)
 
 universe u
 
-namespace TypeFam
-
 namespace FamSl
 
 /-- A slice object of {lean}`Type u` as a type family. -/
@@ -173,7 +171,5 @@ public def elSwapIso {X Z : Type u} (E : Z → Obj X) :
   inv := elSwapIsoInv E
 
 end FamSl
-
-end TypeFam
 
 end GebLang.Category

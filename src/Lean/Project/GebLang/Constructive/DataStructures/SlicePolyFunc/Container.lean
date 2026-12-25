@@ -30,8 +30,7 @@ namespace GebLang.DataStructures.SlicePolyFunc
 
 namespace HomSPF
 
-open GebLang.Category (SkelType.Obj SkelType.SlObj SkelType.map)
-open GebLang.Category.TypeFam (FamSl.Hom FamSl.comp)
+open GebLang.Category (SkelType.Obj SkelType.SlObj SkelType.map FamSl.Hom FamSl.comp)
 open scoped CategoryTheory
 open FintypeCat (Skeleton)
 
@@ -188,8 +187,7 @@ end HomSPF
 
 namespace FamSPF
 
-open GebLang.Category (SkelType.Obj SkelType.SlObj)
-open GebLang.Category.TypeFam (FamSl.Hom FamSl.comp)
+open GebLang.Category (SkelType.Obj SkelType.SlObj FamSl.Hom FamSl.comp)
 open scoped CategoryTheory
 open FintypeCat (Skeleton)
 
