@@ -140,37 +140,37 @@ Swap between representations of a parameterized {name}`Obj` as
 an {name}`Obj` of a (discrete) category of elements.
 -/
 @[expose]
-public def famElSwap {X Z : Type u} (E : Z → Obj X) :
+public def elSwap {X Z : Type u} (E : Z → Obj X) :
     Obj (El2 E) ⥤ Obj (El1 E) where
   obj e2 e1 := e2 ⟨e1.2.1, e1.1, e1.2.2⟩
   map m e1 := m ⟨e1.2.1, e1.1, e1.2.2⟩
 
-/-- Invert {name}`famElSwap`. -/
+/-- Invert {name}`elSwap`. -/
 @[expose]
-public def famElSwapInv {X Z : Type u} (E : Z → Obj X) :
+public def elSwapInv {X Z : Type u} (E : Z → Obj X) :
     Obj (El1 E) ⥤ Obj (El2 E) where
   obj e1 e2 := e1 ⟨e2.2.1, e2.1, e2.2.2⟩
   map m e2 := m ⟨e2.2.1, e2.1, e2.2.2⟩
 
-/-- {name}`famElSwap` as a morphism in the category of categories. -/
+/-- {name}`elSwap` as a morphism in the category of categories. -/
 @[expose]
-public def famElSwapIsoHom {X Z : Type u} (E : Z → Obj X) :
+public def elSwapIsoHom {X Z : Type u} (E : Z → Obj X) :
     ConstructiveCat.Hom (Cat.of (Obj (El2 E))) (Cat.of (Obj (El1 E))) :=
-  Cat.Hom.ofFunctor <| famElSwap E
+  Cat.Hom.ofFunctor <| elSwap E
 
-/-- {name}`famElSwapInv` as a morphism in the category of categories. -/
+/-- {name}`elSwapInv` as a morphism in the category of categories. -/
 @[expose]
-public def famElSwapIsoInv {X Z : Type u} (E : Z → Obj X) :
+public def elSwapIsoInv {X Z : Type u} (E : Z → Obj X) :
     ConstructiveCat.Hom (Cat.of (Obj (El1 E))) (Cat.of (Obj (El2 E))) :=
-  Cat.Hom.ofFunctor <| famElSwapInv E
+  Cat.Hom.ofFunctor <| elSwapInv E
 
-/-- {name}`famElSwap` and {name}`famElSwapInv` form an isomorphism in {name}`Cat`. -/
+/-- {name}`elSwap` and {name}`elSwapInv` form an isomorphism in {name}`Cat`. -/
 @[expose]
-public def famElSwapIso {X Z : Type u} (E : Z → Obj X) :
+public def elSwapIso {X Z : Type u} (E : Z → Obj X) :
     @CategoryTheory.Iso Cat ConstructiveCat.category
       (Cat.of (Obj (El2 E))) (Cat.of (Obj (El1 E))) where
-  hom := famElSwapIsoHom E
-  inv := famElSwapIsoInv E
+  hom := elSwapIsoHom E
+  inv := elSwapIsoInv E
 
 end FamSl
 

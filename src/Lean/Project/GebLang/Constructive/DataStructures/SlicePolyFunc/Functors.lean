@@ -117,7 +117,7 @@ end HomAdj
 namespace FamAdj
 
 open GebLang.Category (ConstructiveFunctorCat.category)
-open GebLang.Category.TypeFam (FamSl.El FamSl.fe1 FamSl.famElSwap FamSl.ElSl1 FamSl.ElSl2
+open GebLang.Category.TypeFam (FamSl.El FamSl.fe1 FamSl.elSwap FamSl.ElSl1 FamSl.ElSl2
   FamSl.El1 FamSl.El2)
 
 /-- The base-change functor across slices of {lean}`Type` induced by a type family. -/
@@ -147,7 +147,7 @@ public def ra {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj
   map f _ a x := f x ∘ a x
 
 /--
-Compose the isomorphism {name}`FamSl.famElSwap` before {name}`dp` to flip the
+Compose the isomorphism {name}`FamSl.elSwap` before {name}`dp` to flip the
 parameters of the sigma type of the domain slice object, thus making it match
 the codomain of the base change which, when composed before the composite,
 produces the right-adjoint component of a polynomial functor.
@@ -159,12 +159,12 @@ public def dpCompSwap {X Z : Type u} (E : Z → FamSl.Obj X) :
     (C := Cat.of (FamSl.Obj (FamSl.El2 E)))
     (D := Cat.of (FamSl.Obj (FamSl.El1 E)))
     (E := Cat.of (FamSl.Obj Z))
-    (FamSl.famElSwap E)
+    (FamSl.elSwap E)
     (dp (FamSl.ElSl1 E))
 
 /--
 Compose {name}`dp` and {name}`bc` (connected by an isomorphism of
-{name}`FamSl.Obj` categories given by {name}`FamSl.famElSwap`).
+{name}`FamSl.Obj` categories given by {name}`FamSl.elSwap`).
 -/
 @[expose]
 public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj Z :=
@@ -178,7 +178,7 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ Fam
 /--
 {name}`ra` is (naturally isomorphic to) a composite of
 {name}`dp` and {name}`bc` (connected by an isomorphism of
-{name}`FamSl.Obj` categories given by {name}`FamSl.famElSwap`).
+{name}`FamSl.Obj` categories given by {name}`FamSl.elSwap`).
 -/
 @[expose]
 public def raIsoDpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
