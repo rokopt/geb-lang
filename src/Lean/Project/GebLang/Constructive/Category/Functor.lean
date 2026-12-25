@@ -47,18 +47,21 @@ public protected def comp {F G H : C ⥤ D} (α : Hom F G) (β : Hom G H) : Hom 
 /-- Left-identity law in the functor category, without {name}`Classical.choice`. -/
 public protected theorem id_comp {F G : C ⥤ D} (α : Hom F G) :
     ConstructiveFunctorCat.comp (ConstructiveFunctorCat.id F) α = α := by
-  unfold ConstructiveFunctorCat.comp ConstructiveFunctorCat.id; simp
+  unfold ConstructiveFunctorCat.comp ConstructiveFunctorCat.id
+  simp
 
 /-- Right-identity law in the functor category, without {name}`Classical.choice`. -/
 public protected theorem comp_id {F G : C ⥤ D} (α : Hom F G) :
     ConstructiveFunctorCat.comp α (ConstructiveFunctorCat.id G) = α := by
-  unfold ConstructiveFunctorCat.comp ConstructiveFunctorCat.id; simp
+  unfold ConstructiveFunctorCat.comp ConstructiveFunctorCat.id
+  simp
 
 /-- Associativity law in the functor category, without {name}`Classical.choice`. -/
 public protected theorem assoc {F G H J : C ⥤ D} (α : Hom F G) (β : Hom G H) (γ : Hom H J) :
     ConstructiveFunctorCat.comp (ConstructiveFunctorCat.comp α β) γ =
     ConstructiveFunctorCat.comp α (ConstructiveFunctorCat.comp β γ) := by
-  unfold ConstructiveFunctorCat.comp; simp
+  unfold ConstructiveFunctorCat.comp
+  simp
 
 /-- Constructive {name}`Category` instantiation for functor categories. -/
 @[expose, instance_reducible]

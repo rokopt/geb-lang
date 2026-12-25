@@ -69,7 +69,8 @@ public theorem congr_hom_map {X Y : Obj F} (f g : Hom F X Y) (eq_base : f.base =
 public theorem ext {X Y : Obj F} (f g : Hom F X Y) (eq_base : f.base = g.base)
     (eq_fiber : transportMap F g.base f.base eq_base.symm ≫ f.fiber = g.fiber) : f = g := by
   unfold transportMap at eq_fiber
-  cases f; cases g
+  cases f
+  cases g
   congr
   dsimp at eq_base
   cat_disch
