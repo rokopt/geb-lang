@@ -117,23 +117,23 @@ end HomAdj
 namespace FamAdj
 
 open GebLang.Category (ConstructiveFunctorCat.category)
-open GebLang.Category.TypeFam (FamSl.FamEl FamSl.fe1 FamSl.famElSwap FamSl.ElSl1 FamSl.ElSl2
-  FamSl.FamEl1 FamSl.FamEl2)
+open GebLang.Category.TypeFam (FamSl.El FamSl.fe1 FamSl.famElSwap FamSl.ElSl1 FamSl.ElSl2
+  FamSl.El1 FamSl.El2)
 
 /-- The base-change functor across slices of {lean}`Type` induced by a type family. -/
 @[expose]
-public def bc {X : Type u} (Y : FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj (FamSl.FamEl Y) :=
+public def bc {X : Type u} (Y : FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj (FamSl.El Y) :=
   HomAdj.bc (FamSl.fe1 (X := X) (Y := Y))
 
 /-- The dependent-sum functor across slices of {lean}`Type` induced by a type family. -/
 @[expose]
-public def ds {Y : Type u} (X : FamSl.Obj Y) : FamSl.Obj (FamSl.FamEl X) ⥤ FamSl.Obj Y where
+public def ds {Y : Type u} (X : FamSl.Obj Y) : FamSl.Obj (FamSl.El X) ⥤ FamSl.Obj Y where
   obj A y := Σ x : X y, A ⟨y, x⟩
   map g y a := ⟨a.1, g ⟨y, a.1⟩ a.2⟩
 
 /-- The dependent-product functor across slices of {lean}`Type` induced by a type family. -/
 @[expose]
-public def dp {Y : Type u} (X : FamSl.Obj Y) : FamSl.Obj (FamSl.FamEl X) ⥤ FamSl.Obj Y where
+public def dp {Y : Type u} (X : FamSl.Obj Y) : FamSl.Obj (FamSl.El X) ⥤ FamSl.Obj Y where
   obj A y := (x : X y) → A ⟨y, x⟩
   map g y a x := g ⟨y, x⟩ (a x)
 
@@ -154,10 +154,10 @@ produces the right-adjoint component of a polynomial functor.
 -/
 @[expose]
 public def dpCompSwap {X Z : Type u} (E : Z → FamSl.Obj X) :
-    FamSl.Obj (FamSl.FamEl2 E) ⥤ FamSl.Obj Z :=
+    FamSl.Obj (FamSl.El2 E) ⥤ FamSl.Obj Z :=
   ConstructiveFunctor.comp
-    (C := Cat.of (FamSl.Obj (FamSl.FamEl2 E)))
-    (D := Cat.of (FamSl.Obj (FamSl.FamEl1 E)))
+    (C := Cat.of (FamSl.Obj (FamSl.El2 E)))
+    (D := Cat.of (FamSl.Obj (FamSl.El1 E)))
     (E := Cat.of (FamSl.Obj Z))
     (FamSl.famElSwap E)
     (dp (FamSl.ElSl1 E))
@@ -170,7 +170,7 @@ Compose {name}`dp` and {name}`bc` (connected by an isomorphism of
 public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj Z :=
   ConstructiveFunctor.comp
     (C := Cat.of (FamSl.Obj X))
-    (D := Cat.of (FamSl.Obj (FamSl.FamEl2 E)))
+    (D := Cat.of (FamSl.Obj (FamSl.El2 E)))
     (E := Cat.of (FamSl.Obj Z))
     (bc (FamSl.ElSl2 E))
     (dpCompSwap (X := X) (Z := Z) E)
@@ -194,19 +194,19 @@ Dependent sum following dependent product following base change --
 the polynomial functor across slices of {lean}`Type` induced by type families.
 -/
 @[expose]
-public def pf {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamSl.FamEl T1 → FamSl.Obj W) :
+public def pf {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamSl.El T1 → FamSl.Obj W) :
     FamSl.Obj W ⥤ FamSl.Obj Z :=
   ConstructiveFunctor.comp (ra E_T) (ds T1)
 
 /-- Explicit form of {lean}`(pf T1 E_T).obj`, for documentation and rewriting. -/
 @[expose]
-public def PfExplicit {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamSl.FamEl T1 → FamSl.Obj W)
+public def PfExplicit {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamSl.El T1 → FamSl.Obj W)
     (A : FamSl.Obj W) (z : Z) : Type u :=
   Σ s : T1 z, (w : W) → E_T ⟨z, s⟩ w → A w
 
 /-- Proof that the "explicit form" {name}`PfExplicit` does equal {lean}`(pf T1 E_T).obj`. -/
 public theorem pf_obj_eq_pfExplicit {W Z : Type u} (T1 : FamSl.Obj Z)
-    (E_T : FamSl.FamEl T1 → FamSl.Obj W) (A : FamSl.Obj W) (z : Z) :
+    (E_T : FamSl.El T1 → FamSl.Obj W) (A : FamSl.Obj W) (z : Z) :
     (pf T1 E_T).obj A z = PfExplicit T1 E_T A z :=
   rfl
 
