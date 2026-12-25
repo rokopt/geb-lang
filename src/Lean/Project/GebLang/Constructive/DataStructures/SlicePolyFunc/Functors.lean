@@ -41,7 +41,7 @@ public def bc {X Y : Type u} (f : Y ⟶ X) : FamSl.Obj X ⥤ FamSl.Obj Y where
 @[expose]
 public def ds {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X ⥤ FamSl.Obj Y where
   obj A y := Σ (x : { x' : X // f x' = y }), A x
-  map g _ a := ⟨⟨a.1.val, a.1.property⟩, g a.1.val a.2⟩
+  map g _ pfel := ⟨⟨pfel.1.val, pfel.1.property⟩, g pfel.1.val pfel.2⟩
 
 /-- The dependent-product functor across slices of {lean}`Type` induced by a morphism. -/
 @[expose]
@@ -127,7 +127,7 @@ public def bc {X : Type u} (Y : FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj (FamSl.
 @[expose]
 public def ds {Y : Type u} (X : FamSl.Obj Y) : FamSl.Obj (FamSl.El X) ⥤ FamSl.Obj Y where
   obj A y := Σ x : X y, A ⟨y, x⟩
-  map g y a := ⟨a.1, g ⟨y, a.1⟩ a.2⟩
+  map g y pfel := ⟨pfel.1, g ⟨y, pfel.1⟩ pfel.2⟩
 
 /-- The dependent-product functor across slices of {lean}`Type` induced by a type family. -/
 @[expose]
