@@ -76,7 +76,7 @@ public def PfExplicit {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ 
 /-- Proof that the "explicit form" {name}`PfExplicit` does equal {lean}`(pf f g h).obj`. -/
 public theorem pf_obj_eq_pfExplicit {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) (z : Z) :
-    PfExplicit f g h A z = (pf f g h).obj A z :=
+    (pf f g h).obj A z = PfExplicit f g h A z :=
   rfl
 
 /-- Curried form of {lean}`(pf f g h).obj`. -/
@@ -197,7 +197,7 @@ public def pf {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
     FamSl.Obj W ⥤ FamSl.Obj Z :=
   fcomp (ra E_T) (ds T1)
 
-/-- Explicit form of {name}`pf`, for documentation and rewriting. -/
+/-- Explicit form of {lean}`(pf T1 E_T).obj`, for documentation and rewriting. -/
 @[expose]
 public def PfExplicit {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
     (A : FamSl.Obj W) (z : Z) : Type u :=
@@ -206,7 +206,7 @@ public def PfExplicit {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamS
 /-- Proof that the "explicit form" {name}`PfExplicit` does equal {lean}`(pf T1 E_T).obj`. -/
 public theorem pf_obj_eq_pfExplicit {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W)
     (A : FamSl.Obj W) (z : Z) :
-    PfExplicit T1 E_T A z = (pf T1 E_T).obj A z :=
+    (pf T1 E_T).obj A z = PfExplicit T1 E_T A z :=
   rfl
 
 end FamAdj
