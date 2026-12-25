@@ -192,20 +192,20 @@ Dependent sum following dependent product following base change --
 the polynomial functor across slices of {lean}`Type` induced by type families.
 -/
 @[expose]
-public def pf {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamSl.El T1 → FamSl.Obj W) :
+public def pf {W Z : Type u} (Shape : FamSl.Obj Z) (Dir : FamSl.El Shape → FamSl.Obj W) :
     FamSl.Obj W ⥤ FamSl.Obj Z :=
-  ConstructiveFunctor.comp (ra E_T) (ds T1)
+  ConstructiveFunctor.comp (ra Dir) (ds Shape)
 
-/-- Explicit form of {lean}`(pf T1 E_T).obj`, for documentation and rewriting. -/
+/-- Explicit form of {lean}`(pf Shape Dir).obj`, for documentation and rewriting. -/
 @[expose]
-public def PfExplicit {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamSl.El T1 → FamSl.Obj W)
+public def PfExplicit {W Z : Type u} (Shape : FamSl.Obj Z) (Dir : FamSl.El Shape → FamSl.Obj W)
     (A : FamSl.Obj W) (z : Z) : Type u :=
-  Σ s : T1 z, (w : W) → E_T ⟨z, s⟩ w → A w
+  Σ s : Shape z, (w : W) → Dir ⟨z, s⟩ w → A w
 
-/-- Proof that the "explicit form" {name}`PfExplicit` does equal {lean}`(pf T1 E_T).obj`. -/
-public theorem pf_obj_eq_pfExplicit {W Z : Type u} (T1 : FamSl.Obj Z)
-    (E_T : FamSl.El T1 → FamSl.Obj W) (A : FamSl.Obj W) (z : Z) :
-    (pf T1 E_T).obj A z = PfExplicit T1 E_T A z :=
+/-- Proof that the "explicit form" {name}`PfExplicit` does equal {lean}`(pf Shape Dir).obj`. -/
+public theorem pf_obj_eq_pfExplicit {W Z : Type u} (Shape : FamSl.Obj Z)
+    (Dir : FamSl.El Shape → FamSl.Obj W) (A : FamSl.Obj W) (z : Z) :
+    (pf Shape Dir).obj A z = PfExplicit Shape Dir A z :=
   rfl
 
 end FamAdj
