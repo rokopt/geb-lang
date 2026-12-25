@@ -125,7 +125,7 @@ induced by a {name}`Cont`.
 -/
 private def fInPriv {W : Skeleton.{0}} {C : Cont W W} :
     FamSl.Hom (X := SkelType.Obj W) (Obj C (FixPriv W C)) (FixPriv W C) :=
-  fun w el ↦ FixPriv.mk w el.1.val el.1.property el.2
+  fun w pfel ↦ FixPriv.mk w pfel.1.val pfel.1.property pfel.2
 
 /--
 The inverse of the private version of the morphism component of the initial algebra of
@@ -263,7 +263,7 @@ induced by a {name}`Cont`.
 -/
 private def fInPriv {W : Skeleton.{0}} {C : Cont W W} :
     FamSl.Hom (X := SkelType.Obj W) (Obj C (FixPriv W C)) (FixPriv W C) :=
-  fun w el ↦ FixPriv.mk w el.1 el.2
+  fun w pfel ↦ FixPriv.mk w pfel.1 pfel.2
 
 /--
 The inverse of the private version of the morphism component of the initial algebra of

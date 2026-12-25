@@ -92,13 +92,13 @@ public structure Cobj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ 
 @[expose]
 public def curryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) : FamSl.Hom ((pf f g h).obj A) (Cobj f g h A) :=
-  fun _ el ↦ { pfs := el.1.val, pfs_prop := el.1.property, pfd := el.2 }
+  fun _ pfel ↦ { pfs := pfel.1.val, pfs_prop := pfel.1.property, pfd := pfel.2 }
 
 /-- Uncurry {lean}`(pf f g h).obj`. -/
 @[expose]
 public def uncurryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) : FamSl.Hom (X := Z) (Cobj f g h A) ((pf f g h).obj A) :=
-  fun _ el ↦ ⟨⟨el.pfs, el.pfs_prop⟩, el.pfd⟩
+  fun _ cel ↦ ⟨⟨cel.pfs, cel.pfs_prop⟩, cel.pfd⟩
 
 /-- {lean}`(pf f g h).obj` and {name}`Cobj` are isomorphic. -/
 @[expose]
