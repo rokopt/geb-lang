@@ -24,7 +24,6 @@ namespace SkelType
 
 open CategoryTheory (LargeCategory)
 open FintypeCat (Skeleton)
-open GebLang.Category (FamSl.Obj FamSl.instCat)
 
 /--
 {name}`Fin` type of the cardinality of a {name}`FintypeCat.Skeleton` object.
