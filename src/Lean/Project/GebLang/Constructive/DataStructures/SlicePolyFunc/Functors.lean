@@ -47,7 +47,7 @@ public def ds {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X ⥤ FamSl.Obj Y where
 @[expose]
 public def dp {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X ⥤ FamSl.Obj Y where
   obj A y := (x : X) → f x = y → A x
-  map m _ a x in_image := m x <| a x in_image
+  map g _ pfel x in_image := g x <| pfel x in_image
 
 /--
 Dependent product following base change -- the right-adjoint component of a
@@ -85,7 +85,7 @@ public structure Cobj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ 
   pfs : Y
   /-- A proof that {name}`Cobj.pfs` has the expected codomain. -/
   pfs_prop : h pfs = z
-  /-- An morphism from domain to direction at the chosen shape. -/
+  /-- A morphism from direction-type at the chosen shape to {name}`A`. -/
   m : (d : X) → (dir_prop : g d = pfs) → A (f d)
 
 /-- Curry {lean}`(pf f g h).obj`. -/
@@ -133,7 +133,7 @@ public def ds {Y : Type u} (X : FamSl.Obj Y) : FamSl.Obj (FamSl.El X) ⥤ FamSl.
 @[expose]
 public def dp {Y : Type u} (X : FamSl.Obj Y) : FamSl.Obj (FamSl.El X) ⥤ FamSl.Obj Y where
   obj A y := (x : X y) → A ⟨y, x⟩
-  map m y a x := m ⟨y, x⟩ (a x)
+  map g y pfel x := g ⟨y, x⟩ (pfel x)
 
 /--
 Dependent product following base change -- the right-adjoint component of a
@@ -142,7 +142,7 @@ polynomial functor across slices of {lean}`Type` induced by type families.
 @[expose]
 public def ra {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj Z where
   obj A z := (x : X) → E z x → A x
-  map m _ a x := m x ∘ a x
+  map g _ pfel x := g x ∘ pfel x
 
 /--
 Compose the isomorphism {name}`FamSl.elSwap` before {name}`dp` to flip the
@@ -182,10 +182,10 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ Fam
 public def raIsoDpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
     @CategoryTheory.Iso (FamSl.Obj X ⥤ FamSl.Obj Z) ConstructiveFunctorCat.category
       (ra (X := X) (Z := Z) E) (dpCompBC (X := X) (Z := Z) E) where
-  hom.app A z f e := f e.1 e.2
-  hom.naturality A B f := rfl
-  inv.app A z f x e := f ⟨x, e⟩
-  inv.naturality A B f := rfl
+  hom.app A z rael e := rael e.1 e.2
+  hom.naturality A B g := rfl
+  inv.app A z dpCompBcEl x e := dpCompBcEl ⟨x, e⟩
+  inv.naturality A B g := rfl
 
 /--
 Dependent sum following dependent product following base change --
