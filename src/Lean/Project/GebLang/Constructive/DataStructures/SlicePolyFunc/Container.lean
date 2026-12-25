@@ -161,14 +161,12 @@ public structure Fix (W : Skeleton.{0}) (C : Cont W W) (w : SkelType.Obj W) : Ty
   private internal : FixInternal W C w
 
 /-- Make a {name}`Fix` from a {name}`FixPriv`. -/
-private def fixMk {W : Skeleton.{0}} {C : Cont W W} (w : SkelType.Obj W) :
-    FixPriv W C w → Fix W C w :=
-  Fix.mk
+private def fixMk {W : Skeleton.{0}} {C : Cont W W} : FamSl.Hom (FixPriv W C) (Fix W C) :=
+  fun _ ↦ Fix.mk
 
 /-- Extract the {name}`FixPriv` from a {name}`Fix`. -/
-private def fixPriv {W : Skeleton.{0}} {C : Cont W W} (w : SkelType.Obj W) :
-    Fix W C w → FixPriv W C w :=
-  Fix.internal
+private def fixPriv {W : Skeleton.{0}} {C : Cont W W} : FamSl.Hom (Fix W C) (FixPriv W C) :=
+  fun _ ↦ Fix.internal
 
 /--
 The morphism component of the initial algebra of the functor induced
@@ -301,14 +299,12 @@ public structure Fix (W : Skeleton.{0}) (C : Cont W W) (w : SkelType.Obj W) : Ty
   private internal : FixInternal W C w
 
 /-- Make a {name}`Fix` from a {name}`FixPriv`. -/
-private def fixMk {W : Skeleton.{0}} {C : Cont W W} (w : SkelType.Obj W) :
-    FixPriv W C w → Fix W C w :=
-  Fix.mk
+private def fixMk {W : Skeleton.{0}} {C : Cont W W} : FamSl.Hom (FixPriv W C) (Fix W C) :=
+  fun _ ↦ Fix.mk
 
 /-- Extract the {name}`FixPriv` from a {name}`Fix`. -/
-private def fixPriv {W : Skeleton.{0}} {C : Cont W W} (w : SkelType.Obj W) :
-    Fix W C w → FixPriv W C w :=
-  Fix.internal
+private def fixPriv {W : Skeleton.{0}} {C : Cont W W} : FamSl.Hom (Fix W C) (FixPriv W C) :=
+  fun _ ↦ Fix.internal
 
 /--
 The morphism component of the initial algebra of the functor induced
