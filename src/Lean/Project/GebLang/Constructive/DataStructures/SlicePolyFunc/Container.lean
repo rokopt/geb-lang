@@ -176,7 +176,7 @@ by a {name}`Cont`.
 -/
 public def fIn {W : Skeleton.{0}} {C : Cont W W} :
     FamSl.Hom (X := SkelType.Obj W) (Obj C (Fix W C)) (Fix W C) :=
-  fun w el ↦ { internal := fInPriv w ((pf C).map fixPriv w el) }
+  fun w ↦ fixMk w ∘ fInPriv w ∘ map C fixPriv w
 
 /--
 The inverse of the morphism component of the initial algebra of the functor induced
@@ -184,7 +184,7 @@ by a {name}`Cont`.
 -/
 public def fOut {W : Skeleton.{0}} {C : Cont W W} :
     FamSl.Hom (X := SkelType.Obj W) (Fix W C) (Obj C (Fix W C)) :=
-  fun w el ↦ (pf C).map fixMk w (fOutPriv w el.internal)
+  fun w ↦ map C fixMk w ∘ fOutPriv w ∘ fixPriv w
 
 end HomSPF
 
@@ -316,7 +316,7 @@ by a {name}`Cont`.
 -/
 public def fIn {W : Skeleton.{0}} {C : Cont W W} :
     FamSl.Hom (X := SkelType.Obj W) (Obj C (Fix W C)) (Fix W C) :=
-  fun w el ↦ { internal := fInPriv w ((pf C).map fixPriv w el) }
+  fun w ↦ fixMk w ∘ fInPriv w ∘ map C fixPriv w
 
 /--
 The inverse of the morphism component of the initial algebra of the functor induced
@@ -324,7 +324,7 @@ by a {name}`Cont`.
 -/
 public def fOut {W : Skeleton.{0}} {C : Cont W W} :
     FamSl.Hom (X := SkelType.Obj W) (Fix W C) (Obj C (Fix W C)) :=
-  fun w el ↦ (pf C).map fixMk w (fOutPriv w el.internal)
+  fun w ↦ map C fixMk w ∘ fOutPriv w ∘ fixPriv w
 
 end FamSPF
 
