@@ -36,7 +36,7 @@ open FintypeCat (Skeleton)
 
 /--
 Container for a polynomial functor internal to {name}`FintypeCat.Skeleton`,
-in category-theoretic style with two objects ({name}`Cont.dir` and {name}`Cont.shape`)
+in the diagram formulation with two objects ({name}`Cont.dir` and {name}`Cont.shape`)
 between the domain ({name}`W`) and codomain ({name}`Z`), and morphisms from directions to domain,
 directions to shapes, and shapes to codomain.
 -/
@@ -193,7 +193,7 @@ open FintypeCat (Skeleton)
 
 /--
 Container for a polynomial functor internal to {name}`FintypeCat.Skeleton`,
-in discrete-presheaf style with a (finite) slice of the codomain {name}`Z` (the
+in the type-family formulation with a (finite) slice of the codomain {name}`Z` (the
 type of shapes, {name}`Cont.shape`) and a mapping from its sigma type to a (finite)
 slice of the domain {name}`W` (the type of directions, {name}`Cont.dir`).
 -/

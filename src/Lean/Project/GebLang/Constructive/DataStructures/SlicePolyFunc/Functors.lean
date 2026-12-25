@@ -26,22 +26,22 @@ We use the following names for slice-polynomial-functor concepts:
       the domain type
     - a diagram (in the usual category theory sense) with a type
       corresponding to the total space of the type family in the type-family
-      formulation, a type corresponding to the index type in the type-family
+      formulation, a type corresponding to the index-type in the type-family
       formulation, and morphisms from total space to domain, total space
-      to index type, and index type to codomain
+      to index-type, and index-type to codomain
 - *shape-type* or *shapes* for the codomain-dependent index-type of a container
 - *shape* for a (generalized, but often global) element of the shape-type
 - *direction-type* or *directions* for the type family of a container
 - *direction* for a (generalized, but often global) element of the direction-type
-- *morphism* for the assignment of a direction-type at a given shape to
+- *(assignment) morphism* for an arrow from a direction-type at a given shape to
   the argument type of the functor
-- *element (of the polynomial functor)* for a choice of shape and morphism together;
-  this corresponds to an object of category theory's "category of elements"
-- *element (at a direction)* for the evaluation of a morphism at a particular
+- *element (of the polynomial functor)* for a choice of shape and assignment morphism
+  together; this corresponds to an object of category theory's "category of elements"
+- *element (at a direction)* for the evaluation of an assignment morphism at a particular
   direction (i.e. the assignment of one particular direction at a given shape
   to an element of the argument type); this corresponds to category theory's
   "generalized element" of the argument type, which we can obtain by composing
-  the morphism (assignment of all directions) after a direction
+  the assignment morphism after a direction
 
 In particular we avoid "position" because the Topos Institute
 polynomial-functor community tends to use it to refer to what we call "shape",
