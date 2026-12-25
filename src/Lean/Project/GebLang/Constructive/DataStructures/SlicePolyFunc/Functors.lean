@@ -64,22 +64,28 @@ universe u
 
 namespace HomAdj
 
-/-- The base-change functor across slices of {lean}`Type` induced by a diagram
-(comprising a pair of objects and a single morphism). -/
+/--
+The base-change functor across slices of {lean}`Type` induced by a diagram
+(comprising a pair of objects and a single morphism).
+-/
 @[expose]
 public def bc {X Y : Type u} (f : Y ⟶ X) : FamSl.Obj X ⥤ FamSl.Obj Y where
   obj A := A ∘ f
   map g q := g (f q)
 
-/-- The dependent-sum functor across slices of {lean}`Type` induced by a diagram
-(comprising a pair of objects and a single morphism). -/
+/--
+The dependent-sum functor across slices of {lean}`Type` induced by a diagram
+(comprising a pair of objects and a single morphism).
+-/
 @[expose]
 public def ds {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X ⥤ FamSl.Obj Y where
   obj A y := Σ (x : { x' : X // f x' = y }), A x
   map g _ dsel := ⟨⟨dsel.1.val, dsel.1.property⟩, g dsel.1.val dsel.2⟩
 
-/-- The dependent-product functor across slices of {lean}`Type` induced by a diagram
-(comprising a pair of objects and a single morphism). -/
+/--
+The dependent-product functor across slices of {lean}`Type` induced by a diagram
+(comprising a pair of objects and a single morphism).
+-/
 @[expose]
 public def dp {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X ⥤ FamSl.Obj Y where
   obj A y := (x : X) → f x = y → A x
