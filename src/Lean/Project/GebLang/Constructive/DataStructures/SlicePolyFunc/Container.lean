@@ -166,7 +166,7 @@ by a {name}`Cont`.
 -/
 public def fIn {W : Skeleton.{0}} {C : Cont W W} :
     FamSl.Hom (X := SkelType.Obj W) (Obj C (Fix W C)) (Fix W C) :=
-  fun w el ↦ { internal := fInPriv w ⟨el.1, fun w' d ↦ (el.2 w' d).internal⟩ }
+  fun w el ↦ { internal := fInPriv w ⟨el.1, fun d h ↦ (el.2 d h).internal⟩ }
 
 /--
 The inverse of the morphism component of the initial algebra of the functor induced
@@ -175,7 +175,7 @@ by a {name}`Cont`.
 public def fOut {W : Skeleton.{0}} {C : Cont W W} :
     FamSl.Hom (X := SkelType.Obj W) (Fix W C) (Obj C (Fix W C)) :=
   fun w el ↦ match fOutPriv w el.internal with
-    | ⟨s, cf⟩ => ⟨s, fun w' d ↦ { internal := cf w' d }⟩
+    | ⟨s, cf⟩ => ⟨s, fun d h ↦ { internal := cf d h }⟩
 
 end HomSPF
 
