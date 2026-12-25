@@ -35,18 +35,18 @@ public def Hom {X : Type u} (A B : Obj X) : Type u := (x : X) → A x → B x
 
 /-- The identity of a {name}`FamSl.Obj`. -/
 @[expose]
-public def id {X : Type u} (A : Obj X) : Hom A A := fun _ a ↦ a
+public protected def id {X : Type u} (A : Obj X) : Hom A A := fun _ a ↦ a
 
 /-- The composition of two {name}`FamSl.Hom`s. -/
 @[expose]
-public def comp {X : Type u} {A B C : Obj X} (f : Hom A B) (g : Hom B C) : Hom A C :=
+public protected def comp {X : Type u} {A B C : Obj X} (f : Hom A B) (g : Hom B C) : Hom A C :=
   fun x ↦ g x ∘ f x
 
 /-- Category instance for {name}`FamSl.Obj`. -/
 public instance instFamSlCat (X : Type u) : LargeCategory.{u} (Obj X) where
   Hom := Hom
-  id := id
-  comp := comp
+  id := FamSl.id
+  comp := FamSl.comp
 
 /-- Category object for {name}`FamSl.Obj`. -/
 @[expose]

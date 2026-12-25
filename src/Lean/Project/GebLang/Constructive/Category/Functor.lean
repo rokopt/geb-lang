@@ -34,35 +34,38 @@ public abbrev Hom : C ⥤ D → C ⥤ D → Type (max u₁ v₂) := @NatTrans C 
 
 /-- Identity in the functor category, without {name}`Classical.choice`. -/
 @[expose]
-public def id (F : C ⥤ D) : Hom F F where
+public protected def id (F : C ⥤ D) : Hom F F where
   app X := 𝟙 (F.obj X)
   naturality X Y f := by simp
 
 /-- Composition in the functor category, without {name}`Classical.choice`. -/
 @[expose]
-public def comp {F G H : C ⥤ D} (α : Hom F G) (β : Hom G H) : Hom F H where
+public protected def comp {F G H : C ⥤ D} (α : Hom F G) (β : Hom G H) : Hom F H where
   app X := α.app X ≫ β.app X
   naturality X Y f := by simp
 
 /-- Left-identity law in the functor category, without {name}`Classical.choice`. -/
-public protected theorem id_comp {F G : C ⥤ D} (α : Hom F G) : comp (id F) α = α := by
-  unfold comp id; simp
+public protected theorem id_comp {F G : C ⥤ D} (α : Hom F G) :
+    ConstructiveFunctorCat.comp (ConstructiveFunctorCat.id F) α = α := by
+  unfold ConstructiveFunctorCat.comp ConstructiveFunctorCat.id; simp
 
 /-- Right-identity law in the functor category, without {name}`Classical.choice`. -/
-public protected theorem comp_id {F G : C ⥤ D} (α : Hom F G) : comp α (id G) = α := by
-  unfold comp id; simp
+public protected theorem comp_id {F G : C ⥤ D} (α : Hom F G) :
+    ConstructiveFunctorCat.comp α (ConstructiveFunctorCat.id G) = α := by
+  unfold ConstructiveFunctorCat.comp ConstructiveFunctorCat.id; simp
 
 /-- Associativity law in the functor category, without {name}`Classical.choice`. -/
 public protected theorem assoc {F G H J : C ⥤ D} (α : Hom F G) (β : Hom G H) (γ : Hom H J) :
-    comp (comp α β) γ = comp α (comp β γ) := by
-  unfold comp; simp
+    ConstructiveFunctorCat.comp (ConstructiveFunctorCat.comp α β) γ =
+    ConstructiveFunctorCat.comp α (ConstructiveFunctorCat.comp β γ) := by
+  unfold ConstructiveFunctorCat.comp; simp
 
 /-- Constructive {name}`Category` instantiation for functor categories. -/
 @[expose, instance_reducible]
 public protected def category : Category.{max u₁ v₂} (C ⥤ D) where
   Hom := Hom
-  id := id
-  comp := comp
+  id := ConstructiveFunctorCat.id
+  comp := ConstructiveFunctorCat.comp
   id_comp := ConstructiveFunctorCat.id_comp
   comp_id := ConstructiveFunctorCat.comp_id
   assoc := ConstructiveFunctorCat.assoc
