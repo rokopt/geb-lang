@@ -42,7 +42,7 @@ public protected def comp {X : Type u} {A B C : Obj X} (f : Hom A B) (g : Hom B 
   fun x ↦ g x ∘ f x
 
 /-- Category instance for {name}`FamSl.Obj`. -/
-public instance instFamSlCat (X : Type u) : LargeCategory.{u} (Obj X) where
+public instance instCat (X : Type u) : LargeCategory.{u} (Obj X) where
   Hom := Hom
   id := FamSl.id
   comp := FamSl.comp
@@ -50,7 +50,7 @@ public instance instFamSlCat (X : Type u) : LargeCategory.{u} (Obj X) where
 /-- Category object for {name}`FamSl.Obj`. -/
 @[expose]
 public def catObj (X : Type u) : Cat.{u, u + 1} :=
-  @Cat.of (Obj X) (instFamSlCat X)
+  @Cat.of (Obj X) (instCat X)
 
 /-- Mathlib's {name}`CategoryTheory.pi` as a category object. -/
 @[expose]
