@@ -78,10 +78,10 @@ public def ObjExplicit {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z
       A (SkelType.map C.bc d))
 
 /-- Proof that the "explicit form" {name}`ObjExplicit` does equal {name}`Obj`. -/
-public theorem obj_eq_ObjExplicit {W Z : Skeleton} (C : Cont W Z)
+public theorem obj_eq_objExplicit {W Z : Skeleton} (C : Cont W Z)
     (A : SkelType.SlObj W) (z : SkelType.Obj Z) :
     ObjExplicit C A z = Obj C A z :=
-  HomAdj.pfObj_eq_PfExplicit
+  HomAdj.pf_obj_eq_pfExplicit
     (W := SkelType.Obj W) (X := SkelType.Obj C.dir)
     (Y := SkelType.Obj C.shape) (Z := SkelType.Obj Z)
     (SkelType.map C.bc) (SkelType.map C.dprod) (SkelType.map C.dsum)
@@ -229,10 +229,10 @@ public def ObjExplicit {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z
   Σ s : SkelType.Obj (C.shape z), (w : SkelType.Obj W) → SkelType.Obj (C.dir z s w) → A w
 
 /-- Proof that the "explicit form" {name}`ObjExplicit` does equal {name}`Obj`. -/
-public theorem obj_eq_ObjExplicit {W Z : Skeleton} (C : Cont W Z)
+public theorem obj_eq_objExplicit {W Z : Skeleton} (C : Cont W Z)
     (A : SkelType.SlObj W) (z : SkelType.Obj Z) :
     ObjExplicit C A z = Obj C A z :=
-  FamAdj.pfObj_eq_PfExplicit
+  FamAdj.pf_obj_eq_pfExplicit
     (W := SkelType.Obj W) (Z := SkelType.Obj Z)
     (SkelType.Obj ∘ C.shape) (fun s ↦ SkelType.Obj ∘ C.dir s.1 s.2)
     A z

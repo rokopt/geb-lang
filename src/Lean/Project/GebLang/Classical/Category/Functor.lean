@@ -33,7 +33,7 @@ variable [CCat : Category.{v₁, u₁} C] [DCat : Category.{v₂, u₂} D]
 Definitional equality of constructive and classical category instantiations
 for functor categories.
 -/
-public theorem category_eq_Functor_category :
+public theorem category_eq_functor_category :
     @category.{u₁, u₂, v₁, v₂} C D CCat DCat =
     @CategoryTheory.Functor.category.{v₁, v₂, u₁, u₂} C CCat D DCat :=
   rfl
