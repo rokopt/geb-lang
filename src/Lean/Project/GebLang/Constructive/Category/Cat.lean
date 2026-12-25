@@ -23,7 +23,7 @@ open CategoryTheory (Category Cat Functor.id LargeCategory)
 
 universe u v u₁ u₂ u₃ v₁ v₂ v₃
 
-namespace ConstructiveFunctorComp
+namespace ConstructiveFunctor
 
 /-- Functor composition without {name}`Classical.choice`. -/
 @[expose]
@@ -37,23 +37,23 @@ public protected def comp {C : Type u₁} {D : Type u₂} {E : Type u₃}
 
 /-- Left-identity law of functor composition, without {name}`Classical.choice`. -/
 public protected theorem id_comp {X : Cat.{v, u}} {Y : Cat.{v₁, u₁}} (f : X ⥤ Y) :
-    ConstructiveFunctorComp.comp (Functor.id X) f = f :=
+    ConstructiveFunctor.comp (Functor.id X) f = f :=
   rfl
 
 /-- Right-identity law of functor composition, without {name}`Classical.choice`. -/
 public protected theorem comp_id {X : Cat.{v, u}} {Y : Cat.{v₁, u₁}} (f : X ⥤ Y) :
-    ConstructiveFunctorComp.comp f (Functor.id Y) = f :=
+    ConstructiveFunctor.comp f (Functor.id Y) = f :=
   rfl
 
 /-- Associativity law of functor composition, without {name}`Classical.choice`. -/
 public protected theorem assoc
     {W : Cat.{v, u}} {X : Cat.{v₁, u₁}} {Y : Cat.{v₂, u₂}} {Z : Cat.{v₃, u₃}}
     (f : ↑W ⥤ ↑X) (g : ↑X ⥤ ↑Y) (h : ↑Y ⥤ ↑Z) :
-    ConstructiveFunctorComp.comp (ConstructiveFunctorComp.comp f g) h =
-    ConstructiveFunctorComp.comp f (ConstructiveFunctorComp.comp g h) :=
+    ConstructiveFunctor.comp (ConstructiveFunctor.comp f g) h =
+    ConstructiveFunctor.comp f (ConstructiveFunctor.comp g h) :=
   rfl
 
-end ConstructiveFunctorComp
+end ConstructiveFunctor
 
 namespace ConstructiveCat
 
@@ -71,7 +71,7 @@ public protected def id (X : Cat.{v, u}) : Hom X X := { toFunctor := Functor.id 
 @[expose]
 public protected def comp {X Y Z : Cat.{v, u}} (F : Hom X Y) (G : Hom Y Z) : Hom X Z where
   toFunctor :=
-    ConstructiveFunctorComp.comp
+    ConstructiveFunctor.comp
       (Cat.Hom.toFunctor F)
       (Cat.Hom.toFunctor G)
 

@@ -25,7 +25,7 @@ namespace GebLang.DataStructures.SlicePolyFunc
 
 open scoped CategoryTheory
 open CategoryTheory (Cat.of)
-open GebLang.Category (ConstructiveFunctorComp.comp)
+open GebLang.Category (ConstructiveFunctor.comp)
 open GebLang.Category.TypeFam (FamSl.Obj FamSl.Hom)
 
 universe u
@@ -56,7 +56,7 @@ polynomial functor across slices of {lean}`Type` induced by morphisms.
 -/
 @[expose]
 public def ra {X Y Z : Type u} (f : Y ⟶ X) (g : Y ⟶ Z) : FamSl.Obj X ⥤ FamSl.Obj Z :=
-  ConstructiveFunctorComp.comp (bc f) (dp g)
+  ConstructiveFunctor.comp (bc f) (dp g)
 
 /--
 Dependent sum following dependent product following base change --
@@ -65,7 +65,7 @@ the polynomial functor across slices of {lean}`Type` induced by morphisms.
 @[expose]
 public def pf {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z) :
     FamSl.Obj W ⥤ FamSl.Obj Z :=
-  ConstructiveFunctorComp.comp (ra f g) (ds h)
+  ConstructiveFunctor.comp (ra f g) (ds h)
 
 /-- Explicit form of {lean}`(pf f g h).obj`, for documentation and rewriting. -/
 @[expose]
@@ -154,7 +154,7 @@ produces the right-adjoint component of a polynomial functor.
 @[expose]
 public def dpCompSwap {X Z : Type u} (E : Z → FamSl.Obj X) :
     FamSl.Obj (FamEl2 E) ⥤ FamSl.Obj Z :=
-  ConstructiveFunctorComp.comp
+  ConstructiveFunctor.comp
     (C := Cat.of (FamSl.Obj (FamEl2 E)))
     (D := Cat.of (FamSl.Obj (FamEl1 E)))
     (E := Cat.of (FamSl.Obj Z))
@@ -167,7 +167,7 @@ Compose {name}`dp` and {name}`bc` (connected by an isomorphism of
 -/
 @[expose]
 public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj Z :=
-  ConstructiveFunctorComp.comp
+  ConstructiveFunctor.comp
     (C := Cat.of (FamSl.Obj X))
     (D := Cat.of (FamSl.Obj (FamEl2 E)))
     (E := Cat.of (FamSl.Obj Z))
@@ -195,7 +195,7 @@ the polynomial functor across slices of {lean}`Type` induced by type families.
 @[expose]
 public def pf {W Z : Type u} (T1 : FamSl.Obj Z) (E_T : FamEl T1 → FamSl.Obj W) :
     FamSl.Obj W ⥤ FamSl.Obj Z :=
-  ConstructiveFunctorComp.comp (ra E_T) (ds T1)
+  ConstructiveFunctor.comp (ra E_T) (ds T1)
 
 /-- Explicit form of {lean}`(pf T1 E_T).obj`, for documentation and rewriting. -/
 @[expose]

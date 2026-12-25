@@ -32,9 +32,9 @@ than mathlib's composition which depends on {name}`Classical.choice`.
 -/
 public structure ConstructiveAdjunction (F : C ⥤ D) (G : D ⥤ C) where
   /-- Unit natural transformation -/
-  unit : ConstructiveFunctorCat.Hom (𝟭 C) (ConstructiveFunctorComp.comp F G)
+  unit : ConstructiveFunctorCat.Hom (𝟭 C) (ConstructiveFunctor.comp F G)
   /-- Counit natural transformation -/
-  counit : ConstructiveFunctorCat.Hom (ConstructiveFunctorComp.comp G F) (𝟭 D)
+  counit : ConstructiveFunctorCat.Hom (ConstructiveFunctor.comp G F) (𝟭 D)
   /--
   Componentwise identity of composition of counit after unit with
   identity natural transformation

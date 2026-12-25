@@ -62,7 +62,7 @@ Interpret a {name}`FamSl.Obj` as an object of a specialization
 of mathlib's {name}`CategoryTheory.pi`.
 -/
 @[expose]
-public def famSlToPi (X : Type u) : catObj X ⥤ piCatObj X where
+public def toPi (X : Type u) : catObj X ⥤ piCatObj X where
   obj A := A
   map f x := ↾(fun h ↦ f x h)
 
@@ -71,7 +71,7 @@ Interpret a particular kind of specialization of mathlib's
 {name}`CategoryTheory.pi` as a {name}`FamSl.Obj`.
 -/
 @[expose]
-public def piToFamSl (X : Type u) : piCatObj X ⥤ catObj X where
+public def fromPi (X : Type u) : piCatObj X ⥤ catObj X where
   obj A := A
   map f x := f x
 
@@ -84,8 +84,8 @@ functions of {lean}`Type`).
 @[expose]
 public def famSlPiIso (X : Type u) :
     @CategoryTheory.Iso _ ConstructiveCat.category.{u + 1, u} (catObj X) (piCatObj X) where
-  hom := Cat.Hom.ofFunctor (famSlToPi X)
-  inv := Cat.Hom.ofFunctor (piToFamSl X)
+  hom := Cat.Hom.ofFunctor (toPi X)
+  inv := Cat.Hom.ofFunctor (fromPi X)
 
 /--
 Interpret a parameterized {name}`FamSl.Obj` as parameterized over the
