@@ -27,7 +27,7 @@ namespace ConstructiveFunctorComp
 
 /-- Functor composition without {name}`Classical.choice`. -/
 @[expose]
-public def comp {C : Type u₁} {D : Type u₂} {E : Type u₃}
+public protected def comp {C : Type u₁} {D : Type u₂} {E : Type u₃}
     [Category.{v₁, u₁} C] [Category.{v₂, u₂} D] [Category.{v₃, u₃} E]
     (F : C ⥤ D) (G : D ⥤ E) : C ⥤ E where
   obj A := G.obj (F.obj A)
@@ -37,19 +37,20 @@ public def comp {C : Type u₁} {D : Type u₂} {E : Type u₃}
 
 /-- Left-identity law of functor composition, without {name}`Classical.choice`. -/
 public protected theorem id_comp {X : Cat.{v, u}} {Y : Cat.{v₁, u₁}} (f : X ⥤ Y) :
-    comp (Functor.id X) f = f :=
+    ConstructiveFunctorComp.comp (Functor.id X) f = f :=
   rfl
 
 /-- Right-identity law of functor composition, without {name}`Classical.choice`. -/
 public protected theorem comp_id {X : Cat.{v, u}} {Y : Cat.{v₁, u₁}} (f : X ⥤ Y) :
-    comp f (Functor.id Y) = f :=
+    ConstructiveFunctorComp.comp f (Functor.id Y) = f :=
   rfl
 
 /-- Associativity law of functor composition, without {name}`Classical.choice`. -/
 public protected theorem assoc
     {W : Cat.{v, u}} {X : Cat.{v₁, u₁}} {Y : Cat.{v₂, u₂}} {Z : Cat.{v₃, u₃}}
     (f : ↑W ⥤ ↑X) (g : ↑X ⥤ ↑Y) (h : ↑Y ⥤ ↑Z) :
-    comp (comp f g) h = comp f (comp g h) :=
+    ConstructiveFunctorComp.comp (ConstructiveFunctorComp.comp f g) h =
+    ConstructiveFunctorComp.comp f (ConstructiveFunctorComp.comp g h) :=
   rfl
 
 end ConstructiveFunctorComp
