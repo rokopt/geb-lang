@@ -20,7 +20,11 @@ The fixpoints of the induced functors are the only recursive types in
 Geb, and they wrap their recursive ({lit}`inductive`) implementations
 in private definitions so that other modules can interact with them -- and
 therefore with induction itself -- only through their universal properties.
+-/
 
+namespace GebLang.DataStructures.SlicePolyFunc
+
+/-!
 ## Naming conventions
 
 We use the following names for slice-polynomial-functor concepts:
@@ -29,11 +33,13 @@ We use the following names for slice-polynomial-functor concepts:
   a slice polynomial functor:
     - the pair of a codomain-dependent type and a type family indexed by it and
       the domain type
+      ({name (scope := "GebLang.Constructive.DataStructures.SlicePolyFunc.Container")}`FamSPF.Cont`)
     - a diagram (in the usual category theory sense) with a type
       corresponding to the total space of the type family in the type-family
       formulation, a type corresponding to the index-type in the type-family
       formulation, and morphisms from total space to domain, total space
       to index-type, and index-type to codomain
+      ({name (scope := "GebLang.Constructive.DataStructures.SlicePolyFunc.Container")}`HomSPF.Cont`)
 - *shape-type* or *shapes* for the codomain-dependent index-type of a container
 - *shape* for a (generalized, but often global) element of the shape-type
 - *direction-type* or *directions* for the type family of a container
@@ -56,8 +62,6 @@ use the container community's "shape" and the Topos Institute's "direction".
 
 [niu2023polynomial]: https://arxiv.org/abs/2312.00990
 -/
-
-namespace GebLang.DataStructures.SlicePolyFunc
 
 /-!
 ## Finitary slice polynomial functors as containers
