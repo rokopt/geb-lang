@@ -25,7 +25,7 @@ namespace GebLang.DataStructures.SlicePolyFunc
 
 open scoped CategoryTheory
 open CategoryTheory (Cat.of)
-open GebLang.Category (ConstructiveFunctor.comp FamSl.Obj FamSl.Hom)
+open GebLang.Category (ConstructiveFunctor.comp FamSl.Obj FamSl.Hom FamSl.comp)
 
 universe u
 
@@ -82,23 +82,23 @@ public theorem pf_obj_eq_pfExplicit {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ 
 public structure Cobj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) (z : Z) : Type u where
   /-- A choice of shape. -/
-  pfs : Y
-  /-- A proof that {name}`Cobj.pfs` has the expected codomain. -/
-  pfs_prop : h pfs = z
+  s : Y
+  /-- A proof that {name}`Cobj.s` has the expected codomain. -/
+  s_prop : h s = z
   /-- A morphism from direction-type at the chosen shape to {name}`A`. -/
-  m : (d : X) → (dir_prop : g d = pfs) → A (f d)
+  m : (d : X) → (dir_prop : g d = s) → A (f d)
 
 /-- Curry {lean}`(pf f g h).obj`. -/
 @[expose]
 public def curryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) : FamSl.Hom ((pf f g h).obj A) (Cobj f g h A) :=
-  fun _ pfel ↦ { pfs := pfel.1.val, pfs_prop := pfel.1.property, m := pfel.2 }
+  fun _ pfel ↦ { s := pfel.1.val, s_prop := pfel.1.property, m := pfel.2 }
 
 /-- Uncurry {lean}`(pf f g h).obj`. -/
 @[expose]
 public def uncurryObj {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) : FamSl.Hom (X := Z) (Cobj f g h A) ((pf f g h).obj A) :=
-  fun _ cel ↦ ⟨⟨cel.pfs, cel.pfs_prop⟩, cel.m⟩
+  fun _ cel ↦ ⟨⟨cel.s, cel.s_prop⟩, cel.m⟩
 
 /-- {lean}`(pf f g h).obj` and {name}`Cobj` are isomorphic. -/
 @[expose]
@@ -141,8 +141,8 @@ polynomial functor across slices of {lean}`Type` induced by type families.
 -/
 @[expose]
 public def ra {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj Z where
-  obj A z := (x : X) → E z x → A x
-  map g _ pfel x := g x ∘ pfel x
+  obj A z := FamSl.Hom (E z) A
+  map g _ pfel := FamSl.comp pfel g
 
 /--
 Compose the isomorphism {name}`FamSl.elSwap` before {name}`dp` to flip the
