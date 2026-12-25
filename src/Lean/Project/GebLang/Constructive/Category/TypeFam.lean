@@ -114,7 +114,7 @@ Interpret a parameterized {name}`FamSl.Obj` as a {name}`FamSl.Obj` of a
 dependent-sum type parameterized by the first (outside the {name}`FamSl.Obj`) parameter.
 -/
 @[expose]
-public def FamSl1 {X Z : Type u} (E : Z → FamSl.Obj.{u} X) : FamSl.Obj.{u} Z :=
+public def ElSl1 {X Z : Type u} (E : Z → FamSl.Obj.{u} X) : FamSl.Obj.{u} Z :=
   FamEl ∘ E
 
 /--
@@ -122,18 +122,18 @@ Interpret a parameterized {name}`FamSl.Obj` as a {name}`FamSl.Obj` of a
 dependent-sum type parameterized by the second (inside the {name}`FamSl.Obj`) parameter.
 -/
 @[expose]
-public def FamSl2 {X Z : Type u} : (Z → FamSl.Obj.{u} X) → FamSl.Obj.{u} X :=
-  FamSl1 ∘ Swap
+public def ElSl2 {X Z : Type u} : (Z → FamSl.Obj.{u} X) → FamSl.Obj.{u} X :=
+  ElSl1 ∘ Swap
 
-/-- The (discrete) category of elements of a {name}`FamSl1`. -/
+/-- The (discrete) category of elements of a {name}`ElSl1`. -/
 @[expose]
 public def FamEl1 {X Z : Type u} : (Z → FamSl.Obj.{u} X) → Type u :=
-  FamEl ∘ FamSl1
+  FamEl ∘ ElSl1
 
-/-- The (discrete) category of elements of a {name}`FamSl2`. -/
+/-- The (discrete) category of elements of a {name}`ElSl2`. -/
 @[expose]
 public def FamEl2 {X Z : Type u} : (Z → FamSl.Obj.{u} X) → Type u :=
-  FamEl ∘ FamSl2
+  FamEl ∘ ElSl2
 
 /--
 Swap between representations of a parameterized {name}`FamSl.Obj` as

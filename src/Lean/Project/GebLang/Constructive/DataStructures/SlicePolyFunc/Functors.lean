@@ -117,7 +117,7 @@ end HomAdj
 namespace FamAdj
 
 open GebLang.Category (ConstructiveFunctorCat.category)
-open GebLang.Category.TypeFam (FamSl.FamEl FamSl.fe1 FamSl.famElSwap FamSl.FamSl1 FamSl.FamSl2
+open GebLang.Category.TypeFam (FamSl.FamEl FamSl.fe1 FamSl.famElSwap FamSl.ElSl1 FamSl.ElSl2
   FamSl.FamEl1 FamSl.FamEl2)
 
 /-- The base-change functor across slices of {lean}`Type` induced by a type family. -/
@@ -160,7 +160,7 @@ public def dpCompSwap {X Z : Type u} (E : Z → FamSl.Obj X) :
     (D := Cat.of (FamSl.Obj (FamSl.FamEl1 E)))
     (E := Cat.of (FamSl.Obj Z))
     (FamSl.famElSwap E)
-    (dp (FamSl.FamSl1 E))
+    (dp (FamSl.ElSl1 E))
 
 /--
 Compose {name}`dp` and {name}`bc` (connected by an isomorphism of
@@ -172,7 +172,7 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ Fam
     (C := Cat.of (FamSl.Obj X))
     (D := Cat.of (FamSl.Obj (FamSl.FamEl2 E)))
     (E := Cat.of (FamSl.Obj Z))
-    (bc (FamSl.FamSl2 E))
+    (bc (FamSl.ElSl2 E))
     (dpCompSwap (X := X) (Z := Z) E)
 
 /--
