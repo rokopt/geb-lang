@@ -155,13 +155,13 @@ public def famElSwapInv {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
 /-- {name}`famElSwap` as a morphism in the category of categories. -/
 @[expose]
 public def famElSwapIsoHom {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
-    ConstructiveCat.category.Hom (Cat.of (FamSl.Obj (FamEl2 E))) (Cat.of (FamSl.Obj (FamEl1 E))) :=
+    ConstructiveCat.Hom (Cat.of (FamSl.Obj (FamEl2 E))) (Cat.of (FamSl.Obj (FamEl1 E))) :=
   Cat.Hom.ofFunctor <| famElSwap E
 
 /-- {name}`famElSwapInv` as a morphism in the category of categories. -/
 @[expose]
 public def famElSwapIsoInv {X Z : Type u} (E : Z → FamSl.Obj.{u} X) :
-    ConstructiveCat.category.Hom (Cat.of (FamSl.Obj (FamEl1 E))) (Cat.of (FamSl.Obj (FamEl2 E))) :=
+    ConstructiveCat.Hom (Cat.of (FamSl.Obj (FamEl1 E))) (Cat.of (FamSl.Obj (FamEl2 E))) :=
   Cat.Hom.ofFunctor <| famElSwapInv E
 
 /-- {name}`famElSwap` and {name}`famElSwapInv` form an isomorphism in {name}`Cat`. -/
