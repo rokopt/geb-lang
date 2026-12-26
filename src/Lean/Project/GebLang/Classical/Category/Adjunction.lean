@@ -32,6 +32,7 @@ variable (F : C ⥤ D) (G : D ⥤ C)
 Isomorphism (in {lean}`Type (max u₁ u₂ v₁ v₂)`) of constructive and classical definitions
 of adjunctions.
 -/
+@[expose]
 public protected def iso :
     ConstructiveAdjunction.{v₁, v₂, u₁, u₂} F G ≅
     CategoryTheory.Adjunction.{v₁, v₂, u₁, u₂} F G where

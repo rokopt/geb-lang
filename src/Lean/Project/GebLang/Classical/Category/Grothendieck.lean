@@ -35,6 +35,7 @@ variable
 Isomorphism (in {lean}`Type (max u u₂)`) of constructive and classical definitions
 of objects of Grothendieck constructions.
 -/
+@[expose]
 public def objIso :
     ConstructiveGrothendieck.Obj.{u, v, u₂, v₂} F ≅
     CategoryTheory.Grothendieck.{u, v, u₂, v₂} F where
@@ -47,6 +48,7 @@ of morphisms of Grothendieck constructions, with objects transferred along
 {lean}`(objIso F).hom` (i.e. with the objects of the constructive
 type).
 -/
+@[expose]
 public def homIsoConstructiveObj
     (X Y : ConstructiveGrothendieck.Obj.{u, v, u₂, v₂} F) :
     ConstructiveGrothendieck.Hom.{u, v, u₂, v₂} F X Y ≅
@@ -61,6 +63,7 @@ of morphisms of Grothendieck constructions, with objects transferred along
 {lean}`(objIso F).inv` (i.e. with the objects of the classical
 type).
 -/
+@[expose]
 public def homIsoClassicalObj
     (X Y : CategoryTheory.Grothendieck.{u, v, u₂, v₂} F) :
     ConstructiveGrothendieck.Hom.{u, v, u₂, v₂} F
