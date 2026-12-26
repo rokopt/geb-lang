@@ -21,41 +21,42 @@ namespace GebLang.Category
 open scoped CategoryTheory
 open CategoryTheory (Category Cat Functor.id LargeCategory)
 
-universe u v u₁ u₂ u₃ v₁ v₂ v₃
-
 namespace ConstructiveFunctor
+
+universe u₁ u₂ u₃ v₁ v₂ v₃ u₄ v₄
+
+variable {C : Type u₁} {D : Type u₂} {E : Type u₃} {F : Type u₄}
+variable [Category.{v₁, u₁} C] [Category.{v₂, u₂} D] [Category.{v₃, u₃} E] [Category.{v₄, u₄} F]
 
 /-- Functor composition without {name}`Classical.choice`. -/
 @[expose]
-public protected def comp {C : Type u₁} {D : Type u₂} {E : Type u₃}
-    [Category.{v₁, u₁} C] [Category.{v₂, u₂} D] [Category.{v₃, u₃} E]
-    (F : C ⥤ D) (G : D ⥤ E) : C ⥤ E where
+public protected def comp (F : C ⥤ D) (G : D ⥤ E) : C ⥤ E where
   obj A := G.obj (F.obj A)
   map m := G.map (F.map m)
   map_id _ := by simp
   map_comp _ _ := by simp
 
 /-- Left-identity law of functor composition, without {name}`Classical.choice`. -/
-public protected theorem id_comp {X : Cat.{v, u}} {Y : Cat.{v₁, u₁}} (f : X ⥤ Y) :
-    ConstructiveFunctor.comp (Functor.id X) f = f :=
+public protected theorem id_comp (F : C ⥤ D) :
+    ConstructiveFunctor.comp (Functor.id C) F = F :=
   rfl
 
 /-- Right-identity law of functor composition, without {name}`Classical.choice`. -/
-public protected theorem comp_id {X : Cat.{v, u}} {Y : Cat.{v₁, u₁}} (f : X ⥤ Y) :
-    ConstructiveFunctor.comp f (Functor.id Y) = f :=
+public protected theorem comp_id (F : C ⥤ D) :
+    ConstructiveFunctor.comp F (Functor.id D) = F :=
   rfl
 
 /-- Associativity law of functor composition, without {name}`Classical.choice`. -/
-public protected theorem assoc
-    {W : Cat.{v, u}} {X : Cat.{v₁, u₁}} {Y : Cat.{v₂, u₂}} {Z : Cat.{v₃, u₃}}
-    (f : ↑W ⥤ ↑X) (g : ↑X ⥤ ↑Y) (h : ↑Y ⥤ ↑Z) :
-    ConstructiveFunctor.comp (ConstructiveFunctor.comp f g) h =
-    ConstructiveFunctor.comp f (ConstructiveFunctor.comp g h) :=
+public protected theorem assoc (G : C ⥤ D) (H : D ⥤ E) (J : E ⥤ F) :
+    ConstructiveFunctor.comp (ConstructiveFunctor.comp G H) J =
+    ConstructiveFunctor.comp G (ConstructiveFunctor.comp H J) :=
   rfl
 
 end ConstructiveFunctor
 
 namespace ConstructiveCat
+
+universe u v
 
 /--
 Abbreviation for mathlib's type of morphisms in the category of
