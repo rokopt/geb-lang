@@ -24,9 +24,8 @@ namespace AdjunctionIso
 
 universe v₁ v₂ u₁ u₂
 
-variable {C : Type u₁} {D : Type u₂}
-variable [CategoryTheory.Category.{v₁, u₁} C]
-variable [CategoryTheory.Category.{v₂, u₂} D]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁, u₁} C]
+variable {D : Type u₂} [CategoryTheory.Category.{v₂, u₂} D]
 variable (F : C ⥤ D) (G : D ⥤ C)
 
 /--

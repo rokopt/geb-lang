@@ -23,8 +23,7 @@ open CategoryTheory (Category NatTrans)
 
 universe v₁ v₂ u₁ u₂
 
-variable {C : Type u₁} {D : Type u₂}
-variable [CCat : Category.{v₁, u₁} C] [DCat : Category.{v₂, u₂} D]
+variable {C : Type u₁} [CCat : Category.{v₁, u₁} C] {D : Type u₂} [DCat : Category.{v₂, u₂} D]
 
 /--
 Abbreviation for mathlib's type of natural transformations between
@@ -57,7 +56,7 @@ public protected theorem comp_id {F G : C ⥤ D} (α : Hom F G) :
   simp
 
 /-- Associativity law in the functor category, without {name}`Classical.choice`. -/
-public protected theorem assoc {F G H J : C ⥤ D} (α : Hom F G) (β : Hom G H) (γ : Hom H J) :
+public protected theorem assoc {F G H I : C ⥤ D} (α : Hom F G) (β : Hom G H) (γ : Hom H I) :
     ConstructiveFunctorCat.comp (ConstructiveFunctorCat.comp α β) γ =
     ConstructiveFunctorCat.comp α (ConstructiveFunctorCat.comp β γ) := by
   unfold ConstructiveFunctorCat.comp

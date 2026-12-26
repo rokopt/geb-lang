@@ -24,15 +24,14 @@ namespace ConstructiveFunctorCat
 
 universe v₁ v₂ u₁ u₂
 
-variable {C : Type u₁} {D : Type u₂}
-variable [CCat : Category.{v₁, u₁} C] [DCat : Category.{v₂, u₂} D]
+variable {C : Type u₁} [CCat : Category.{v₁, u₁} C] {D : Type u₂} [DCat : Category.{v₂, u₂} D]
 
 /--
 Definitional equality of constructive and classical category instantiations
 for functor categories.
 -/
 public theorem category_eq_functorCategory :
-    @ConstructiveFunctorCat.category.{v₁, v₂, u₁, u₂} C D CCat DCat =
+    @ConstructiveFunctorCat.category.{v₁, v₂, u₁, u₂} C CCat D DCat =
     @CategoryTheory.Functor.category.{v₁, v₂, u₁, u₂} C CCat D DCat :=
   rfl
 

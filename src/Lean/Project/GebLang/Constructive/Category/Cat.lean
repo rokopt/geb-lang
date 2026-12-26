@@ -25,8 +25,10 @@ namespace ConstructiveFunctor
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-variable {C : Type u₁} {D : Type u₂} {E : Type u₃} {F : Type u₄}
-variable [Category.{v₁, u₁} C] [Category.{v₂, u₂} D] [Category.{v₃, u₃} E] [Category.{v₄, u₄} F]
+variable {C : Type u₁} [Category.{v₁, u₁} C]
+variable {D : Type u₂} [Category.{v₂, u₂} D]
+variable {E : Type u₃} [Category.{v₃, u₃} E]
+variable {E' : Type u₄} [Category.{v₄, u₄} E']
 
 /-- Functor composition without {name}`Classical.choice`. -/
 @[expose]
@@ -47,9 +49,9 @@ public protected theorem comp_id (F : C ⥤ D) :
   rfl
 
 /-- Associativity law of functor composition, without {name}`Classical.choice`. -/
-public protected theorem assoc (G : C ⥤ D) (H : D ⥤ E) (J : E ⥤ F) :
-    ConstructiveFunctor.comp (ConstructiveFunctor.comp G H) J =
-    ConstructiveFunctor.comp G (ConstructiveFunctor.comp H J) :=
+public protected theorem assoc (F : C ⥤ D) (G : D ⥤ E) (H : E ⥤ E') :
+    ConstructiveFunctor.comp (ConstructiveFunctor.comp F G) H =
+    ConstructiveFunctor.comp F (ConstructiveFunctor.comp G H) :=
   rfl
 
 end ConstructiveFunctor
