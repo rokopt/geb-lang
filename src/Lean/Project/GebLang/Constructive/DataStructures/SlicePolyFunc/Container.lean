@@ -64,7 +64,7 @@ use the container community's "shape" and the Topos Institute's "direction".
 -/
 
 /-!
-## Finitary slice polynomial functors as containers of diagrams
+## Finitary slice polynomial functors as containers (diagram formulation)
 -/
 
 namespace HomSPF
@@ -218,7 +218,7 @@ public protected def Fix.out {W : Skeleton} {C : Cont W W} :
 end HomSPF
 
 /-!
-## Finitary slice polynomial functors as containers of type families
+## Finitary slice polynomial functors as containers (type-family formulation)
 -/
 
 namespace FamSPF
