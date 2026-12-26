@@ -23,7 +23,7 @@ open CategoryTheory (Category Cat Functor.id LargeCategory)
 
 namespace ConstructiveFunctor
 
-universe u₁ u₂ u₃ v₁ v₂ v₃ u₄ v₄
+universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 variable {C : Type u₁} {D : Type u₂} {E : Type u₃} {F : Type u₄}
 variable [Category.{v₁, u₁} C] [Category.{v₂, u₂} D] [Category.{v₃, u₃} E] [Category.{v₄, u₄} F]
@@ -56,13 +56,13 @@ end ConstructiveFunctor
 
 namespace ConstructiveCat
 
-universe u v
+universe v u
 
 /--
 Abbreviation for mathlib's type of morphisms in the category of
 categories, which we reuse.
 -/
-public abbrev Hom : Cat.{v, u} → Cat.{v, u} → Type (max u v) := Cat.Hom.{v, u}
+public abbrev Hom : Cat.{v, u} → Cat.{v, u} → Type (max v u) := Cat.Hom.{v, u}
 
 /-- Identity in the category of categories, without {name}`Classical.choice`. -/
 @[expose]

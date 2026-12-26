@@ -18,14 +18,14 @@ on {name}`Classical.choice`).
 
 namespace GebLang.Category.ConstructiveCat
 
-universe u v
+universe v u
 
 /--
 Definitional equality of constructive and classical category instantiations
 for the category of categories.
 -/
 public theorem category_eq_catCategory :
-    ConstructiveCat.category.{u, v} = CategoryTheory.Cat.category.{v, u} :=
+    ConstructiveCat.category.{v, u} = CategoryTheory.Cat.category.{v, u} :=
   rfl
 
 end GebLang.Category.ConstructiveCat

@@ -19,7 +19,7 @@ namespace GebLang.Category
 
 open scoped CategoryTheory
 
-universe u₁ u₂ v₁ v₂
+universe v₁ v₂ u₁ u₂
 
 variable {C : Type u₁} {D : Type u₂}
 variable [CategoryTheory.Category.{v₁, u₁} C]

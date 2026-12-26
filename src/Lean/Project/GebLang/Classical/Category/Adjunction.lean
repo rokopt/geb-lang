@@ -22,7 +22,7 @@ open scoped CategoryTheory
 
 namespace AdjunctionIso
 
-universe u₁ v₁ u₂ v₂
+universe v₁ v₂ u₁ u₂
 
 variable {C : Type u₁} {D : Type u₂}
 variable [CategoryTheory.Category.{v₁, u₁} C]
@@ -34,7 +34,7 @@ Isomorphism (in {lean}`Type`) of constructive and classical definitions
 of adjunctions.
 -/
 public protected def iso :
-    ConstructiveAdjunction.{u₁, u₂, v₁, v₂} F G ≅
+    ConstructiveAdjunction.{v₁, v₂, u₁, u₂} F G ≅
     CategoryTheory.Adjunction.{v₁, v₂, u₁, u₂} F G where
   hom :=
     ↾(fun A ↦ ⟨A.unit, A.counit, A.left_triangle_components, A.right_triangle_components⟩)
