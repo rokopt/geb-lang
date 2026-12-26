@@ -106,7 +106,7 @@ public def curryPF {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
 /-- Uncurry {lean}`(pf f g h).obj`. -/
 @[expose]
 public def uncurryPF {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
-    (A : FamSl.Obj W) : FamSl.Hom (X := Z) (PFCurried f g h A) ((pf f g h).obj A) :=
+    (A : FamSl.Obj W) : FamSl.Hom (PFCurried f g h A) ((pf f g h).obj A) :=
   fun _ cel ↦ ⟨⟨cel.s, cel.s_prop⟩, cel.m⟩
 
 /-- {lean}`(pf f g h).obj` and {name}`PFCurried` are isomorphic. -/
@@ -130,7 +130,7 @@ open GebLang.Category (ConstructiveFunctorCat.category FamSl.El FamSl.elProj
 /-- The base-change functor across slices of {lean}`Type` induced by a type family. -/
 @[expose]
 public def bc {X : Type u} (Y : FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj (FamSl.El Y) :=
-  HomAdj.bc (FamSl.elProj (X := X) (Y := Y))
+  HomAdj.bc FamSl.elProj
 
 /-- The dependent-sum functor across slices of {lean}`Type` induced by a type family. -/
 @[expose]
@@ -190,7 +190,7 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ Fam
 @[expose]
 public def raIsoDPCompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
     @CategoryTheory.Iso (FamSl.Obj X ⥤ FamSl.Obj Z) ConstructiveFunctorCat.category
-      (ra (X := X) (Z := Z) E) (dpCompBC (X := X) (Z := Z) E) where
+      (ra E) (dpCompBC E) where
   hom.app A z rael xd := rael xd.1 xd.2
   hom.naturality A B g := rfl
   inv.app A z dpbcel x d := dpbcel ⟨x, d⟩

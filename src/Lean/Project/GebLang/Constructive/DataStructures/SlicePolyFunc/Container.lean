@@ -119,19 +119,12 @@ public def ObjExplicit {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z
 public theorem obj_eq_objExplicit {W Z : Skeleton} (C : Cont W Z)
     (A : SkelType.SlObj W) (z : SkelType.Obj Z) :
     Obj C A z = ObjExplicit C A z :=
-  HomAdj.pf_obj_eq_pfExplicit
-    (W := SkelType.Obj W) (X := SkelType.Obj C.dir)
-    (Y := SkelType.Obj C.shape) (Z := SkelType.Obj Z)
-    (SkelType.map C.bc) (SkelType.map C.dp) (SkelType.map C.ds)
-    A z
+  HomAdj.pf_obj_eq_pfExplicit (SkelType.map C.bc) (SkelType.map C.dp) (SkelType.map C.ds) A z
 
 /-- Curried form of {name}`Obj`. -/
 @[expose]
 public def ObjCurried {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.SlObj Z :=
-  HomAdj.PFCurried
-    (W := SkelType.Obj W) (X := SkelType.Obj C.dir)
-    (Y := SkelType.Obj C.shape) (Z := SkelType.Obj Z)
-    (SkelType.map C.bc) (SkelType.map C.dp) (SkelType.map C.ds)
+  HomAdj.PFCurried (SkelType.map C.bc) (SkelType.map C.dp) (SkelType.map C.ds)
 
 /--
 The morphism-map component of the induced polynomial functor across
@@ -211,7 +204,7 @@ The morphism component of the initial algebra of the functor induced
 by a {name}`Cont`.
 -/
 public protected def Fix.in {W : Skeleton.{0}} {C : Cont W W} :
-    FamSl.Hom (X := SkelType.Obj W) (Obj C (Fix W C)) (Fix W C) :=
+    FamSl.Hom (Obj C (Fix W C)) (Fix W C) :=
   FamSl.comp (map C fixInternal) (FamSl.comp FixPriv.in fixMk)
 
 /--
@@ -219,7 +212,7 @@ The inverse of the morphism component of the initial algebra of the functor indu
 by a {name}`Cont`.
 -/
 public protected def Fix.out {W : Skeleton.{0}} {C : Cont W W} :
-    FamSl.Hom (X := SkelType.Obj W) (Fix W C) (Obj C (Fix W C)) :=
+    FamSl.Hom (Fix W C) (Obj C (Fix W C)) :=
   FamSl.comp fixInternal (FamSl.comp FixPriv.out (map C fixMk))
 
 end HomSPF
@@ -272,10 +265,7 @@ public def ObjExplicit {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z
 public theorem obj_eq_objExplicit {W Z : Skeleton} (C : Cont W Z)
     (A : SkelType.SlObj W) (z : SkelType.Obj Z) :
     Obj C A z = ObjExplicit C A z :=
-  FamAdj.pf_obj_eq_pfExplicit
-    (W := SkelType.Obj W) (Z := SkelType.Obj Z)
-    (SkelType.Obj ∘ C.shape) (fun s ↦ SkelType.Obj ∘ C.dir s.1 s.2)
-    A z
+  FamAdj.pf_obj_eq_pfExplicit (SkelType.Obj ∘ C.shape) (fun s ↦ SkelType.Obj ∘ C.dir s.1 s.2) A z
 
 /--
 The morphism-map component of the induced polynomial functor across
@@ -351,7 +341,7 @@ The morphism component of the initial algebra of the functor induced
 by a {name}`Cont`.
 -/
 public protected def Fix.in {W : Skeleton.{0}} {C : Cont W W} :
-    FamSl.Hom (X := SkelType.Obj W) (Obj C (Fix W C)) (Fix W C) :=
+    FamSl.Hom (Obj C (Fix W C)) (Fix W C) :=
   FamSl.comp (map C fixInternal) (FamSl.comp FixPriv.in fixMk)
 
 /--
@@ -359,7 +349,7 @@ The inverse of the morphism component of the initial algebra of the functor indu
 by a {name}`Cont`.
 -/
 public protected def Fix.out {W : Skeleton.{0}} {C : Cont W W} :
-    FamSl.Hom (X := SkelType.Obj W) (Fix W C) (Obj C (Fix W C)) :=
+    FamSl.Hom (Fix W C) (Obj C (Fix W C)) :=
   FamSl.comp fixInternal (FamSl.comp FixPriv.out (map C fixMk))
 
 end FamSPF
