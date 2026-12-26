@@ -110,7 +110,8 @@ public def elProj {X : Type u} {Y : Obj X} : El Y ⟶ X := ↾fst
 /--
 Interpret a parameterized {name}`Obj` as an {name}`Obj` of a
 dependent-sum type parameterized by the first (outside the {name}`Obj`) parameter
-(by summing over the inner parameter).
+(by summing over the inner parameter) -- so it is a slice over the outer
+parameter, whose fibers are sums over the inner parameter.
 -/
 @[expose]
 public def ElSlOut {X Z : Type u} (E : Z → Obj X) : Obj Z :=
@@ -119,7 +120,8 @@ public def ElSlOut {X Z : Type u} (E : Z → Obj X) : Obj Z :=
 /--
 Interpret a parameterized {name}`Obj` as an {name}`Obj` of a
 dependent-sum type parameterized by the second (inside the {name}`Obj`) parameter
-(by summing over the outer parameter).
+(by summing over the outer parameter) -- so it is a slice over the inner
+parameter, whose fibers are sums over the outer parameter.
 -/
 @[expose]
 public def ElSlIn {X Z : Type u} : (Z → Obj X) → Obj X :=
