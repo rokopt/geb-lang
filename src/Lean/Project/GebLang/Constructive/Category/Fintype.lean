@@ -5,47 +5,53 @@ Authors: Terence Rokop
 -/
 module
 
-public import Mathlib.CategoryTheory.FintypeCat
 public import GebLang.Constructive.Category.TypeFam
+public import Mathlib.CategoryTheory.FintypeCat
 
-/-! # Categories internal to {lit}`FinSet` (finite categories) -/
+/-!
+# Categories internal to {name}`FintypeCat` (finite categories)
+-/
 
-open CategoryTheory
+/-!
+## Inclusion of {lean}`FintypeCat.Skeleton.{0}` into {lean}`Type 0`
+-/
 
-/-! ## Inclusion of {lean}`FintypeCat.Skeleton.{0}` into {lean}`Type 0` -/
+namespace GebLang.Category
+
+open scoped CategoryTheory
 
 namespace SkelType
 
-open FintypeCat
+open CategoryTheory (LargeCategory)
+open FintypeCat (Skeleton)
 
-/-- {lean}`Fin` type of the cardinality of a {lean}`FintypeCat.Skeleton` object.
+/--
+{name}`Fin` type of the cardinality of a {name}`FintypeCat.Skeleton` object.
 This is the object-map component of an inclusion of {lean}`FintypeCat.Skeleton.{0}`
-into {lean}`Type 0`. -/
+into {lean}`Type 0`.
+-/
 @[expose]
-public def obj (S : Skeleton.{0}) : Type 0 := Fin S.len
+public protected def Obj (S : Skeleton.{0}) : Type 0 := Fin S.len
 
-/-- Morphism-map component which makes {lean}`obj` into a functor. -/
+/-- Morphism-map component which makes {name}`SkelType.Obj` into a functor. -/
 @[expose]
-public def map {S S' : Skeleton.{0}} (f : S ⟶ S') : obj S ⟶ obj S' :=
-  ↾ (ULift.down ∘ f ∘ ULift.up)
+public protected def map {S S' : Skeleton} (f : S ⟶ S') : SkelType.Obj S ⟶ SkelType.Obj S' :=
+  ↾(ULift.down ∘ f ∘ ULift.up)
 
-/-- Identity law for {lit}`SkelType` inclusion. -/
-public theorem map_id (S : Skeleton.{0}) : map (S := S) (S' := S) (𝟙 S) = 𝟙 (obj S) :=
-  Eq.refl (↾(ULift.down ∘ 𝟙 S ∘ ULift.up))
-
-/-- Composition law for {lit}`SkelType` inclusion. -/
-public theorem map_comp {S T U : Skeleton.{0}} (f : S ⟶ T) (g : T ⟶ U) :
-  map (f ≫ g) = map f ≫ map g :=
-    Eq.refl (map (f ≫ g))
-
-/-- Inclusion of {lean}`FintypeCat.Skeleton` into {lean}`Type 0`. -/
+/-- Inclusion of {name}`FintypeCat.Skeleton` into {lean}`Type 0`. -/
 @[expose]
-public def incl : Skeleton.{0} ⥤ Type 0 where
-  obj := obj
-  map := map
+public def incl : Skeleton ⥤ Type 0 where
+  obj := SkelType.Obj
+  map := SkelType.map
 
-/-- Object of a slice of {lean}`Type` over a {lean}`Fin` type. -/
+/-- Object of a slice of {lean}`Type 0` over a {name}`Fin` type. -/
 @[expose]
-public def Obj (X : Skeleton) : Type 1 := FamSl.Obj (SkelType.obj X)
+public def SlObj (S : Skeleton) : Type 1 := FamSl.Obj (SkelType.Obj S)
+
+/-- Category instance for {name}`SlObj`. -/
+public instance instSlObjCat (S : Skeleton) : LargeCategory.{0} (SlObj S) :=
+  FamSl.instCat (SkelType.Obj S)
 
 end SkelType
+
+end GebLang.Category

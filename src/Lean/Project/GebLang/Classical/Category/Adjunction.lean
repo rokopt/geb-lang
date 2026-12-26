@@ -8,31 +8,39 @@ module
 public import GebLang.Constructive.Category.Adjunction
 public import Mathlib.CategoryTheory.Adjunction.Basic
 
-/-! # Isomorphism of {lit}`CategoryTheory.Adjunction` definitions
+/-!
+# Isomorphism of {name}`CategoryTheory.Adjunction` definitions
 
-We show that our constructive definition of {lit}`CategoryTheory.Adjunction`
+We show that our constructive definition of {name}`CategoryTheory.Adjunction`
 is isomorphic to mathlib's version (which depends unnecessarily
-on {lean}`Classical.choice`).
+on {name}`Classical.choice`).
 -/
 
-namespace Adjunction
+namespace GebLang.Category
 
-open CategoryTheory
+open scoped CategoryTheory
 
-variable {C : Type u₁} {D : Type u₂}
-variable {CCat : CategoryTheory.Category.{v₁, u₁} C}
-variable {DCat : CategoryTheory.Category.{v₂, u₂} D}
+namespace AdjunctionIso
+
+universe v₁ v₂ u₁ u₂
+
+variable {C : Type u₁} [CategoryTheory.Category.{v₁, u₁} C]
+variable {D : Type u₂} [CategoryTheory.Category.{v₂, u₂} D]
 variable (F : C ⥤ D) (G : D ⥤ C)
 
-/-- Isomorphism of constructive and classical definitions
+/--
+Isomorphism (in {lean}`Type (max u₁ u₂ v₁ v₂)`) of constructive and classical definitions
 of adjunctions.
 -/
-public def adjIso :
-  ConstructiveAdj.ConstructiveAdjunction.{u₁, u₂, v₁, v₂} F G ≃
-  CategoryTheory.Adjunction.{v₁, v₂, u₁, u₂} F G :=
-    {
-      toFun A := ⟨ A.unit , A.counit , A.left_triangle_components, A.right_triangle_components ⟩
-      invFun A := ⟨ A.unit , A.counit , A.left_triangle_components, A.right_triangle_components ⟩
-    }
+@[expose]
+public protected def iso :
+    ConstructiveAdjunction.{v₁, v₂, u₁, u₂} F G ≅
+    CategoryTheory.Adjunction.{v₁, v₂, u₁, u₂} F G where
+  hom :=
+    ↾(fun A ↦ ⟨A.unit, A.counit, A.left_triangle_components, A.right_triangle_components⟩)
+  inv :=
+    ↾(fun A ↦ ⟨A.unit, A.counit, A.left_triangle_components, A.right_triangle_components⟩)
 
-end Adjunction
+end AdjunctionIso
+
+end GebLang.Category

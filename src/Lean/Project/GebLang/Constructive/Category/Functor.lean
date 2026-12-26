@@ -5,75 +5,71 @@ Authors: Terence Rokop
 -/
 module
 
-import Mathlib.Tactic.Finiteness.Attr
 public import Mathlib.CategoryTheory.NatTrans
 
-/-! # Constructive {lean}`CategoryTheory.Category` instance for {lean}`CategoryTheory.Functor`
+/-!
+# Constructive {name}`CategoryTheory.Category` instantiation for {name}`CategoryTheory.Functor`
 
 Since mathlib's {lit}`CategoryTheory.Functor.category` instance of
-{lean}`CategoryTheory.Category` for functor categories (with natural
-transformations as morphisms) depends (unnecessarily) on {lean}`Classical.choice`,
+{name}`CategoryTheory.Category` for functor categories (with natural
+transformations as morphisms) depends (unnecessarily) on {name}`Classical.choice`,
 we implement a definitionally-equal constructive version.
 -/
 
-open CategoryTheory
+namespace GebLang.Category.ConstructiveFunctorCat
 
-universe u₁ u₂ v₁ v₂
+open scoped CategoryTheory
+open CategoryTheory (Category NatTrans)
 
-namespace ConstructiveFunctorCat
+universe v₁ v₂ u₁ u₂
 
-variable {C : Type u₁} {D : Type u₂}
-variable {CCat : Category.{v₁, u₁} C} {DCat : Category.{v₂, u₂} D}
+variable {C : Type u₁} [CCat : Category.{v₁, u₁} C] {D : Type u₂} [DCat : Category.{v₂, u₂} D]
 
-/-- Abbreviation for mathlib's type of natural transformations between
-functors from {lean}`CCat` to {lean}`DCat`.
+/--
+Abbreviation for mathlib's type of natural transformations between
+functors from {name}`C` to {name}`D`.
 -/
-public abbrev Hom := @NatTrans C CCat D DCat
+public abbrev Hom : C ⥤ D → C ⥤ D → Type (max u₁ v₂) := @NatTrans C CCat D DCat
 
-/-- Identity in the functor category, without {lean}`Classical.choice`. -/
+/-- Identity in the functor category, without {name}`Classical.choice`. -/
 @[expose]
-public def id (F : C ⥤ D) : Hom F F :=
-  {
-    app := fun X ↦ 𝟙 (F.obj X)
-    naturality := fun X Y f ↦ by simp only [Category.id_comp, Category.comp_id]
-  }
+public protected def id (F : C ⥤ D) : Hom F F where
+  app X := 𝟙 (F.obj X)
+  naturality X Y f := by simp
 
-/-- Composition in the functor category, without {lean}`Classical.choice`. -/
+/-- Composition in the functor category, without {name}`Classical.choice`. -/
 @[expose]
-public def comp {F G H : C ⥤ D} (α : Hom F G) (β : Hom G H) : (Hom F H) :=
-  {
-    app := fun X ↦ α.app X ≫ β.app X
-    naturality := fun X Y f ↦ by simp
-  }
+public protected def comp {F G H : C ⥤ D} (α : Hom F G) (β : Hom G H) : Hom F H where
+  app X := α.app X ≫ β.app X
+  naturality X Y f := by simp
 
-/-- Operations in the functor category, without {lean}`Classical.choice`. -/
-public instance categoryStruct : CategoryStruct.{max u₁ v₂} (C ⥤ D) :=
-  {
-    Hom := Hom
-    id := id
-    comp := comp
-  }
+/-- Left-identity law in the functor category, without {name}`Classical.choice`. -/
+public protected theorem id_comp {F G : C ⥤ D} (α : Hom F G) :
+    ConstructiveFunctorCat.comp (ConstructiveFunctorCat.id F) α = α := by
+  unfold ConstructiveFunctorCat.comp ConstructiveFunctorCat.id
+  simp
 
-/-- Right-identity law in the functor category, without {lean}`Classical.choice`. -/
-public theorem id_comp {F G : C ⥤ D} (α : Hom F G) : comp (id F) α = α :=
-  by unfold comp id; simp
+/-- Right-identity law in the functor category, without {name}`Classical.choice`. -/
+public protected theorem comp_id {F G : C ⥤ D} (α : Hom F G) :
+    ConstructiveFunctorCat.comp α (ConstructiveFunctorCat.id G) = α := by
+  unfold ConstructiveFunctorCat.comp ConstructiveFunctorCat.id
+  simp
 
-/-- Left-identity law in the functor category, without {lean}`Classical.choice`. -/
-public theorem comp_id {F G : C ⥤ D} (α : Hom F G) : comp α (id G) = α :=
-  by unfold comp id; simp
+/-- Associativity law in the functor category, without {name}`Classical.choice`. -/
+public protected theorem assoc {F G H I : C ⥤ D} (α : Hom F G) (β : Hom G H) (γ : Hom H I) :
+    ConstructiveFunctorCat.comp (ConstructiveFunctorCat.comp α β) γ =
+    ConstructiveFunctorCat.comp α (ConstructiveFunctorCat.comp β γ) := by
+  unfold ConstructiveFunctorCat.comp
+  simp
 
-/-- Associativity law in the functor category, without {lean}`Classical.choice`. -/
-public theorem assoc {F G H J : C ⥤ D} (α : Hom F G) (β : Hom G H) (γ : Hom H J) :
-  comp (comp α β) γ = comp α (comp β γ) :=
-    by unfold comp; simp
+/-- Constructive {name}`Category` instantiation for functor categories. -/
+@[expose, instance_reducible]
+public protected def category : Category.{max u₁ v₂} (C ⥤ D) where
+  Hom := Hom
+  id := ConstructiveFunctorCat.id
+  comp := ConstructiveFunctorCat.comp
+  id_comp := ConstructiveFunctorCat.id_comp
+  comp_id := ConstructiveFunctorCat.comp_id
+  assoc := ConstructiveFunctorCat.assoc
 
-/-- Constructive {lean}`Category` instance for functor categories. -/
-public instance constructiveCategory : Category.{max u₁ v₂} (C ⥤ D) where
-  Hom := NatTrans
-  id := id
-  comp := comp
-  id_comp := id_comp
-  comp_id := comp_id
-  assoc := assoc
-
-end ConstructiveFunctorCat
+end GebLang.Category.ConstructiveFunctorCat

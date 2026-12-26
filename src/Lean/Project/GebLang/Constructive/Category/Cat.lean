@@ -7,87 +7,87 @@ module
 
 public import Mathlib.CategoryTheory.Category.Cat
 
-/-! # Constructive {lean}`CategoryTheory.Category` instance for {lean}`CategoryTheory.Cat`
+/-!
+# Constructive {name}`CategoryTheory.Category` instantiation for {name}`CategoryTheory.Cat`
 
-Since mathlib's {lean}`CategoryTheory.Cat.category` instance of {lean}`CategoryTheory.Category` for
-{lean}`CategoryTheory.Cat` -- exhibiting the category of categories as a category --
-depends (unnecessarily) on {lean}`Classical.choice`, we implement a
+Since mathlib's {name}`CategoryTheory.Cat.category` instance of {name}`CategoryTheory.Category` for
+{name}`CategoryTheory.Cat` -- exhibiting the category of categories as a category --
+depends (unnecessarily) on {name}`Classical.choice`, we implement a
 definitionally-equal constructive version.
 -/
 
-open CategoryTheory
+namespace GebLang.Category
 
-universe u v
+open scoped CategoryTheory
+open CategoryTheory (Category Cat Functor.id LargeCategory)
+
+namespace ConstructiveFunctor
+
+universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
+
+variable {C : Type u₁} [Category.{v₁, u₁} C]
+variable {D : Type u₂} [Category.{v₂, u₂} D]
+variable {E : Type u₃} [Category.{v₃, u₃} E]
+variable {E' : Type u₄} [Category.{v₄, u₄} E']
+
+/-- Functor composition without {name}`Classical.choice`. -/
+@[expose]
+public protected def comp (F : C ⥤ D) (G : D ⥤ E) : C ⥤ E where
+  obj A := G.obj (F.obj A)
+  map m := G.map (F.map m)
+  map_id _ := by simp
+  map_comp _ _ := by simp
+
+/-- Left-identity law of functor composition, without {name}`Classical.choice`. -/
+public protected theorem id_comp (F : C ⥤ D) :
+    ConstructiveFunctor.comp (Functor.id C) F = F :=
+  rfl
+
+/-- Right-identity law of functor composition, without {name}`Classical.choice`. -/
+public protected theorem comp_id (F : C ⥤ D) :
+    ConstructiveFunctor.comp F (Functor.id D) = F :=
+  rfl
+
+/-- Associativity law of functor composition, without {name}`Classical.choice`. -/
+public protected theorem assoc (F : C ⥤ D) (G : D ⥤ E) (H : E ⥤ E') :
+    ConstructiveFunctor.comp (ConstructiveFunctor.comp F G) H =
+    ConstructiveFunctor.comp F (ConstructiveFunctor.comp G H) :=
+  rfl
+
+end ConstructiveFunctor
 
 namespace ConstructiveCat
 
-/-- Functor composition without {lean}`Classical.choice`. -/
+universe v u
+
+/--
+Abbreviation for mathlib's type of morphisms in the category of
+categories, which we reuse.
+-/
+public abbrev Hom : Cat.{v, u} → Cat.{v, u} → Type (max v u) := Cat.Hom.{v, u}
+
+/-- Identity in the category of categories, without {name}`Classical.choice`. -/
 @[expose]
-public def fcomp.{v₁, v₂, v₃, u₁, u₂, u₃} {C : Type u₁} {D : Type u₂} {E : Type u₃}
-  [CCat : Category.{v₁, u₁} C] [DCat : Category.{v₂, u₂} D] [ECat : Category.{v₃, u₃} E]
-  (F : C ⥤ D) (G : D ⥤ E) : C ⥤ E :=
-    {
-      obj A := G.obj (F.obj A)
-      map m := G.map (F.map m)
-      map_id := fun C ↦ by simp
-      map_comp := fun f g ↦ by simp
-    }
+public protected def id (X : Cat.{v, u}) : Hom X X := { toFunctor := Functor.id X }
 
-/-- Abbreviation for mathlib's type of morphisms in the category of
-categories, which we reuse. -/
-public abbrev Hom := CategoryTheory.Cat.Hom
-
-/-- Identity in the category of categories, without {lean}`Classical.choice`. -/
+/-- Composition in the category of categories, without {name}`Classical.choice`. -/
 @[expose]
-public def id (X : Cat.{v, u}) : Hom X X := { toFunctor := Functor.id X }
+public protected def comp {X Y Z : Cat.{v, u}} (F : Hom X Y) (G : Hom Y Z) : Hom X Z where
+  toFunctor :=
+    ConstructiveFunctor.comp
+      (Cat.Hom.toFunctor F)
+      (Cat.Hom.toFunctor G)
 
-/-- Composition in the category of categories, without {lean}`Classical.choice`. -/
-@[expose]
-public def comp {X Y Z : Cat.{v, u}} (F : Hom X Y) (G : Hom Y Z) : (Hom X Z) :=
-  {toFunctor := fcomp (CategoryTheory.Cat.Hom.toFunctor F) (CategoryTheory.Cat.Hom.toFunctor G) }
-
-/-- Right-identity law in the category of categories, without {lean}`Classical.choice`. -/
-public theorem fid_comp : ∀ {X Y : Cat} (f : X ⥤ Y), fcomp (Functor.id X) f = f :=
-  fun _ ↦ rfl
-
-/-- Left-identity law in the category of categories, without {lean}`Classical.choice`. -/
-public theorem fcomp_id : ∀ {X Y : Cat} (f : X ⥤ Y), fcomp f (Functor.id Y) = f :=
-  fun _ ↦ rfl
-
-/-- Associativity law in the category of categories, without {lean}`Classical.choice`. -/
-public theorem fassoc : ∀ {W X Y Z : Cat} (f : ↑W ⥤ ↑X) (g : ↑X ⥤ ↑Y) (h : ↑Y ⥤ ↑Z),
-  fcomp (fcomp f g) h = fcomp f (fcomp g h) :=
-    fun _ _ _ ↦ rfl
-
-/-- Operations in the category of categories, without {lean}`Classical.choice`. -/
-public instance categoryStruct : CategoryStruct.{max v u} Cat.{v, u} :=
-  {
-    Hom := Hom
-    id := id
-    comp := comp
-  }
-
-/-- Right-identity law in the wrapped category of categories, without {lean}`Classical.choice`. -/
-public theorem id_comp : ∀ {X Y : Cat} (f : Hom X Y), comp (id X) f = f :=
-  fun _ ↦ rfl
-
-/-- Left-identity law in the wrapped category of categories, without {lean}`Classical.choice`. -/
-public theorem comp_id : ∀ {X Y : Cat} (f : Hom X Y), comp f (id Y) = f :=
-  fun _ ↦ rfl
-
-/-- Associativity law in the wrapped category of categories, without {lean}`Classical.choice`. -/
-public theorem assoc {W X Y Z : Cat} (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) :
-  (f ≫ g) ≫ h = f ≫ g ≫ h :=
-    by aesop_cat
-
-/-- {lean}`LargeCategory` instance for the wrapped category of categories,
-without {lean}`Classical.choice`. -/
-public instance constructiveCategory : LargeCategory.{max v u} Cat.{v, u} :=
-  {
-    toCategoryStruct := categoryStruct
-    id_comp := id_comp
-    comp_id := comp_id
-    assoc := assoc
-  }
+/--
+{name}`LargeCategory` instantiation for the category of categories,
+without {name}`Classical.choice`.
+-/
+@[expose, instance_reducible]
+public protected def category : LargeCategory.{max v u} Cat.{v, u} where
+  Hom := Hom
+  id := ConstructiveCat.id
+  comp := ConstructiveCat.comp
 
 end ConstructiveCat
+
+end GebLang.Category

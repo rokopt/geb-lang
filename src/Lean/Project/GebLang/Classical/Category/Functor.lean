@@ -5,30 +5,36 @@ Authors: Terence Rokop
 -/
 module
 
-public import Mathlib.CategoryTheory.Functor.Category
 public import GebLang.Constructive.Category.Functor
+public import Mathlib.CategoryTheory.Functor.Category
 
-/-! # Equality of {lean}`CategoryTheory.Category` instances for functor categories
+/-!
+# Equality of {name}`CategoryTheory.Category` instantiations for functor categories
 
-We show that our constructive instance of {lean}`CategoryTheory.Category` for
-functor categories is definitionally equal to mathlib's version (which depends
-unnecessarily on {lean}`Classical.choice`).
+We show that our constructive instantiation of {name}`CategoryTheory.Category` for
+functor categories is definitionally equal to mathlib's instance (which depends
+unnecessarily on {name}`Classical.choice`).
 -/
 
-universe u₁ u₂ v₁ v₂
+namespace GebLang.Category
 
-namespace FunctorCat
+open CategoryTheory (Category)
 
-open CategoryTheory
+namespace ConstructiveFunctorCat
 
-variable {C : Type u₁} {D : Type u₂}
-variable {CCat : Category.{v₁, u₁} C} {DCat : Category.{v₂, u₂} D}
+universe v₁ v₂ u₁ u₂
 
-/-- Definitional equality of constructive and classical category instances
-for functor categories. -/
-public theorem catEq :
-  @ConstructiveFunctorCat.constructiveCategory.{u₁, u₂, v₁, v₂} C D CCat DCat =
-  @CategoryTheory.Functor.category.{v₁, v₂, u₁, u₂} C CCat D DCat :=
-    Eq.refl (@ConstructiveFunctorCat.constructiveCategory.{u₁, u₂, v₁, v₂} C D CCat DCat)
+variable {C : Type u₁} [CCat : Category.{v₁, u₁} C] {D : Type u₂} [DCat : Category.{v₂, u₂} D]
 
-end FunctorCat
+/--
+Definitional equality of constructive and classical category instantiations
+for functor categories.
+-/
+public theorem category_eq_functorCategory :
+    @ConstructiveFunctorCat.category.{v₁, v₂, u₁, u₂} C CCat D DCat =
+    @CategoryTheory.Functor.category.{v₁, v₂, u₁, u₂} C CCat D DCat :=
+  rfl
+
+end ConstructiveFunctorCat
+
+end GebLang.Category

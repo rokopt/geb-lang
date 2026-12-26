@@ -8,39 +8,43 @@ module
 public import GebLang.Constructive.Category.Cat
 public import GebLang.Constructive.Category.Functor
 
-/-! # Constructive {lit}`CategoryTheory.Adjunction` definitions
+/-!
+# Constructive {lit}`CategoryTheory.Adjunction` definitions
 
 Since mathlib's {lit}`CategoryTheory.Adjunction` depends (unnecessarily) on
-{lean}`Classical.choice`, we implement an isomorphic constructive version.
+{name}`Classical.choice`, we implement an isomorphic constructive version.
 -/
 
-universe u₁ u₂ v₁ v₂
+namespace GebLang.Category
 
-namespace ConstructiveAdj
+open scoped CategoryTheory
 
-open ConstructiveCat
-open CategoryTheory
+universe v₁ v₂ u₁ u₂
 
-variable {C : Type u₁} {D : Type u₂}
-variable {CCat : CategoryTheory.Category.{v₁, u₁} C}
-variable {DCat : CategoryTheory.Category.{v₂, u₂} D}
-variable (F : C ⥤ D) (G : D ⥤ C)
+variable {C : Type u₁} [CategoryTheory.Category.{v₁, u₁} C]
+variable {D : Type u₂} [CategoryTheory.Category.{v₂, u₂} D]
 
-/-- A definition of adjunction which is practically equal to
-mathlib's but uses contructive functor composition rather
-than Lean's composition which depends on {lean}`Classical.choice`. -/
+/--
+A definition of adjunction which is practically equal to
+mathlib's but uses constructive functor composition rather
+than mathlib's composition which depends on {name}`Classical.choice`.
+-/
 public structure ConstructiveAdjunction (F : C ⥤ D) (G : D ⥤ C) where
-  /-- Unit natural transformation -/
-  unit : 𝟭 C ⟶ fcomp F G
-  /-- Counit natural transformation -/
-  counit : fcomp G F ⟶ 𝟭 D
-  /-- Componentwise identity of composition of counit after unit with
-  identity natural transformation. -/
+  /-- Unit natural transformation. -/
+  unit : ConstructiveFunctorCat.Hom (𝟭 C) (ConstructiveFunctor.comp F G)
+  /-- Counit natural transformation. -/
+  counit : ConstructiveFunctorCat.Hom (ConstructiveFunctor.comp G F) (𝟭 D)
+  /--
+  Componentwise identity of composition of counit after unit with
+  identity natural transformation.
+  -/
   left_triangle_components (X : C) :
     F.map (unit.app X) ≫ counit.app (F.obj X) = 𝟙 (F.obj X)
-  /-- Componentwise identity of composition of unit after counit with
-  identity natural transformation. -/
+  /--
+  Componentwise identity of composition of unit after counit with
+  identity natural transformation.
+  -/
   right_triangle_components (Y : D) :
     unit.app (G.obj Y) ≫ G.map (counit.app Y) = 𝟙 (G.obj Y)
 
-end ConstructiveAdj
+end GebLang.Category

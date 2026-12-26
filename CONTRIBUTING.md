@@ -74,7 +74,7 @@ may induce changes to previously-accepted _code_.)
 When writing Lean:
 
 - Whenever not explicitly overridden by Geb style guidelines, adhere to:
-  - [Lean's/mathlib's style guidelines](https://leanprover-community.github.io/contribute/style.html)
+  - [Lean's/mathlib's style guidelines](https://mathlib.org/contribute/style.html)
   - [cslib's style guidelines](https://github.com/leanprover/cslib/blob/main/CODESTYLE.md)
     (We are stricter in some cases; see in particular the remainder of
     these Lean style rules, and the
@@ -107,6 +107,10 @@ When writing Lean:
   `Classical.choice` under `GebLang/Classical`, keeping that code as close
   as possible to being mere wrappers around `GebLang/Constructive` code to
   instantiate the Lean-library concepts.
+- Avoid introducing ambiguous `instance` resolution; use `def` (with
+  `@[instance_reducible]`) wherever `instance` could introduce ambiguity
+  with another `instance` in either library code or our own, and use
+  explicit parameters to specify those declared with `def`.
 
 ## Tools
 

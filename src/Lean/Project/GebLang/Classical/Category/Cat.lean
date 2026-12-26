@@ -7,20 +7,25 @@ module
 
 public import GebLang.Constructive.Category.Cat
 
-/-! # Equality of {lean}`CategoryTheory.Category` instances for {lean}`CategoryTheory.Cat`
+/-!
+# Equality of {name}`CategoryTheory.Category` instantiations for {name}`CategoryTheory.Cat`
 
-We show that our constructive instance of {lean}`CategoryTheory.Category` for
-{lean}`CategoryTheory.Cat` -- exhibiting the category of categories as a category --
-is definitionally equal to mathlib's version (which depends unnecessarily
-on {lean}`Classical.choice`).
+We show that our constructive instantiation of {name}`CategoryTheory.Category` for
+{name}`CategoryTheory.Cat` -- exhibiting the category of categories as a category --
+is definitionally equal to mathlib's instance (which depends unnecessarily
+on {name}`Classical.choice`).
 -/
 
-namespace Cat
+namespace GebLang.Category.ConstructiveCat
 
-/-- Definitional equality of constructive and classical category instances
-for the category of categories. -/
-public theorem catEq :
-  ConstructiveCat.constructiveCategory.{u, v} = CategoryTheory.Cat.category.{v, u} :=
-    Eq.refl ConstructiveCat.constructiveCategory
+universe v u
 
-end Cat
+/--
+Definitional equality of constructive and classical category instantiations
+for the category of categories.
+-/
+public theorem category_eq_catCategory :
+    ConstructiveCat.category.{v, u} = CategoryTheory.Cat.category.{v, u} :=
+  rfl
+
+end GebLang.Category.ConstructiveCat
