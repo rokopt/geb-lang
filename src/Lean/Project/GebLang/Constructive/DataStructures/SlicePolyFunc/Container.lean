@@ -246,9 +246,7 @@ The induced polynomial functor across slices of {lean}`Type 0` over {name}`Fin` 
 -/
 @[expose]
 public def pf {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W ⥤ SkelType.SlObj Z :=
-  FamAdj.pf
-    (W := SkelType.Obj W) (Z := SkelType.Obj Z)
-    (SkelType.Obj ∘ C.shape) (fun s ↦ SkelType.Obj ∘ C.dir s.1 s.2)
+  FamAdj.pf (SkelType.Obj ∘ C.shape) (fun s ↦ SkelType.Obj ∘ C.dir s.1 s.2)
 
 /--
 The object-map component of the induced polynomial functor across
