@@ -10,7 +10,7 @@ public import GebLang.Constructive.Category.Cat
 /-!
 # Type families
 
-Families of {lean}`Type`s indexed by individual {lean}`Type`s, as a category.
+Families of {lean}`Type*`s indexed by individual {lean}`Type*`s, as a category.
 -/
 
 namespace GebLang.Category

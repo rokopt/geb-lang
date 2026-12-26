@@ -18,7 +18,7 @@ For an extensive reference on polynomial functors, see
 -/
 
 /-!
-## Base change and adjoints induced by diagrams in {lean}`Type`
+## Base change and adjoints induced by diagrams in {lean}`Type*`
 -/
 
 namespace GebLang.DataStructures.SlicePolyFunc
