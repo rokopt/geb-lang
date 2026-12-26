@@ -79,7 +79,7 @@ public def pf {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z) :
 @[expose]
 public def PFExplicit {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) (z : Z) : Type u :=
-  Σ s : { s' : Y // h s' = z }, ((d : X) → g d = s → A (f d))
+  Σ s : { s' : Y // h s' = z }, (d : X) → g d = s → A (f d)
 
 /-- Proof that the "explicit form" {name}`PFExplicit` does equal {lean}`(pf f g h).obj`. -/
 public theorem pf_obj_eq_pfExplicit {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)

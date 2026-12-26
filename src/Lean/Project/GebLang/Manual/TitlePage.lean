@@ -3,7 +3,6 @@ Copyright (c) 2026 Terence Rokop. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Terence Rokop
 -/
-
 module
 
 import GebLang.Constructive.DataStructures.SlicePolyFunc.Container
@@ -20,12 +19,12 @@ namespace GebLang.Manual.TitlePage
 open GebLang.DataStructures.SlicePolyFunc (FamSPF.Fix)
 
 /-!
-## 1. Data structures
+## Data structures
 
 Geb's data structures are founded on initial algebras of polynomial functors,
 beginning with {name}`FamSPF.Fix`.
 
-## 2. Index
+## Index
 
 {module}`GebLang.Manual.Index`
 -/

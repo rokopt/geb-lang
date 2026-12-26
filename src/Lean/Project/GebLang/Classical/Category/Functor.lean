@@ -11,7 +11,7 @@ public import Mathlib.CategoryTheory.Functor.Category
 /-!
 # Equality of {name}`CategoryTheory.Category` instantiations for functor categories
 
-We show that our constructive definition of {name}`CategoryTheory.Category` for
+We show that our constructive instantiation of {name}`CategoryTheory.Category` for
 functor categories is definitionally equal to mathlib's instance (which depends
 unnecessarily on {name}`Classical.choice`).
 -/

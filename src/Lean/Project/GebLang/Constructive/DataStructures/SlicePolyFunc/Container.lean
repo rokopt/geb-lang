@@ -64,7 +64,7 @@ use the container community's "shape" and the Topos Institute's "direction".
 -/
 
 /-!
-## Finitary slice polynomial functors as containers
+## Finitary slice polynomial functors as containers of diagrams
 -/
 
 namespace HomSPF
@@ -80,15 +80,15 @@ between the domain ({name}`W`) and codomain ({name}`Z`), and morphisms from dire
 directions to shapes, and shapes to codomain.
 -/
 public structure Cont (W Z : Skeleton) : Type 0 where
-  /-- Number of directions -/
+  /-- Number of directions. -/
   dir : Skeleton
-  /-- Number of shapes -/
+  /-- Number of shapes. -/
   shape : Skeleton
-  /-- Base change: map directions to domain -/
+  /-- Base change: map directions to domain. -/
   bc : dir ⟶ W
-  /-- Dependent product: map directions to shapes -/
+  /-- Dependent product: map directions to shapes. -/
   dp : dir ⟶ shape
-  /-- Dependent sum: map shapes to codomain -/
+  /-- Dependent sum: map shapes to codomain. -/
   ds : shape ⟶ Z
 
 /--
@@ -217,6 +217,10 @@ public protected def Fix.out {W : Skeleton} {C : Cont W W} :
 
 end HomSPF
 
+/-!
+## Finitary slice polynomial functors as containers of type families
+-/
+
 namespace FamSPF
 
 open GebLang.Category (SkelType.Obj SkelType.SlObj FamSl.Hom FamSl.comp)
@@ -230,11 +234,11 @@ type of shapes, {name}`Cont.shape`) and a mapping from its sigma type to a (fini
 slice of the domain {name}`W` (the type of directions, {name}`Cont.dir`).
 -/
 public structure Cont (W Z : Skeleton) : Type 0 where
-  /-- Number of shapes per codomain element -/
+  /-- Number of shapes per codomain element. -/
   shape : SkelType.Obj Z → Skeleton
   /--
   Number of directions per codomain element, shape at that element,
-  and domain element
+  and domain element.
   -/
   dir : (z : SkelType.Obj Z) → SkelType.Obj (shape z) → SkelType.Obj W → Skeleton
 

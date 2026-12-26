@@ -31,7 +31,7 @@ variable
 
 /-- Constructive version of mathlib's {lit}`CategoryTheory.Grothendieck`. -/
 public structure Obj : Type (max u u₂) where
-  /-- The underlying object in {name}`C` -/
+  /-- The underlying object in {name}`C`. -/
   base : C
   /-- The object in the fiber of the base object. -/
   fiber : F.obj base
