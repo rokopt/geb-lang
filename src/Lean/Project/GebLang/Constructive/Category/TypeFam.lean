@@ -10,7 +10,7 @@ public import GebLang.Constructive.Category.Cat
 /-!
 # Type families
 
-Families of {lean}`Type*`s indexed by individual {lit}`Type`s, as a category.
+Families of {lean}`Type*`s indexed by individual types, as a category.
 -/
 
 namespace GebLang.Category
@@ -39,7 +39,11 @@ public protected def id {X : Type u} (A : Obj X) : Hom A A := fun _ a ↦ a
 public protected def comp {X : Type u} {A B C : Obj X} (f : Hom A B) (g : Hom B C) : Hom A C :=
   fun x ↦ g x ∘ f x
 
-/-- Category instance for {name}`Obj`. -/
+/--
+Category instance for {name}`Obj`. We show with
+{name (scope := "GebLang.Constructive.Category.TypeFam")}`piIso` below that
+it is effectively a specialization of mathlib's {name}`CategoryTheory.pi`.
+-/
 public instance instCat (X : Type u) : LargeCategory.{u} (Obj X) where
   Hom := Hom
   id := FamSl.id

@@ -107,10 +107,10 @@ When writing Lean:
   `Classical.choice` under `GebLang/Classical`, keeping that code as close
   as possible to being mere wrappers around `GebLang/Constructive` code to
   instantiate the Lean-library concepts.
-- Avoid introducing more than one `instance` for the same type within a
-  scope (either multiple ones in our code or ones in our code where any other
-  already exists in library code). Use `def` for all but one instance and
-  pass the instance parameter explicitly to use the `def` versions.
+- Avoid introducing ambiguous `instance` resolution; use `def` (with
+  `@[instance_reducible]`) wherever `instance` could introduce ambiguity
+  with another `instance` in either library code or our own, and use
+  explicit parameters to specify those declared with `def`.
 
 ## Tools
 
