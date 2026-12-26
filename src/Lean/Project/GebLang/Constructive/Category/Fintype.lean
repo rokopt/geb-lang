@@ -46,11 +46,11 @@ public def incl : Skeleton ⥤ Type 0 where
 
 /-- Object of a slice of {lean}`Type` over a {name}`Fin` type. -/
 @[expose]
-public def SlObj (X : Skeleton) : Type 1 := FamSl.Obj (SkelType.Obj X)
+public def SlObj (S : Skeleton) : Type 1 := FamSl.Obj (SkelType.Obj S)
 
 /-- Category instance for {name}`SlObj`. -/
-public instance instSlObjCat (X : Skeleton) : LargeCategory.{0} (SlObj X) :=
-  FamSl.instCat (SkelType.Obj X)
+public instance instSlObjCat (S : Skeleton) : LargeCategory.{0} (SlObj S) :=
+  FamSl.instCat (SkelType.Obj S)
 
 end SkelType
 
