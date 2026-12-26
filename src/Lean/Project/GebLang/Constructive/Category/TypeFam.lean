@@ -127,14 +127,20 @@ parameter, whose fibers are sums over the outer parameter.
 public def ElSlIn {X Z : Type u} : (Z → Obj X) → Obj X :=
   ElSlOut ∘ Swap
 
-/-- Interpret a parameterized {name}`Obj` by summing over the outer parameter
-after summing over the inner parameter. -/
+/--
+Interpret a parameterized {name}`Obj` as a {lean}`Type` by summing over
+the outer parameter after producing an {name}`ElSlOut` by summing over the
+inner parameter.
+-/
 @[expose]
 public def ElOutIn {X Z : Type u} : (Z → Obj X) → Type u :=
   El ∘ ElSlOut
 
-/-- Interpret a parameterized {name}`Obj` by summing over the inner parameter
-after summing over the outer parameter. -/
+/--
+Interpret a parameterized {name}`Obj` as a {lean}`Type` by summing over
+the inner parameter after producing an {name}`ElSlIn` by summing over the
+outer parameter.
+-/
 @[expose]
 public def ElInOut {X Z : Type u} : (Z → Obj X) → Type u :=
   El ∘ ElSlIn
