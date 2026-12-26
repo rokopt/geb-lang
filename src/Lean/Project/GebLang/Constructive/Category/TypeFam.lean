@@ -77,7 +77,7 @@ public def fromPi (X : Type u) : piCatObj X ⥤ catObj X where
 This isomorphism (not just equivalence) in the category of categories
 shows that {name}`Obj` is effectively the specialization of {name}`CategoryTheory.pi`
 to {name}`CategoryTheory.types` (we have simply elided the morphism wrappers around
-functions of {lean}`Type`).
+functions of {lean}`Type u`).
 -/
 @[expose]
 public def piIso (X : Type u) :
@@ -129,7 +129,7 @@ public def ElSlIn {X Z : Type u} : (Z → Obj X) → Obj X :=
   ElSlOut ∘ Swap
 
 /--
-Interpret a parameterized {name}`Obj` as a {lean}`Type` by summing over
+Interpret a parameterized {name}`Obj` as a {lean}`Type u` by summing over
 the outer parameter after producing an {name}`ElSlOut` by summing over the
 inner parameter.
 -/
@@ -138,7 +138,7 @@ public def ElOutIn {X Z : Type u} : (Z → Obj X) → Type u :=
   El ∘ ElSlOut
 
 /--
-Interpret a parameterized {name}`Obj` as a {lean}`Type` by summing over
+Interpret a parameterized {name}`Obj` as a {lean}`Type u` by summing over
 the inner parameter after producing an {name}`ElSlIn` by summing over the
 outer parameter.
 -/

@@ -29,7 +29,7 @@ variable {D : Type u₂} [CategoryTheory.Category.{v₂, u₂} D]
 variable (F : C ⥤ D) (G : D ⥤ C)
 
 /--
-Isomorphism (in {lean}`Type`) of constructive and classical definitions
+Isomorphism (in {lean}`Type (max u₁ u₂ v₁ v₂)`) of constructive and classical definitions
 of adjunctions.
 -/
 public protected def iso :

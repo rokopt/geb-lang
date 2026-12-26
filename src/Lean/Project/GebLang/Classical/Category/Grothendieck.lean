@@ -32,7 +32,7 @@ variable
       ConstructiveCat.category.{v₂, u₂})
 
 /--
-Isomorphism (in {lean}`Type`) of constructive and classical definitions
+Isomorphism (in {lean}`Type u`) of constructive and classical definitions
 of objects of Grothendieck constructions.
 -/
 public def objIso :
@@ -42,7 +42,7 @@ public def objIso :
   inv := ↾(fun X ↦ ⟨X.base, X.fiber⟩)
 
 /--
-Isomorphism (in {lean}`Type`) of constructive and classical definitions
+Isomorphism (in {lean}`Type u`) of constructive and classical definitions
 of morphisms of Grothendieck constructions, with objects transferred along
 {lean}`(objIso F).hom` (i.e. with the objects of the constructive
 type).
@@ -56,7 +56,7 @@ public def homIsoConstructiveObj
   inv := ↾(fun f ↦ ⟨f.base, f.fiber⟩)
 
 /--
-Isomorphism (in {lean}`Type`) of constructive and classical definitions
+Isomorphism (in {lean}`Type u`) of constructive and classical definitions
 of morphisms of Grothendieck constructions, with objects transferred along
 {lean}`(objIso F).inv` (i.e. with the objects of the classical
 type).

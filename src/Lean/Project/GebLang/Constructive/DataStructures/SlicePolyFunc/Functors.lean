@@ -32,7 +32,7 @@ universe u
 namespace HomAdj
 
 /--
-The base-change functor across slices of {lean}`Type` induced by a diagram
+The base-change functor across slices of {lean}`Type u` induced by a diagram
 (comprising a pair of objects and a single morphism).
 -/
 @[expose]
@@ -41,7 +41,7 @@ public def bc {X Y : Type u} (f : Y ⟶ X) : FamSl.Obj X ⥤ FamSl.Obj Y where
   map g y := g (f y)
 
 /--
-The dependent-sum functor across slices of {lean}`Type` induced by a diagram
+The dependent-sum functor across slices of {lean}`Type u` induced by a diagram
 (comprising a pair of objects and a single morphism).
 -/
 @[expose]
@@ -50,7 +50,7 @@ public def ds {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X ⥤ FamSl.Obj Y where
   map g _ dsel := ⟨⟨dsel.1.val, dsel.1.property⟩, g dsel.1.val dsel.2⟩
 
 /--
-The dependent-product functor across slices of {lean}`Type` induced by a diagram
+The dependent-product functor across slices of {lean}`Type u` induced by a diagram
 (comprising a pair of objects and a single morphism).
 -/
 @[expose]
@@ -60,7 +60,7 @@ public def dp {X Y : Type u} (f : X ⟶ Y) : FamSl.Obj X ⥤ FamSl.Obj Y where
 
 /--
 Dependent product following base change -- the right-adjoint component of a
-polynomial functor across slices of {lean}`Type` induced by a diagram.
+polynomial functor across slices of {lean}`Type u` induced by a diagram.
 -/
 @[expose]
 public def ra {X Y Z : Type u} (f : Y ⟶ X) (g : Y ⟶ Z) : FamSl.Obj X ⥤ FamSl.Obj Z :=
@@ -68,7 +68,7 @@ public def ra {X Y Z : Type u} (f : Y ⟶ X) (g : Y ⟶ Z) : FamSl.Obj X ⥤ Fam
 
 /--
 Dependent sum following dependent product following base change --
-the polynomial functor across slices of {lean}`Type` induced by a diagram.
+the polynomial functor across slices of {lean}`Type u` induced by a diagram.
 -/
 @[expose]
 public def pf {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z) :
@@ -119,7 +119,7 @@ public def curryPFIso {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ 
 end HomAdj
 
 /-!
-## Base change and adjoints induced by {lean}`Type` families
+## Base change and adjoints induced by {lean}`Type u` families
 -/
 
 namespace FamAdj
@@ -127,18 +127,18 @@ namespace FamAdj
 open GebLang.Category (ConstructiveFunctorCat.category FamSl.El FamSl.elProj
   FamSl.elSwap FamSl.ElSlOut FamSl.ElSlIn FamSl.ElOutIn FamSl.ElInOut)
 
-/-- The base-change functor across slices of {lean}`Type` induced by a type family. -/
+/-- The base-change functor across slices of {lean}`Type u` induced by a type family. -/
 @[expose]
 public def bc {X : Type u} (Y : FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj (FamSl.El Y) :=
   HomAdj.bc FamSl.elProj
 
-/-- The dependent-sum functor across slices of {lean}`Type` induced by a type family. -/
+/-- The dependent-sum functor across slices of {lean}`Type u` induced by a type family. -/
 @[expose]
 public def ds {Y : Type u} (X : FamSl.Obj Y) : FamSl.Obj (FamSl.El X) ⥤ FamSl.Obj Y where
   obj A y := Σ x : X y, A ⟨y, x⟩
   map g y dsel := ⟨dsel.1, g ⟨y, dsel.1⟩ dsel.2⟩
 
-/-- The dependent-product functor across slices of {lean}`Type` induced by a type family. -/
+/-- The dependent-product functor across slices of {lean}`Type u` induced by a type family. -/
 @[expose]
 public def dp {Y : Type u} (X : FamSl.Obj Y) : FamSl.Obj (FamSl.El X) ⥤ FamSl.Obj Y where
   obj A y := (x : X y) → A ⟨y, x⟩
@@ -146,7 +146,7 @@ public def dp {Y : Type u} (X : FamSl.Obj Y) : FamSl.Obj (FamSl.El X) ⥤ FamSl.
 
 /--
 Dependent product following base change -- the right-adjoint component of a
-polynomial functor across slices of {lean}`Type` induced by type families.
+polynomial functor across slices of {lean}`Type u` induced by type families.
 -/
 @[expose]
 public def ra {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj Z where
@@ -198,7 +198,7 @@ public def raIsoDPCompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
 
 /--
 Dependent sum following dependent product following base change --
-the polynomial functor across slices of {lean}`Type` induced by type families.
+the polynomial functor across slices of {lean}`Type u` induced by type families.
 -/
 @[expose]
 public def pf {W Z : Type u} (Shape : FamSl.Obj Z) (Dir : FamSl.El Shape → FamSl.Obj W) :
