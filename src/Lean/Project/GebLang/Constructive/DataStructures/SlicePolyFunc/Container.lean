@@ -203,7 +203,7 @@ private def fixMk {W : Skeleton.{0}} {C : Cont W W} : FamSl.Hom (FixPriv W C) (F
   fun _ ↦ Fix.mk
 
 /-- Extract the {name}`FixPriv` from a {name}`Fix`. -/
-private def fixPriv {W : Skeleton.{0}} {C : Cont W W} : FamSl.Hom (Fix W C) (FixPriv W C) :=
+private def fixInternal {W : Skeleton.{0}} {C : Cont W W} : FamSl.Hom (Fix W C) (FixPriv W C) :=
   fun _ ↦ Fix.internal
 
 /--
@@ -212,7 +212,7 @@ by a {name}`Cont`.
 -/
 public protected def Fix.in {W : Skeleton.{0}} {C : Cont W W} :
     FamSl.Hom (X := SkelType.Obj W) (Obj C (Fix W C)) (Fix W C) :=
-  FamSl.comp (map C fixPriv) (FamSl.comp FixPriv.in fixMk)
+  FamSl.comp (map C fixInternal) (FamSl.comp FixPriv.in fixMk)
 
 /--
 The inverse of the morphism component of the initial algebra of the functor induced
@@ -220,7 +220,7 @@ by a {name}`Cont`.
 -/
 public protected def Fix.out {W : Skeleton.{0}} {C : Cont W W} :
     FamSl.Hom (X := SkelType.Obj W) (Fix W C) (Obj C (Fix W C)) :=
-  FamSl.comp fixPriv (FamSl.comp FixPriv.out (map C fixMk))
+  FamSl.comp fixInternal (FamSl.comp FixPriv.out (map C fixMk))
 
 end HomSPF
 
@@ -341,7 +341,7 @@ private def fixMk {W : Skeleton.{0}} {C : Cont W W} : FamSl.Hom (FixPriv W C) (F
   fun _ ↦ Fix.mk
 
 /-- Extract the {name}`FixPriv` from a {name}`Fix`. -/
-private def fixPriv {W : Skeleton.{0}} {C : Cont W W} : FamSl.Hom (Fix W C) (FixPriv W C) :=
+private def fixInternal {W : Skeleton.{0}} {C : Cont W W} : FamSl.Hom (Fix W C) (FixPriv W C) :=
   fun _ ↦ Fix.internal
 
 /--
@@ -350,7 +350,7 @@ by a {name}`Cont`.
 -/
 public protected def Fix.in {W : Skeleton.{0}} {C : Cont W W} :
     FamSl.Hom (X := SkelType.Obj W) (Obj C (Fix W C)) (Fix W C) :=
-  FamSl.comp (map C fixPriv) (FamSl.comp FixPriv.in fixMk)
+  FamSl.comp (map C fixInternal) (FamSl.comp FixPriv.in fixMk)
 
 /--
 The inverse of the morphism component of the initial algebra of the functor induced
@@ -358,7 +358,7 @@ by a {name}`Cont`.
 -/
 public protected def Fix.out {W : Skeleton.{0}} {C : Cont W W} :
     FamSl.Hom (X := SkelType.Obj W) (Fix W C) (Obj C (Fix W C)) :=
-  FamSl.comp fixPriv (FamSl.comp FixPriv.out (map C fixMk))
+  FamSl.comp fixInternal (FamSl.comp FixPriv.out (map C fixMk))
 
 end FamSPF
 
