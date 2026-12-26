@@ -112,8 +112,7 @@ public def Obj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.S
 public def ObjExplicit {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z : SkelType.Obj Z) :
     Type 0 :=
   Σ s : { s' : SkelType.Obj C.shape // SkelType.map C.ds s' = z },
-    ((d : SkelType.Obj C.dir) → SkelType.map C.dp d = s →
-      A (SkelType.map C.bc d))
+    (d : SkelType.Obj C.dir) → SkelType.map C.dp d = s → A (SkelType.map C.bc d)
 
 /-- Proof that the "explicit form" {name}`ObjExplicit` does equal {name}`Obj`. -/
 public theorem obj_eq_objExplicit {W Z : Skeleton} (C : Cont W Z)
