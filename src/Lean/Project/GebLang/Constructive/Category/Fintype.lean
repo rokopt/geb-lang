@@ -35,12 +35,12 @@ public protected def Obj (S : Skeleton.{0}) : Type 0 := Fin S.len
 
 /-- Morphism-map component which makes {name}`SkelType.Obj` into a functor. -/
 @[expose]
-public protected def map {S S' : Skeleton.{0}} (f : S ⟶ S') : SkelType.Obj S ⟶ SkelType.Obj S' :=
+public protected def map {S S' : Skeleton} (f : S ⟶ S') : SkelType.Obj S ⟶ SkelType.Obj S' :=
   ↾(ULift.down ∘ f ∘ ULift.up)
 
 /-- Inclusion of {name}`FintypeCat.Skeleton` into {lean}`Type 0`. -/
 @[expose]
-public def incl : Skeleton.{0} ⥤ Type 0 where
+public def incl : Skeleton ⥤ Type 0 where
   obj := SkelType.Obj
   map := SkelType.map
 
