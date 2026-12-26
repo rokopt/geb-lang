@@ -144,15 +144,15 @@ an {name}`Obj` of a (discrete) category of elements.
 @[expose]
 public def elSwap {X Z : Type u} (E : Z → Obj X) :
     Obj (ElIn E) ⥤ Obj (ElOut E) where
-  obj eIn eOut := eIn ⟨eOut.2.1, eOut.1, eOut.2.2⟩
-  map g eOut := g ⟨eOut.2.1, eOut.1, eOut.2.2⟩
+  obj A e := A ⟨e.2.1, e.1, e.2.2⟩
+  map g e := g ⟨e.2.1, e.1, e.2.2⟩
 
 /-- Invert {name}`elSwap`. -/
 @[expose]
 public def elSwapInv {X Z : Type u} (E : Z → Obj X) :
     Obj (ElOut E) ⥤ Obj (ElIn E) where
-  obj eOut eIn := eOut ⟨eIn.2.1, eIn.1, eIn.2.2⟩
-  map g eIn := g ⟨eIn.2.1, eIn.1, eIn.2.2⟩
+  obj A e := A ⟨e.2.1, e.1, e.2.2⟩
+  map g e := g ⟨e.2.1, e.1, e.2.2⟩
 
 /-- {name}`elSwap` as a morphism in the category of categories. -/
 @[expose]
