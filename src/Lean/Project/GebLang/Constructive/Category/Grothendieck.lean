@@ -18,10 +18,10 @@ Since mathlib's {lit}`Mathlib.CategoryTheory.Grothendieck` depends (unnecessaril
 
 namespace GebLang.Category.ConstructiveGrothendieck
 
-universe u v u₂ v₂
-
 open scoped CategoryTheory
 open CategoryTheory (Category Cat eqToHom)
+
+universe u v u₂ v₂
 
 variable {C : Type u} [CCat : Category.{v, u} C]
 variable

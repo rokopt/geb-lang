@@ -17,9 +17,9 @@ Since mathlib's {lit}`CategoryTheory.Adjunction` depends (unnecessarily) on
 
 namespace GebLang.Category
 
-universe u₁ u₂ v₁ v₂
-
 open scoped CategoryTheory
+
+universe u₁ u₂ v₁ v₂
 
 variable {C : Type u₁} {D : Type u₂}
 variable [CategoryTheory.Category.{v₁, u₁} C]

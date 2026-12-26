@@ -81,7 +81,8 @@ functions of {lean}`Type`).
 -/
 @[expose]
 public def piIso (X : Type u) :
-    @CategoryTheory.Iso _ ConstructiveCat.category.{u + 1, u} (catObj X) (piCatObj X) where
+    @CategoryTheory.Iso.{u + 1, u + 2} Cat.{u, u + 1} ConstructiveCat.category.{u + 1, u}
+    (catObj X) (piCatObj X) where
   hom := Cat.Hom.ofFunctor (toPi X)
   inv := Cat.Hom.ofFunctor (fromPi X)
 
