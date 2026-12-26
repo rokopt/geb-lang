@@ -77,22 +77,22 @@ public def pf {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z) :
 
 /-- Explicit form of {lean}`(pf f g h).obj`, for documentation and rewriting. -/
 @[expose]
-public def PFexplicit {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+public def PFExplicit {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) (z : Z) : Type u :=
   Σ s : { s' : Y // h s' = z }, ((d : X) → g d = s → A (f d))
 
-/-- Proof that the "explicit form" {name}`PFexplicit` does equal {lean}`(pf f g h).obj`. -/
+/-- Proof that the "explicit form" {name}`PFExplicit` does equal {lean}`(pf f g h).obj`. -/
 public theorem pf_obj_eq_pfExplicit {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) (z : Z) :
-    (pf f g h).obj A z = PFexplicit f g h A z :=
+    (pf f g h).obj A z = PFExplicit f g h A z :=
   rfl
 
 /-- Curried form of {lean}`(pf f g h).obj`. -/
-public structure PFcurried {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+public structure PFCurried {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) (z : Z) : Type u where
   /-- A choice of shape. -/
   s : Y
-  /-- A proof that {name}`PFcurried.s` has the expected codomain. -/
+  /-- A proof that {name}`PFCurried.s` has the expected codomain. -/
   s_prop : h s = z
   /-- A morphism from the direction-type at the chosen shape to {name}`A`. -/
   m : (d : X) → (d_prop : g d = s) → A (f d)
@@ -100,19 +100,19 @@ public structure PFcurried {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y
 /-- Curry {lean}`(pf f g h).obj`. -/
 @[expose]
 public def curryPF {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
-    (A : FamSl.Obj W) : FamSl.Hom ((pf f g h).obj A) (PFcurried f g h A) :=
+    (A : FamSl.Obj W) : FamSl.Hom ((pf f g h).obj A) (PFCurried f g h A) :=
   fun _ pfel ↦ { s := pfel.1.val, s_prop := pfel.1.property, m := pfel.2 }
 
 /-- Uncurry {lean}`(pf f g h).obj`. -/
 @[expose]
 public def uncurryPF {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
-    (A : FamSl.Obj W) : FamSl.Hom (X := Z) (PFcurried f g h A) ((pf f g h).obj A) :=
+    (A : FamSl.Obj W) : FamSl.Hom (X := Z) (PFCurried f g h A) ((pf f g h).obj A) :=
   fun _ cel ↦ ⟨⟨cel.s, cel.s_prop⟩, cel.m⟩
 
-/-- {lean}`(pf f g h).obj` and {name}`PFcurried` are isomorphic. -/
+/-- {lean}`(pf f g h).obj` and {name}`PFCurried` are isomorphic. -/
 @[expose]
-public def curryPFiso {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
-    (A : FamSl.Obj W) : (pf f g h).obj A ≅ PFcurried f g h A where
+public def curryPFIso {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
+    (A : FamSl.Obj W) : (pf f g h).obj A ≅ PFCurried f g h A where
   hom := curryPF f g h A
   inv := uncurryPF f g h A
 
@@ -188,7 +188,7 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ Fam
 {name}`FamSl.Obj` categories given by {name}`FamSl.elSwap`).
 -/
 @[expose]
-public def raIsoDPcompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
+public def raIsoDPCompBC {X Z : Type u} (E : Z → FamSl.Obj X) :
     @CategoryTheory.Iso (FamSl.Obj X ⥤ FamSl.Obj Z) ConstructiveFunctorCat.category
       (ra (X := X) (Z := Z) E) (dpCompBC (X := X) (Z := Z) E) where
   hom.app A z rael xd := rael xd.1 xd.2
@@ -207,14 +207,14 @@ public def pf {W Z : Type u} (Shape : FamSl.Obj Z) (Dir : FamSl.El Shape → Fam
 
 /-- Explicit form of {lean}`(pf Shape Dir).obj`, for documentation and rewriting. -/
 @[expose]
-public def PFexplicit {W Z : Type u} (Shape : FamSl.Obj Z) (Dir : FamSl.El Shape → FamSl.Obj W)
+public def PFExplicit {W Z : Type u} (Shape : FamSl.Obj Z) (Dir : FamSl.El Shape → FamSl.Obj W)
     (A : FamSl.Obj W) (z : Z) : Type u :=
   Σ s : Shape z, (w : W) → Dir ⟨z, s⟩ w → A w
 
-/-- Proof that the "explicit form" {name}`PFexplicit` does equal {lean}`(pf Shape Dir).obj`. -/
+/-- Proof that the "explicit form" {name}`PFExplicit` does equal {lean}`(pf Shape Dir).obj`. -/
 public theorem pf_obj_eq_pfExplicit {W Z : Type u} (Shape : FamSl.Obj Z)
     (Dir : FamSl.El Shape → FamSl.Obj W) (A : FamSl.Obj W) (z : Z) :
-    (pf Shape Dir).obj A z = PFexplicit Shape Dir A z :=
+    (pf Shape Dir).obj A z = PFExplicit Shape Dir A z :=
   rfl
 
 end FamAdj
