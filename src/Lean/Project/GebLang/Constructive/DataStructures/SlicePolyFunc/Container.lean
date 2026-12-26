@@ -92,7 +92,7 @@ public structure Cont (W Z : Skeleton) : Type 0 where
   ds : shape ⟶ Z
 
 /--
-The induced polynomial functor across slices of {lean}`Type` over
+The induced polynomial functor across slices of {lean}`Type 0` over
 {name}`Fin` types.
 -/
 @[expose]
@@ -101,7 +101,7 @@ public def pf {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W ⥤ SkelType.Sl
 
 /--
 The object-map component of the induced polynomial functor across
-slices of {lean}`Type` over {name}`Fin` types.
+slices of {lean}`Type 0` over {name}`Fin` types.
 -/
 @[expose]
 public def Obj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.SlObj Z :=
@@ -128,7 +128,7 @@ public def ObjCurried {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → Ske
 
 /--
 The morphism-map component of the induced polynomial functor across
-slices of {lean}`Type` over {name}`Fin` types.
+slices of {lean}`Type 0` over {name}`Fin` types.
 -/
 @[expose]
 public def map {W Z : Skeleton} (C : Cont W Z)
@@ -243,7 +243,7 @@ public structure Cont (W Z : Skeleton) : Type 0 where
   dir : (z : SkelType.Obj Z) → SkelType.Obj (shape z) → SkelType.Obj W → Skeleton
 
 /--
-The induced polynomial functor across slices of {lean}`Type` over {name}`Fin` types.
+The induced polynomial functor across slices of {lean}`Type 0` over {name}`Fin` types.
 -/
 @[expose]
 public def pf {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W ⥤ SkelType.SlObj Z :=
@@ -253,7 +253,7 @@ public def pf {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W ⥤ SkelType.Sl
 
 /--
 The object-map component of the induced polynomial functor across
-slices of {lean}`Type` over {name}`Fin` types.
+slices of {lean}`Type 0` over {name}`Fin` types.
 -/
 @[expose]
 public def Obj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.SlObj Z :=
@@ -273,7 +273,7 @@ public theorem obj_eq_objExplicit {W Z : Skeleton} (C : Cont W Z)
 
 /--
 The morphism-map component of the induced polynomial functor across
-slices of {lean}`Type` over {name}`Fin` types.
+slices of {lean}`Type 0` over {name}`Fin` types.
 -/
 @[expose]
 public def map {W Z : Skeleton} (C : Cont W Z)

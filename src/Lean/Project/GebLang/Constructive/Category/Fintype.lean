@@ -44,7 +44,7 @@ public def incl : Skeleton ⥤ Type 0 where
   obj := SkelType.Obj
   map := SkelType.map
 
-/-- Object of a slice of {lean}`Type` over a {name}`Fin` type. -/
+/-- Object of a slice of {lean}`Type 0` over a {name}`Fin` type. -/
 @[expose]
 public def SlObj (S : Skeleton) : Type 1 := FamSl.Obj (SkelType.Obj S)
 
