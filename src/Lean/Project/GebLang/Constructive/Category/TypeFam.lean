@@ -178,7 +178,7 @@ public def elSwapIsoInv {X Z : Type u} (E : Z → Obj X) :
 /-- {name}`elSwap` and {name}`elSwapInv` form an isomorphism in {name}`Cat`. -/
 @[expose]
 public def elSwapIso {X Z : Type u} (E : Z → Obj X) :
-    @CategoryTheory.Iso Cat ConstructiveCat.category
+    @CategoryTheory.Iso.{u + 1, u + 2} Cat.{u, u + 1} ConstructiveCat.category.{u, u + 1}
       (Cat.of (Obj (ElInOut E))) (Cat.of (Obj (ElOutIn E))) where
   hom := elSwapIsoHom E
   inv := elSwapIsoInv E
