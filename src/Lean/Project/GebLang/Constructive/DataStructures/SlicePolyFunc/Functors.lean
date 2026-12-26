@@ -38,7 +38,7 @@ The base-change functor across slices of {lean}`Type` induced by a diagram
 @[expose]
 public def bc {X Y : Type u} (f : Y ⟶ X) : FamSl.Obj X ⥤ FamSl.Obj Y where
   obj A := A ∘ f
-  map g q := g (f q)
+  map g y := g (f y)
 
 /--
 The dependent-sum functor across slices of {lean}`Type` induced by a diagram

@@ -62,7 +62,7 @@ of mathlib's {name}`CategoryTheory.pi`.
 @[expose]
 public def toPi (X : Type u) : catObj X ⥤ piCatObj X where
   obj A := A
-  map g x := ↾(fun h ↦ g x h)
+  map {A} {_} g x := ↾(fun a ↦ g x a)
 
 /--
 Interpret a particular kind of specialization of mathlib's
