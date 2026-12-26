@@ -109,9 +109,8 @@ public def elProj {X : Type u} {Y : Obj X} : El Y ⟶ X := ↾fst
 
 /--
 Interpret a parameterized {name}`Obj` as an {name}`Obj` of a
-dependent-sum type parameterized by the first (outside the {name}`Obj`) parameter.
-This makes it a slice over the total space of a slice of {lean}`Type` --
-equivalently, a slice in the slice category over the base space.
+dependent-sum type parameterized by the first (outside the {name}`Obj`) parameter
+(by summing over the inner parameter).
 -/
 @[expose]
 public def ElSlOut {X Z : Type u} (E : Z → Obj X) : Obj Z :=
@@ -119,22 +118,23 @@ public def ElSlOut {X Z : Type u} (E : Z → Obj X) : Obj Z :=
 
 /--
 Interpret a parameterized {name}`Obj` as an {name}`Obj` of a
-dependent-sum type parameterized by the second (inside the {name}`Obj`) parameter.
-As with {name}`ElSlOut`, this makes it a slice over the total space of a slice of
-{lean}`Type` -- equivalently, a slice in the slice category over the base space.
+dependent-sum type parameterized by the second (inside the {name}`Obj`) parameter
+(by summing over the outer parameter).
 -/
 @[expose]
 public def ElSlIn {X Z : Type u} : (Z → Obj X) → Obj X :=
   ElSlOut ∘ Swap
 
-/-- The (discrete) category of elements of an {name}`ElSlOut`. -/
+/-- Interpret a parameterized {name}`Obj` by summing over the outer parameter
+after summing over the inner parameter. -/
 @[expose]
-public def ElOut {X Z : Type u} : (Z → Obj X) → Type u :=
+public def ElOutIn {X Z : Type u} : (Z → Obj X) → Type u :=
   El ∘ ElSlOut
 
-/-- The (discrete) category of elements of an {name}`ElSlIn`. -/
+/-- Interpret a parameterized {name}`Obj` by summing over the inner parameter
+after summing over the outer parameter. -/
 @[expose]
-public def ElIn {X Z : Type u} : (Z → Obj X) → Type u :=
+public def ElInOut {X Z : Type u} : (Z → Obj X) → Type u :=
   El ∘ ElSlIn
 
 /--
@@ -143,34 +143,34 @@ an {name}`Obj` of a (discrete) category of elements.
 -/
 @[expose]
 public def elSwap {X Z : Type u} (E : Z → Obj X) :
-    Obj (ElIn E) ⥤ Obj (ElOut E) where
+    Obj (ElInOut E) ⥤ Obj (ElOutIn E) where
   obj A e := A ⟨e.2.1, e.1, e.2.2⟩
   map g e := g ⟨e.2.1, e.1, e.2.2⟩
 
 /-- Invert {name}`elSwap`. -/
 @[expose]
 public def elSwapInv {X Z : Type u} (E : Z → Obj X) :
-    Obj (ElOut E) ⥤ Obj (ElIn E) where
+    Obj (ElOutIn E) ⥤ Obj (ElInOut E) where
   obj A e := A ⟨e.2.1, e.1, e.2.2⟩
   map g e := g ⟨e.2.1, e.1, e.2.2⟩
 
 /-- {name}`elSwap` as a morphism in the category of categories. -/
 @[expose]
 public def elSwapIsoHom {X Z : Type u} (E : Z → Obj X) :
-    ConstructiveCat.Hom (Cat.of (Obj (ElIn E))) (Cat.of (Obj (ElOut E))) :=
+    ConstructiveCat.Hom (Cat.of (Obj (ElInOut E))) (Cat.of (Obj (ElOutIn E))) :=
   Cat.Hom.ofFunctor <| elSwap E
 
 /-- {name}`elSwapInv` as a morphism in the category of categories. -/
 @[expose]
 public def elSwapIsoInv {X Z : Type u} (E : Z → Obj X) :
-    ConstructiveCat.Hom (Cat.of (Obj (ElOut E))) (Cat.of (Obj (ElIn E))) :=
+    ConstructiveCat.Hom (Cat.of (Obj (ElOutIn E))) (Cat.of (Obj (ElInOut E))) :=
   Cat.Hom.ofFunctor <| elSwapInv E
 
 /-- {name}`elSwap` and {name}`elSwapInv` form an isomorphism in {name}`Cat`. -/
 @[expose]
 public def elSwapIso {X Z : Type u} (E : Z → Obj X) :
     @CategoryTheory.Iso Cat ConstructiveCat.category
-      (Cat.of (Obj (ElIn E))) (Cat.of (Obj (ElOut E))) where
+      (Cat.of (Obj (ElInOut E))) (Cat.of (Obj (ElOutIn E))) where
   hom := elSwapIsoHom E
   inv := elSwapIsoInv E
 

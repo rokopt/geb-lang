@@ -125,7 +125,7 @@ end HomAdj
 namespace FamAdj
 
 open GebLang.Category (ConstructiveFunctorCat.category FamSl.El FamSl.elProj
-  FamSl.elSwap FamSl.ElSlOut FamSl.ElSlIn FamSl.ElOut FamSl.ElIn)
+  FamSl.elSwap FamSl.ElSlOut FamSl.ElSlIn FamSl.ElOutIn FamSl.ElInOut)
 
 /-- The base-change functor across slices of {lean}`Type` induced by a type family. -/
 @[expose]
@@ -161,10 +161,10 @@ produces the right-adjoint component of a polynomial functor.
 -/
 @[expose]
 public def dpCompSwap {X Z : Type u} (E : Z → FamSl.Obj X) :
-    FamSl.Obj (FamSl.ElIn E) ⥤ FamSl.Obj Z :=
+    FamSl.Obj (FamSl.ElInOut E) ⥤ FamSl.Obj Z :=
   ConstructiveFunctor.comp
-    (C := Cat.of (FamSl.Obj (FamSl.ElIn E)))
-    (D := Cat.of (FamSl.Obj (FamSl.ElOut E)))
+    (C := Cat.of (FamSl.Obj (FamSl.ElInOut E)))
+    (D := Cat.of (FamSl.Obj (FamSl.ElOutIn E)))
     (E := Cat.of (FamSl.Obj Z))
     (FamSl.elSwap E)
     (dp (FamSl.ElSlOut E))
@@ -177,7 +177,7 @@ Compose {name}`dp` and {name}`bc` (connected by an isomorphism of
 public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj Z :=
   ConstructiveFunctor.comp
     (C := Cat.of (FamSl.Obj X))
-    (D := Cat.of (FamSl.Obj (FamSl.ElIn E)))
+    (D := Cat.of (FamSl.Obj (FamSl.ElInOut E)))
     (E := Cat.of (FamSl.Obj Z))
     (bc (FamSl.ElSlIn E))
     (dpCompSwap (X := X) (Z := Z) E)
