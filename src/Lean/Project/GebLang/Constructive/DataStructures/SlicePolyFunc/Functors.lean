@@ -180,7 +180,7 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ Fam
     (D := Cat.of (FamSl.Obj (FamSl.ElInOut E)))
     (E := Cat.of (FamSl.Obj Z))
     (bc (FamSl.ElSlIn E))
-    (dpCompSwap (X := X) (Z := Z) E)
+    (dpCompSwap E)
 
 /--
 {name}`ra` is (naturally isomorphic to) a composite of

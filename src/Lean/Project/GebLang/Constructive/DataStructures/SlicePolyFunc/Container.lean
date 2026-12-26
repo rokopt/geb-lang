@@ -156,7 +156,7 @@ The private version of the morphism component of the initial algebra of the func
 induced by a {name}`Cont`.
 -/
 private def FixPriv.in {W : Skeleton} {C : Cont W W} :
-    FamSl.Hom (X := SkelType.Obj W) (Obj C (FixPriv W C)) (FixPriv W C) :=
+    FamSl.Hom (Obj C (FixPriv W C)) (FixPriv W C) :=
   fun w pfel ↦ FixPriv.mk w pfel.1.val pfel.1.property pfel.2
 
 /--
@@ -164,7 +164,7 @@ The inverse of the private version of the morphism component of the initial alge
 the functor induced by a {name}`Cont`.
 -/
 private def FixPriv.out {W : Skeleton} {C : Cont W W} :
-    FamSl.Hom (X := SkelType.Obj W) (FixPriv W C) (Obj C (FixPriv W C)) :=
+    FamSl.Hom (FixPriv W C) (Obj C (FixPriv W C)) :=
   fun w fel ↦ match fel with
     | FixPriv.mk w s s_prop m => ⟨⟨s, s_prop⟩, m⟩
 
@@ -294,7 +294,7 @@ The private version of the morphism component of the initial algebra of the func
 induced by a {name}`Cont`.
 -/
 private def FixPriv.in {W : Skeleton} {C : Cont W W} :
-    FamSl.Hom (X := SkelType.Obj W) (Obj C (FixPriv W C)) (FixPriv W C) :=
+    FamSl.Hom (Obj C (FixPriv W C)) (FixPriv W C) :=
   fun w pfel ↦ FixPriv.mk w pfel.1 pfel.2
 
 /--
@@ -302,7 +302,7 @@ The inverse of the private version of the morphism component of the initial alge
 the functor induced by a {name}`Cont`.
 -/
 private def FixPriv.out {W : Skeleton} {C : Cont W W} :
-    FamSl.Hom (X := SkelType.Obj W) (FixPriv W C) (Obj C (FixPriv W C)) :=
+    FamSl.Hom (FixPriv W C) (Obj C (FixPriv W C)) :=
   fun w fel ↦ match fel with | FixPriv.mk w s m => ⟨s, m⟩
 
 /--
