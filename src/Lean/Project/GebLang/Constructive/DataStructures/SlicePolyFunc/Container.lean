@@ -75,7 +75,7 @@ open FintypeCat (Skeleton)
 
 /--
 Container for a polynomial functor internal to {name}`FintypeCat.Skeleton`,
-in the diagram formulation with two objects ({name}`Cont.dir` and {name}`Cont.shape`)
+in the diagram formulation with two objects ({name}`HomSPF.Cont.dir` and {name}`HomSPF.Cont.shape`)
 between the domain ({name}`W`) and codomain ({name}`Z`), and morphisms from directions to domain,
 directions to shapes, and shapes to codomain.
 -/
@@ -107,20 +107,20 @@ slices of {lean}`Type 0` over {name}`Fin` types.
 public def Obj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.SlObj Z :=
   (pf C).obj
 
-/-- Explicit form of {name}`Obj`, for documentation and rewriting. -/
+/-- Explicit form of {name}`HomSPF.Obj`, for documentation and rewriting. -/
 @[expose]
 public def ObjExplicit {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z : SkelType.Obj Z) :
     Type 0 :=
   Σ s : { s' : SkelType.Obj C.shape // SkelType.map C.ds s' = z },
     (d : SkelType.Obj C.dir) → SkelType.map C.dp d = s → A (SkelType.map C.bc d)
 
-/-- Proof that the "explicit form" {name}`ObjExplicit` does equal {name}`Obj`. -/
+/-- Proof that the "explicit form" {name}`HomSPF.ObjExplicit` does equal {name}`HomSPF.Obj`. -/
 public theorem obj_eq_objExplicit {W Z : Skeleton} (C : Cont W Z)
     (A : SkelType.SlObj W) (z : SkelType.Obj Z) :
     Obj C A z = ObjExplicit C A z :=
   HomAdj.pf_obj_eq_pfExplicit (SkelType.map C.bc) (SkelType.map C.dp) (SkelType.map C.ds) A z
 
-/-- Curried form of {name}`Obj`. -/
+/-- Curried form of {name}`HomSPF.Obj`. -/
 @[expose]
 public def ObjCurried {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.SlObj Z :=
   HomAdj.PFCurried (SkelType.map C.bc) (SkelType.map C.dp) (SkelType.map C.ds)
@@ -141,7 +141,7 @@ and use it in a private {lit}`def` below, and use that in turn to hide that
 {lit}`Fix` uses this type, which is exported because all {lit}`inductive`s are.
 -/
 private inductive FixPriv (W : Skeleton) (C : Cont W W) : SkelType.SlObj W where
-  /-- Provides every constructor (differentiated via shape) of {name}`FixPriv`. -/
+  /-- Provides every constructor (differentiated via shape) of {name}`HomSPF.FixPriv`. -/
   | mk (w : SkelType.Obj W)
     (s : SkelType.Obj C.shape)
     (s_prop : SkelType.map C.ds s = w)
@@ -152,7 +152,7 @@ private inductive FixPriv (W : Skeleton) (C : Cont W W) : SkelType.SlObj W where
 
 /--
 The private version of the morphism component of the initial algebra of the functor
-induced by a {name}`Cont`.
+induced by a {name}`HomSPF.Cont`.
 -/
 private def FixPriv.in {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Obj C (FixPriv W C)) (FixPriv W C) :=
@@ -160,7 +160,7 @@ private def FixPriv.in {W : Skeleton} {C : Cont W W} :
 
 /--
 The inverse of the private version of the morphism component of the initial algebra of
-the functor induced by a {name}`Cont`.
+the functor induced by a {name}`HomSPF.Cont`.
 -/
 private def FixPriv.out {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (FixPriv W C) (Obj C (FixPriv W C)) :=
@@ -168,7 +168,7 @@ private def FixPriv.out {W : Skeleton} {C : Cont W W} :
     | FixPriv.mk w s s_prop m => ⟨⟨s, s_prop⟩, m⟩
 
 /--
-A private {lit}`def` wrapper for {name}`FixPriv` which we use below in
+A private {lit}`def` wrapper for {name}`HomSPF.FixPriv` which we use below in
 {lit}`Fix` because even a private {lit}`inductive` is exported, whereas
 a private {lit}`def` is not.
 -/
@@ -190,17 +190,17 @@ public structure Fix (W : Skeleton) (C : Cont W W) (w : SkelType.Obj W) : Type 0
   /-- The private definition which in turn wraps the {lit}`inductive`. -/
   private internal : FixInternal W C w
 
-/-- Make a {name}`Fix` from a {name}`FixPriv`. -/
+/-- Make a {name}`HomSPF.Fix` from a {name}`HomSPF.FixPriv`. -/
 private def fixMk {W : Skeleton} {C : Cont W W} : FamSl.Hom (FixPriv W C) (Fix W C) :=
   fun _ ↦ Fix.mk
 
-/-- Extract the {name}`FixPriv` from a {name}`Fix`. -/
+/-- Extract the {name}`HomSPF.FixPriv` from a {name}`HomSPF.Fix`. -/
 private def fixInternal {W : Skeleton} {C : Cont W W} : FamSl.Hom (Fix W C) (FixPriv W C) :=
   fun _ ↦ Fix.internal
 
 /--
 The morphism component of the initial algebra of the functor induced
-by a {name}`Cont`.
+by a {name}`HomSPF.Cont`.
 -/
 public protected def Fix.in {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Obj C (Fix W C)) (Fix W C) :=
@@ -208,7 +208,7 @@ public protected def Fix.in {W : Skeleton} {C : Cont W W} :
 
 /--
 The inverse of the morphism component of the initial algebra of the functor induced
-by a {name}`Cont`.
+by a {name}`HomSPF.Cont`.
 -/
 public protected def Fix.out {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Fix W C) (Obj C (Fix W C)) :=
@@ -229,8 +229,8 @@ open FintypeCat (Skeleton)
 /--
 Container for a polynomial functor internal to {name}`FintypeCat.Skeleton`,
 in the type-family formulation with a (finite) slice of the codomain {name}`Z` (the
-type of shapes, {name}`Cont.shape`) and a mapping from its sigma type to a (finite)
-slice of the domain {name}`W` (the type of directions, {name}`Cont.dir`).
+type of shapes, {name}`FamSPF.Cont.shape`) and a mapping from its sigma type to a (finite)
+slice of the domain {name}`W` (the type of directions, {name}`FamSPF.Cont.dir`).
 -/
 public structure Cont (W Z : Skeleton) : Type 0 where
   /-- Number of shapes per codomain element. -/
@@ -256,13 +256,13 @@ slices of {lean}`Type 0` over {name}`Fin` types.
 public def Obj {W Z : Skeleton} (C : Cont W Z) : SkelType.SlObj W → SkelType.SlObj Z :=
   (pf C).obj
 
-/-- Explicit form of {name}`Obj`, for documentation and rewriting. -/
+/-- Explicit form of {name}`FamSPF.Obj`, for documentation and rewriting. -/
 @[expose]
 public def ObjExplicit {W Z : Skeleton} (C : Cont W Z) (A : SkelType.SlObj W) (z : SkelType.Obj Z) :
     Type 0 :=
   Σ s : SkelType.Obj (C.shape z), (w : SkelType.Obj W) → SkelType.Obj (C.dir z s w) → A w
 
-/-- Proof that the "explicit form" {name}`ObjExplicit` does equal {name}`Obj`. -/
+/-- Proof that the "explicit form" {name}`FamSPF.ObjExplicit` does equal {name}`FamSPF.Obj`. -/
 public theorem obj_eq_objExplicit {W Z : Skeleton} (C : Cont W Z)
     (A : SkelType.SlObj W) (z : SkelType.Obj Z) :
     Obj C A z = ObjExplicit C A z :=
@@ -284,7 +284,7 @@ and use it in a private {lit}`def` below, and use that in turn to hide that
 {lit}`Fix` uses this type, which is exported because all {lit}`inductive`s are.
 -/
 private inductive FixPriv (W : Skeleton) (C : Cont W W) : SkelType.SlObj W where
-  /-- Provides every constructor (differentiated via shape) of {name}`FixPriv`. -/
+  /-- Provides every constructor (differentiated via shape) of {name}`FamSPF.FixPriv`. -/
   | mk (w : SkelType.Obj W)
     (s : SkelType.Obj (C.shape w))
     (m : (d : SkelType.Obj W) → SkelType.Obj (C.dir w s d) → FixPriv W C d) :
@@ -292,7 +292,7 @@ private inductive FixPriv (W : Skeleton) (C : Cont W W) : SkelType.SlObj W where
 
 /--
 The private version of the morphism component of the initial algebra of the functor
-induced by a {name}`Cont`.
+induced by a {name}`FamSPF.Cont`.
 -/
 private def FixPriv.in {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Obj C (FixPriv W C)) (FixPriv W C) :=
@@ -300,14 +300,14 @@ private def FixPriv.in {W : Skeleton} {C : Cont W W} :
 
 /--
 The inverse of the private version of the morphism component of the initial algebra of
-the functor induced by a {name}`Cont`.
+the functor induced by a {name}`FamSPF.Cont`.
 -/
 private def FixPriv.out {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (FixPriv W C) (Obj C (FixPriv W C)) :=
   fun w fel ↦ match fel with | FixPriv.mk w s m => ⟨s, m⟩
 
 /--
-A private {lit}`def` wrapper for {name}`FixPriv` which we use below in
+A private {lit}`def` wrapper for {name}`FamSPF.FixPriv` which we use below in
 {lit}`Fix` because even a private {lit}`inductive` is exported, whereas
 a private {lit}`def` is not.
 -/
@@ -329,17 +329,17 @@ public structure Fix (W : Skeleton) (C : Cont W W) (w : SkelType.Obj W) : Type 0
   /-- The private definition which in turn wraps the {lit}`inductive`. -/
   private internal : FixInternal W C w
 
-/-- Make a {name}`Fix` from a {name}`FixPriv`. -/
+/-- Make a {name}`FamSPF.Fix` from a {name}`FamSPF.FixPriv`. -/
 private def fixMk {W : Skeleton} {C : Cont W W} : FamSl.Hom (FixPriv W C) (Fix W C) :=
   fun _ ↦ Fix.mk
 
-/-- Extract the {name}`FixPriv` from a {name}`Fix`. -/
+/-- Extract the {name}`FamSPF.FixPriv` from a {name}`FamSPF.Fix`. -/
 private def fixInternal {W : Skeleton} {C : Cont W W} : FamSl.Hom (Fix W C) (FixPriv W C) :=
   fun _ ↦ Fix.internal
 
 /--
 The morphism component of the initial algebra of the functor induced
-by a {name}`Cont`.
+by a {name}`FamSPF.Cont`.
 -/
 public protected def Fix.in {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Obj C (Fix W C)) (Fix W C) :=
@@ -347,7 +347,7 @@ public protected def Fix.in {W : Skeleton} {C : Cont W W} :
 
 /--
 The inverse of the morphism component of the initial algebra of the functor induced
-by a {name}`Cont`.
+by a {name}`FamSPF.Cont`.
 -/
 public protected def Fix.out {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Fix W C) (Obj C (Fix W C)) :=
