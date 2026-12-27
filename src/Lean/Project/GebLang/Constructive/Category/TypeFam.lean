@@ -101,7 +101,7 @@ public def Swap {X Z : Type u} : (Z → Obj X) → (X → Obj Z) :=
 open Sigma (fst)
 
 /--
-Shorthand for spelled-out {lit}`Σ` -- the category of elements of
+Shorthand for spelled-out {name}`Sigma` -- the category of elements of
 a type family viewed as a presheaf over the underlying type viewed as
 a discrete category.
 -/

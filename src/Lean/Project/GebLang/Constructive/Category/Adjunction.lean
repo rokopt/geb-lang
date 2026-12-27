@@ -9,7 +9,7 @@ public import GebLang.Constructive.Category.Cat
 public import GebLang.Constructive.Category.Functor
 
 /-!
-# Constructive {lit}`CategoryTheory.Adjunction` definitions
+# Constructive {module -checked}`Mathlib.CategoryTheory.Adjunction.Basic` definitions
 
 Since mathlib's
 {name (scope := "Mathlib.CategoryTheory.Adjunction.Basic")}`CategoryTheory.Adjunction`
