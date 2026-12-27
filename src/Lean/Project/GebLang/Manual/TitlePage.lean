@@ -16,8 +16,6 @@ Title page of Geb reference manual.
 
 namespace GebLang.Manual.TitlePage
 
-open GebLang.DataStructures.SlicePolyFunc.FamSPF (Fix)
-
 /-!
 ## Data structures
 

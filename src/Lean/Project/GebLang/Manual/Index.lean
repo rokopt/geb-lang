@@ -16,10 +16,6 @@ Index of Geb reference manual.
 
 namespace GebLang.Manual.Index
 
-open GebLang (Category.ConstructiveAdjunction)
-open GebLang (DataStructures.SlicePolyFunc.HomSPF.Fix)
-open GebLang (DataStructures.SlicePolyFunc.FamSPF.Fix)
-
 /-!
 : _Adjunctions_
 
