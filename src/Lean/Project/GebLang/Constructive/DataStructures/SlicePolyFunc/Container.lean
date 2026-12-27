@@ -17,7 +17,7 @@ Structures ("containers") representing a finitary sub-category of slice
 polynomial functors.
 
 The fixpoints of the induced functors are the only recursive types in
-Geb, and they wrap their recursive ({lit}`inductive`) implementations
+Geb, and they wrap their recursive ({kw}`inductive`) implementations
 in private definitions so that other modules can interact with them -- and
 therefore with induction itself -- only through their universal properties.
 -/
@@ -137,8 +137,8 @@ public def map {W Z : Skeleton} (C : Cont W Z)
 /--
 The least fixpoint, or object component of the initial algebra, of a polynomial
 endofunctor on a slice of {lean}`Type 0` over a finite type. We make it private
-and use it in a private {lit}`def` below, and use that in turn to hide that
-{lit}`Fix` uses this type, which is exported because all {lit}`inductive`s are.
+and use it in a private {kw}`def` below, and use that in turn to hide that
+{lit}`Fix` uses this type, which is exported because all {kw}`inductive`s are.
 -/
 private inductive FixPriv (W : Skeleton) (C : Cont W W) : SkelType.SlObj W where
   /-- Provides every constructor (differentiated via shape) of {name}`HomSPF.FixPriv`. -/
@@ -168,9 +168,9 @@ private def FixPriv.out {W : Skeleton} {C : Cont W W} :
     | FixPriv.mk w s s_prop m => ⟨⟨s, s_prop⟩, m⟩
 
 /--
-A private {lit}`def` wrapper for {name}`HomSPF.FixPriv` which we use below in
-{lit}`Fix` because even a private {lit}`inductive` is exported, whereas
-a private {lit}`def` is not.
+A private {kw}`def` wrapper for {name}`HomSPF.FixPriv` which we use below in
+{lit}`Fix` because even a private {kw}`inductive` is exported, whereas
+a private {kw}`def` is not.
 -/
 private def FixInternal (W : Skeleton) (C : Cont W W) (w : SkelType.Obj W) : Type 0 :=
   FixPriv W C w
@@ -187,7 +187,7 @@ that aspect of it.
 -/
 @[nolint structureInType]
 public structure Fix (W : Skeleton) (C : Cont W W) (w : SkelType.Obj W) : Type 0 where
-  /-- The private definition which in turn wraps the {lit}`inductive`. -/
+  /-- The private definition which in turn wraps the {kw}`inductive`. -/
   private internal : FixInternal W C w
 
 /-- Make a {name}`HomSPF.Fix` from a {name}`HomSPF.FixPriv`. -/
@@ -280,8 +280,8 @@ public def map {W Z : Skeleton} (C : Cont W Z)
 /--
 The least fixpoint, or object component of the initial algebra, of a polynomial
 endofunctor on a slice of {lean}`Type 0` over a finite type. We make it private
-and use it in a private {lit}`def` below, and use that in turn to hide that
-{lit}`Fix` uses this type, which is exported because all {lit}`inductive`s are.
+and use it in a private {kw}`def` below, and use that in turn to hide that
+{lit}`Fix` uses this type, which is exported because all {kw}`inductive`s are.
 -/
 private inductive FixPriv (W : Skeleton) (C : Cont W W) : SkelType.SlObj W where
   /-- Provides every constructor (differentiated via shape) of {name}`FamSPF.FixPriv`. -/
@@ -307,9 +307,9 @@ private def FixPriv.out {W : Skeleton} {C : Cont W W} :
   fun w fel ↦ match fel with | FixPriv.mk w s m => ⟨s, m⟩
 
 /--
-A private {lit}`def` wrapper for {name}`FamSPF.FixPriv` which we use below in
-{lit}`Fix` because even a private {lit}`inductive` is exported, whereas
-a private {lit}`def` is not.
+A private {kw}`def` wrapper for {name}`FamSPF.FixPriv` which we use below in
+{lit}`Fix` because even a private {kw}`inductive` is exported, whereas
+a private {kw}`def` is not.
 -/
 private def FixInternal (W : Skeleton) (C : Cont W W) (w : SkelType.Obj W) : Type 0 :=
   FixPriv W C w
@@ -326,7 +326,7 @@ that aspect of it.
 -/
 @[nolint structureInType]
 public structure Fix (W : Skeleton) (C : Cont W W) (w : SkelType.Obj W) : Type 0 where
-  /-- The private definition which in turn wraps the {lit}`inductive`. -/
+  /-- The private definition which in turn wraps the {kw}`inductive`. -/
   private internal : FixInternal W C w
 
 /-- Make a {name}`FamSPF.Fix` from a {name}`FamSPF.FixPriv`. -/
