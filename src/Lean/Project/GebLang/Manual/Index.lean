@@ -27,8 +27,8 @@ open GebLang (DataStructures.SlicePolyFunc.FamSPF.Fix)
 
 : _W-types_
 
-  * Induced by morphisms: {name}`DataStructures.SlicePolyFunc.HomSPF.Fix`
-  * Induced by type families: {name}`DataStructures.SlicePolyFunc.FamSPF.Fix`
+  * Induced by morphisms: {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix`
+  * Induced by type families: {name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix`
 -/
 
 end GebLang.Manual.Index
