@@ -138,7 +138,8 @@ public def map {W Z : Skeleton} (C : Cont W Z)
 The least fixpoint, or object component of the initial algebra, of a polynomial
 endofunctor on a slice of {lean}`Type 0` over a finite type. We make it private
 and use it in a private {kw}`def` below, and use that in turn to hide that
-{lit}`Fix` uses this type, which is exported because all {kw}`inductive`s are.
+{name (scope := "GebLang.Constructive.DataStructures.SlicePolyFunc.Container")}`HomSPF.Fix`
+uses this type, which is exported because all {kw}`inductive`s are.
 -/
 private inductive FixPriv (W : Skeleton) (C : Cont W W) : SkelType.SlObj W where
   /-- Provides every constructor (differentiated via shape) of {name}`HomSPF.FixPriv`. -/
@@ -169,7 +170,8 @@ private def FixPriv.out {W : Skeleton} {C : Cont W W} :
 
 /--
 A private {kw}`def` wrapper for {name}`HomSPF.FixPriv` which we use below in
-{lit}`Fix` because even a private {kw}`inductive` is exported, whereas
+{name (scope := "GebLang.Constructive.DataStructures.SlicePolyFunc.Container")}`HomSPF.Fix`
+because even a private {kw}`inductive` is exported, whereas
 a private {kw}`def` is not.
 -/
 private def FixInternal (W : Skeleton) (C : Cont W W) (w : SkelType.Obj W) : Type 0 :=
@@ -281,7 +283,8 @@ public def map {W Z : Skeleton} (C : Cont W Z)
 The least fixpoint, or object component of the initial algebra, of a polynomial
 endofunctor on a slice of {lean}`Type 0` over a finite type. We make it private
 and use it in a private {kw}`def` below, and use that in turn to hide that
-{lit}`Fix` uses this type, which is exported because all {kw}`inductive`s are.
+{name (scope := "GebLang.Constructive.DataStructures.SlicePolyFunc.Container")}`FamSPF.Fix`
+uses this type, which is exported because all {kw}`inductive`s are.
 -/
 private inductive FixPriv (W : Skeleton) (C : Cont W W) : SkelType.SlObj W where
   /-- Provides every constructor (differentiated via shape) of {name}`FamSPF.FixPriv`. -/
@@ -308,7 +311,8 @@ private def FixPriv.out {W : Skeleton} {C : Cont W W} :
 
 /--
 A private {kw}`def` wrapper for {name}`FamSPF.FixPriv` which we use below in
-{lit}`Fix` because even a private {kw}`inductive` is exported, whereas
+{name (scope := "GebLang.Constructive.DataStructures.SlicePolyFunc.Container")}`FamSPF.Fix`
+because even a private {kw}`inductive` is exported, whereas
 a private {kw}`def` is not.
 -/
 private def FixInternal (W : Skeleton) (C : Cont W W) (w : SkelType.Obj W) : Type 0 :=
