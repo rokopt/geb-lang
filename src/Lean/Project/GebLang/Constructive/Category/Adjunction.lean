@@ -11,8 +11,10 @@ public import GebLang.Constructive.Category.Functor
 /-!
 # Constructive {lit}`CategoryTheory.Adjunction` definitions
 
-Since mathlib's {lit}`CategoryTheory.Adjunction` depends (unnecessarily) on
-{name}`Classical.choice`, we implement an isomorphic constructive version.
+Since mathlib's
+{name (scope := "Mathlib.CategoryTheory.Adjunction.Basic")}`CategoryTheory.Adjunction`
+depends (unnecessarily) on {name}`Classical.choice`, we implement an isomorphic
+constructive version.
 -/
 
 namespace GebLang.Category
