@@ -16,13 +16,11 @@ Title page of Geb reference manual.
 
 namespace GebLang.Manual.TitlePage
 
-open GebLang.DataStructures.SlicePolyFunc (FamSPF.Fix)
-
 /-!
 ## Data structures
 
 Geb's data structures are founded on initial algebras of polynomial functors,
-beginning with {name}`FamSPF.Fix`.
+beginning with {name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix`.
 
 ## Index
 

@@ -10,10 +10,11 @@ public import GebLang.Constructive.Category.Cat
 import Aesop.Main
 
 /-!
-# Constructive {lit}`Mathlib.CategoryTheory.Grothendieck` definitions
+# Constructive {module -checked}`Mathlib.CategoryTheory.Grothendieck` definitions
 
-Since mathlib's {lit}`Mathlib.CategoryTheory.Grothendieck` depends (unnecessarily) on
-{name}`Classical.choice`, we implement a definitionally-equal constructive version.
+Since mathlib's {name (scope := "Mathlib.CategoryTheory.Grothendieck")}`CategoryTheory.Grothendieck`
+depends (unnecessarily) on {name}`Classical.choice`, we implement an isomorphic
+constructive version.
 -/
 
 namespace GebLang.Category.ConstructiveGrothendieck
@@ -29,7 +30,10 @@ variable
     @CategoryTheory.Functor.{v, max u₂ v₂, u, max u₂ v₂ + 1} C CCat Cat.{v₂, u₂}
       ConstructiveCat.category.{v₂, u₂})
 
-/-- Constructive version of mathlib's {lit}`CategoryTheory.Grothendieck`. -/
+/--
+Constructive version of mathlib's
+{name (scope := "Mathlib.CategoryTheory.Grothendieck")}`CategoryTheory.Grothendieck`.
+-/
 public structure Obj : Type (max u u₂) where
   /-- The underlying object in {name}`C`. -/
   base : C
@@ -49,7 +53,10 @@ public def transportMap {X Y : Obj F} (f g : X.base ⟶ Y.base) (eq_base : f = g
     (F.map f).toFunctor.obj X.fiber ⟶ (F.map g).toFunctor.obj X.fiber :=
   eqToHom (congr_map F f g eq_base)
 
-/-- Constructive version of mathlib's {lit}`CategoryTheory.Grothendieck.Hom`. -/
+/--
+Constructive version of mathlib's
+{name (scope := "Mathlib.CategoryTheory.Grothendieck")}`CategoryTheory.Grothendieck.Hom`.
+-/
 public structure Hom (X Y : Obj F) : Type (max v v₂) where
   /-- A morphism between the base objects. -/
   base : X.base ⟶ Y.base

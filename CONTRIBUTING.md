@@ -92,11 +92,13 @@ When writing Lean:
   a notion of a category internal to Geb's metalogic, prove that the Lean
   interpretation of that Geb notion is an instance of `mathlib`'s
   `Category`.
-- Never use explicit recursion, via either terms or tactics. Define all data
-  structures using `mathlib`'s W-types or M-types, or `cslib`'s free monads,
-  or derivatives thereof (including our own), and define functions into and
-  out of them using the universal properties of those types (initial
-  algebras, terminal coalgebras, adjunctions with forgetful functors).
+- Never use explicit recursion, via either terms or tactics, except
+  in the one module where we define Geb's recursive data structures:
+  `GebLang/Constructive/DataStructures/SlicePolyFunc/Container.lean`,
+  which makes the implementations of those structures opaque to
+  outside modules, and exports their universal properties (initial
+  algebras, terminal coalgebras, adjunctions with forgetful functors),
+  which are the only means through which other modules interact with them.
 - Avoid use of `Classical` (usually meaning `Classical.choice`) insofar as
   possible. It may be unavoidable when attempting to prove that one of our
   concepts defined in Geb corresponds to Lean's standard libraries'

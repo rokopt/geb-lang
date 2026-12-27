@@ -68,7 +68,8 @@ public abbrev Hom : Cat.{v, u} → Cat.{v, u} → Type (max v u) := Cat.Hom.{v, 
 
 /-- Identity in the category of categories, without {name}`Classical.choice`. -/
 @[expose]
-public protected def id (X : Cat.{v, u}) : Hom X X := { toFunctor := Functor.id X }
+public protected def id (X : Cat.{v, u}) : Hom X X where
+  toFunctor := Functor.id X
 
 /-- Composition in the category of categories, without {name}`Classical.choice`. -/
 @[expose]
