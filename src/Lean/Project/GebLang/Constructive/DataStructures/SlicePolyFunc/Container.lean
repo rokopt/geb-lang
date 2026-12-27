@@ -225,7 +225,7 @@ private def fixInternal {W : Skeleton} {C : Cont W W} : FamSl.Hom (Fix W C) (Fix
 /--
 The first part of the morphism component of the initial algebra of the functor
 induced by a {name}`HomSPF.Cont` -- taking a public (opaque) representation
-({name}`HomSPF.Fix`), but returning a prviate (transparent) one ({name}`HomSPF.FixPriv`).
+({name}`HomSPF.Fix`), but returning a private (transparent) one ({name}`HomSPF.FixPriv`).
 -/
 private def FixInternal.in {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Obj C (Fix W C)) (FixPriv W C) :=
@@ -242,7 +242,7 @@ public protected def Fix.in {W : Skeleton} {C : Cont W W} :
 /--
 The first part of the inverse of the morphism component of the initial algebra of the functor
 induced by a {name}`HomSPF.Cont` -- taking a public (opaque) representation
-({name}`HomSPF.Fix`), but returning a prviate (transparent) one ({name}`HomSPF.FixPriv`).
+({name}`HomSPF.Fix`), but returning a private (transparent) one ({name}`HomSPF.FixPriv`).
 -/
 private def FixInternal.out {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Fix W C) (Obj C (FixPriv W C)) :=
@@ -384,7 +384,7 @@ private def fixInternal {W : Skeleton} {C : Cont W W} : FamSl.Hom (Fix W C) (Fix
 /--
 The first part of the morphism component of the initial algebra of the functor
 induced by a {name}`FamSPF.Cont` -- taking a public (opaque) representation
-({name}`FamSPF.Fix`), but returning a prviate (transparent) one ({name}`FamSPF.FixPriv`).
+({name}`FamSPF.Fix`), but returning a private (transparent) one ({name}`FamSPF.FixPriv`).
 -/
 private def FixInternal.in {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Obj C (Fix W C)) (FixPriv W C) :=
@@ -401,7 +401,7 @@ public protected def Fix.in {W : Skeleton} {C : Cont W W} :
 /--
 The first part of the inverse of the morphism component of the initial algebra of the functor
 induced by a {name}`FamSPF.Cont` -- taking a public (opaque) representation
-({name}`FamSPF.Fix`), but returning a prviate (transparent) one ({name}`FamSPF.FixPriv`).
+({name}`FamSPF.Fix`), but returning a private (transparent) one ({name}`FamSPF.FixPriv`).
 -/
 private def FixInternal.out {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Fix W C) (Obj C (FixPriv W C)) :=
