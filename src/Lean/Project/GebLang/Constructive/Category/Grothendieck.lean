@@ -13,7 +13,7 @@ import Aesop.Main
 # Constructive {module -checked}`Mathlib.CategoryTheory.Grothendieck` definitions
 
 Since mathlib's {name (scope := "Mathlib.CategoryTheory.Grothendieck")}`CategoryTheory.Grothendieck`
-depends (unnecessarily) on {name}`Classical.choice`, we implement a definitionally-equal
+depends (unnecessarily) on {name}`Classical.choice`, we implement an isomorphic
 constructive version.
 -/
 
