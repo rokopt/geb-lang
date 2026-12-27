@@ -223,12 +223,30 @@ private def fixInternal {W : Skeleton} {C : Cont W W} : FamSl.Hom (Fix W C) (Fix
   fun _ ↦ Fix.internal
 
 /--
+The first part of the morphism component of the initial algebra of the functor
+induced by a {name}`HomSPF.Cont` -- taking a public (opaque) representation
+({name}`HomSPF.Fix`), but returning a prviate (transparent) one ({name}`HomSPF.FixPriv`).
+-/
+private def FixInternal.in {W : Skeleton} {C : Cont W W} :
+    FamSl.Hom (Obj C (Fix W C)) (FixPriv W C) :=
+  FamSl.comp (map C fixInternal) FixPriv.in
+
+/--
 The morphism component of the initial algebra of the functor induced
 by a {name}`HomSPF.Cont`.
 -/
 public protected def Fix.in {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Obj C (Fix W C)) (Fix W C) :=
-  FamSl.comp (map C fixInternal) (FamSl.comp FixPriv.in fixMk)
+  FamSl.comp FixInternal.in fixMk
+
+/--
+The first part of the inverse of the morphism component of the initial algebra of the functor
+induced by a {name}`HomSPF.Cont` -- taking a public (opaque) representation
+({name}`HomSPF.Fix`), but returning a prviate (transparent) one ({name}`HomSPF.FixPriv`).
+-/
+private def FixInternal.out {W : Skeleton} {C : Cont W W} :
+    FamSl.Hom (Fix W C) (Obj C (FixPriv W C)) :=
+  FamSl.comp fixInternal FixPriv.out
 
 /--
 The inverse of the morphism component of the initial algebra of the functor induced
@@ -236,7 +254,7 @@ by a {name}`HomSPF.Cont`.
 -/
 public protected def Fix.out {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Fix W C) (Obj C (Fix W C)) :=
-  FamSl.comp fixInternal (FamSl.comp FixPriv.out (map C fixMk))
+  FamSl.comp FixInternal.out (map C fixMk)
 
 end HomSPF
 
@@ -364,12 +382,30 @@ private def fixInternal {W : Skeleton} {C : Cont W W} : FamSl.Hom (Fix W C) (Fix
   fun _ ↦ Fix.internal
 
 /--
+The first part of the morphism component of the initial algebra of the functor
+induced by a {name}`FamSPF.Cont` -- taking a public (opaque) representation
+({name}`FamSPF.Fix`), but returning a prviate (transparent) one ({name}`FamSPF.FixPriv`).
+-/
+private def FixInternal.in {W : Skeleton} {C : Cont W W} :
+    FamSl.Hom (Obj C (Fix W C)) (FixPriv W C) :=
+  FamSl.comp (map C fixInternal) FixPriv.in
+
+/--
 The morphism component of the initial algebra of the functor induced
 by a {name}`FamSPF.Cont`.
 -/
 public protected def Fix.in {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Obj C (Fix W C)) (Fix W C) :=
-  FamSl.comp (map C fixInternal) (FamSl.comp FixPriv.in fixMk)
+  FamSl.comp FixInternal.in fixMk
+
+/--
+The first part of the inverse of the morphism component of the initial algebra of the functor
+induced by a {name}`FamSPF.Cont` -- taking a public (opaque) representation
+({name}`FamSPF.Fix`), but returning a prviate (transparent) one ({name}`FamSPF.FixPriv`).
+-/
+private def FixInternal.out {W : Skeleton} {C : Cont W W} :
+    FamSl.Hom (Fix W C) (Obj C (FixPriv W C)) :=
+  FamSl.comp fixInternal FixPriv.out
 
 /--
 The inverse of the morphism component of the initial algebra of the functor induced
@@ -377,7 +413,7 @@ by a {name}`FamSPF.Cont`.
 -/
 public protected def Fix.out {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Fix W C) (Obj C (Fix W C)) :=
-  FamSl.comp fixInternal (FamSl.comp FixPriv.out (map C fixMk))
+  FamSl.comp FixInternal.out (map C fixMk)
 
 end FamSPF
 
