@@ -25,13 +25,18 @@ We use the following names for slice-polynomial-functor concepts:
 
 : *container*
 
-  Either of the two equivalent ways of specifying a slice polynomial functor:
+  Either of two ways of specifying a slice polynomial functor (each form
+  together with its natural transformations constitutes a full subcategory
+  of the category of functors between slices of {lean}`Type*`, and those
+  subcategories are equivalent):
 
-    - a diagram (in the usual category theory sense) with a type
-      corresponding to the total space of the type family in the type-family
-      formulation, a type corresponding to the index-type in the type-family
-      formulation, and morphisms from total space to domain, total space
-      to index-type, and index-type to codomain
+    - a diagram (in the usual category theory sense) in {lean}`Type*` with
+      four objects (types) {lit}`W` (the domain), {lit}`X`, {lit}`Y`, {lit}`Z`
+      (the codomain) and three morphisms (functions) {lit}`f`, {lit}`g`,
+      {lit}`h` as follows:
+
+        {lit}`W ← f ─ X ─ g → Y ─ h → Z`
+
       ({name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Cont`)
     - the pair of a codomain-dependent type and a type family indexed by it and
       the domain type
@@ -39,7 +44,9 @@ We use the following names for slice-polynomial-functor concepts:
 
 : *shape-type*
 
-  Or "*shapes*"; the codomain-dependent index-type of a container
+  Or "*shapes*"; {lit}`Y` in the diagram formulation of a container as notated
+  above (fibered over the codomain {lit}`Z` by {lit}`h`), or the
+  codomain-dependent index-type in the type-family formulation
 
 : *shape*
 
@@ -47,7 +54,9 @@ We use the following names for slice-polynomial-functor concepts:
 
 : *direction-type*
 
-  Or "*directions*"; the type family of a container
+  Or "*directions*"; {lit}`X` in the diagram formulation of a container as
+  notated above (fibered over the domain {lit}`W` by {lit}`f` and the shape-type
+  {lit}`Y` by {lit}`g`), or the type family in the type-family formulation
 
 : *direction*
 
