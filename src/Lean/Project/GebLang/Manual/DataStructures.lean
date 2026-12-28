@@ -20,7 +20,7 @@ categorically-equivalent formulations, whose carriers are
 {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix` and
 {name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix`.
 
-## Naming conventions
+## Slice-polynomial-functor and container concepts and names
 
 We use the following names for slice-polynomial-functor concepts:
 
