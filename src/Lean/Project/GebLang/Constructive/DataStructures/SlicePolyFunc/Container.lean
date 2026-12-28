@@ -16,8 +16,8 @@ import Batteries.Linter.Basic
 Structures ("containers") representing a finitary sub-category of slice
 polynomial functors between slices of {lean}`Type*` over finite types.
 
-The fixpoints of the induced functors are the only recursive types in
-Geb, and they wrap their recursive ({kw}`inductive`) implementations
+The initial algebras ("W-types") of the induced functors are the only recursive
+types in Geb, and they wrap their recursive ({kw}`inductive`) implementations
 in private definitions so that other modules can interact with them -- and
 therefore with induction itself -- only through their universal properties.
 
