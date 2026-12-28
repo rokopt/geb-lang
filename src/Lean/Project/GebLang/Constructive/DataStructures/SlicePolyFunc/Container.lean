@@ -43,34 +43,34 @@ We use the following names for slice-polynomial-functor concepts:
       to index-type, and index-type to codomain
       ({name (scope := "GebLang.Constructive.DataStructures.SlicePolyFunc.Container")}`HomSPF.Cont`)
 
-: *shape-type* or *shapes*
+: *shape-type*
 
-  the codomain-dependent index-type of a container
+  Or "*shapes*"; the codomain-dependent index-type of a container
 
 : *shape*
 
-  a (generalized, but often global) element of the shape-type
+  A (generalized, but often global) element of the shape-type
 
-: *direction-type* or *directions*
+: *direction-type*
 
-  the type family of a container
+  Or "*directions*"; the type family of a container
 
 : *direction*
 
-  a (generalized, but often global) element of the direction-type
+  A (generalized, but often global) element of the direction-type
 
 : *(assignment) morphism*
 
-  an arrow from a direction-type at a given shape to the argument type of the functor
+  An arrow from a direction-type at a given shape to the argument type of the functor
 
 : *element (of the polynomial functor)*
 
-  a choice of shape and assignment morphism together; this corresponds to an
+  A choice of shape and assignment morphism together; this corresponds to an
   object of category theory's "category of elements"
 
 : *element (at a direction)*
 
-  the evaluation of an assignment morphism at a particular direction (i.e. the
+  The evaluation of an assignment morphism at a particular direction (i.e. the
   assignment of one particular direction at a given shape to an element of the
   argument type); this corresponds to category theory's "generalized element" of
   the argument type, which we can obtain by composing the assignment morphism

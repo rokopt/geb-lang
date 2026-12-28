@@ -17,11 +17,11 @@ Index of Geb reference manual.
 namespace GebLang.Manual.Index
 
 /-!
-: _Adjunctions_
+: *Adjunctions*
 
   * Constructive: {name}`GebLang.Category.ConstructiveAdjunction`
 
-: _W-types_
+: *W-types*
 
   * Induced by morphisms: {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix`
   * Induced by type families: {name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix`
