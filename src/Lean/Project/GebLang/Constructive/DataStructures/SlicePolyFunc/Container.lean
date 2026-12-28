@@ -20,17 +20,15 @@ The fixpoints of the induced functors are the only recursive types in
 Geb, and they wrap their recursive ({kw}`inductive`) implementations
 in private definitions so that other modules can interact with them -- and
 therefore with induction itself -- only through their universal properties.
+
+We define two equivalent formulations of these containers: one ({lit}`HomSPF.Cont`)
+using diagrams (whose morphisms are treated as fibrations), and one ({lit}`FamSPF.Cont`)
+using dependent type families.
+
+See {module -checked}`GebLang.Manual.DataStructures` for more detailed documentation.
 -/
 
 namespace GebLang.DataStructures.SlicePolyFunc
-
-/-!
-We define two equivalent formulations of these containers:  one
-({name (scope := "GebLang.Constructive.DataStructures.SlicePolyFunc.Container")}`HomSPF.Cont`)
-using fibrations, and one
-({name (scope := "GebLang.Constructive.DataStructures.SlicePolyFunc.Container")}`FamSPF.Cont`)
-using dependent type families.
--/
 
 /-!
 ## Finitary slice polynomial functors as containers (diagram formulation)

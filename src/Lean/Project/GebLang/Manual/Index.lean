@@ -23,7 +23,7 @@ namespace GebLang.Manual.Index
 
 : *W-types*
 
-  * Induced by morphisms: {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix`
+  * Induced by diagrams: {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix`
   * Induced by type families: {name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix`
 -/
 
