@@ -27,9 +27,10 @@ variable {C : Type u₁} [CategoryTheory.Category.{v₁, u₁} C]
 variable {D : Type u₂} [CategoryTheory.Category.{v₂, u₂} D]
 
 /--
-A definition of adjunction which is practically equal to
-mathlib's but uses constructive functor composition rather
-than mathlib's composition which depends on {name}`Classical.choice`.
+A definition of adjunction which is isomorphic to mathlib's
+{name (scope := "Mathlib.CategoryTheory.Adjunction.Basic")}`CategoryTheory.Adjunction`
+but uses constructive functor composition rather than mathlib's composition
+(which depends on {name}`Classical.choice`).
 -/
 public structure ConstructiveAdjunction (F : C ⥤ D) (G : D ⥤ C) where
   /-- Unit natural transformation. -/
