@@ -10,9 +10,10 @@ import GebLang.Constructive.DataStructures.SlicePolyFunc.Container
 /-!
 # Data structures
 
-Geb's data structures are founded on initial algebras of finitary slice
-polynomial functors between slices of {lean}`Type*` over finite types, in two
-categorically-equivalent formulations, whose carriers are
+Geb's data structures are founded on initial algebras of slice
+polynomial functors between slices of {lean}`Type` over finite types, with
+finite shape-types and direction-types (see the definitions below), in two
+categorically-equivalent formulations; the algebras' carriers are
 {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix` and
 {name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix`.
 -/
@@ -26,10 +27,10 @@ We use the following names for slice-polynomial-functor concepts:
 
   Either of two ways of specifying a slice polynomial functor (each form
   together with its natural transformations constitutes a full subcategory
-  of the category of functors between slices of {lean}`Type*`, and those
+  of the category of functors between slices of {lean}`Type`, and those
   subcategories are equivalent):
 
-    - a diagram (in the usual category theory sense) in {lean}`Type*` with
+    - a diagram (in the usual category theory sense) in {lean}`Type` with
       four objects (types) {lit}`W` (the domain), {lit}`X`, {lit}`Y`, {lit}`Z`
       (the codomain) and three morphisms (functions) {lit}`f`, {lit}`g`,
       {lit}`h` as follows:
@@ -40,6 +41,9 @@ We use the following names for slice-polynomial-functor concepts:
     - the pair of a codomain-dependent type and a type family indexed by it and
       the domain type
       ({name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Cont`)
+
+  In Geb's containers, in either formulation, all the types are finite,
+  so we call the containers themselves finite.
 
 : *shape-type*
 

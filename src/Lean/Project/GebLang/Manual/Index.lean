@@ -19,7 +19,7 @@ Index of Geb reference manual.
 
   * Constructive: {name}`GebLang.Category.ConstructiveAdjunction`
 
-: *W-types*
+: *Data structures*
 
   * Induced by diagrams: {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix`
   * Induced by type families: {name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix`

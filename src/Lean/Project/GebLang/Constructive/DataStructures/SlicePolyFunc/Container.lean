@@ -11,12 +11,13 @@ public import GebLang.Constructive.DataStructures.SlicePolyFunc.Functors
 import Batteries.Linter.Basic
 
 /-!
-# Finitary finite-slice polynomial functors
+# Slice polynomial functors from finite containers
 
-Structures ("containers") representing a finitary sub-category of slice
-polynomial functors between slices of {lean}`Type*` over finite types.
+Structures ("containers") representing a sub-category of slice
+polynomial functors between slices of {lean}`Type` over finite types,
+with finite shape-types and direction-types.
 
-The initial algebras ("W-types") of the induced functors are the only recursive
+The carriers of the initial algebras of the induced functors are the only recursive
 types in Geb, and they wrap their recursive ({kw}`inductive`) implementations
 in private definitions so that other modules can interact with them -- and
 therefore with induction itself -- only through their universal properties.
@@ -31,7 +32,7 @@ See {module -checked}`GebLang.Manual.DataStructures` for more detailed documenta
 namespace GebLang.DataStructures.SlicePolyFunc
 
 /-!
-## Finitary finite-slice polynomial functors as containers (diagram formulation)
+## Slice polynomial functors as finite containers (diagram formulation)
 -/
 
 namespace HomSPF
@@ -205,7 +206,7 @@ public protected def Fix.out {W : Skeleton} {C : Cont W W} :
 end HomSPF
 
 /-!
-## Finitary finite-slice polynomial functors as containers (type-family formulation)
+## Slice polynomial functors as finite containers (type-family formulation)
 -/
 
 namespace FamSPF
