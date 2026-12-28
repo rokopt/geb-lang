@@ -9,15 +9,15 @@ import GebLang.Constructive.DataStructures.SlicePolyFunc.Container
 
 /-!
 # Data structures
--/
 
-/-!
 Geb's data structures are founded on initial algebras of finitary slice
 polynomial functors between slices of {lean}`Type*` over finite types, in two
 categorically-equivalent formulations, whose carriers are
 {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix` and
 {name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix`.
+-/
 
+/-!
 ## Slice-polynomial-functor and container concepts and names
 
 We use the following names for slice-polynomial-functor concepts:
