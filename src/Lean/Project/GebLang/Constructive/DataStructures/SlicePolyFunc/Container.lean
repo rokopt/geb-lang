@@ -43,34 +43,34 @@ We use the following names for slice-polynomial-functor concepts:
       to index-type, and index-type to codomain
       ({name (scope := "GebLang.Constructive.DataStructures.SlicePolyFunc.Container")}`HomSPF.Cont`)
 
-: *shape-type* or *shapes*
+: *shape-type*
 
-  the codomain-dependent index-type of a container
+  Or "*shapes*"; the codomain-dependent index-type of a container
 
 : *shape*
 
-  a (generalized, but often global) element of the shape-type
+  A (generalized, but often global) element of the shape-type
 
-: *direction-type* or *directions*
+: *direction-type*
 
-  the type family of a container
+  Or "*directions*"; the type family of a container
 
 : *direction*
 
-  a (generalized, but often global) element of the direction-type
+  A (generalized, but often global) element of the direction-type
 
 : *(assignment) morphism*
 
-  an arrow from a direction-type at a given shape to the argument type of the functor
+  An arrow from a direction-type at a given shape to the argument type of the functor
 
 : *element (of the polynomial functor)*
 
-  a choice of shape and assignment morphism together; this corresponds to an
+  A choice of shape and assignment morphism together; this corresponds to an
   object of category theory's "category of elements"
 
 : *element (at a direction)*
 
-  the evaluation of an assignment morphism at a particular direction (i.e. the
+  The evaluation of an assignment morphism at a particular direction (i.e. the
   assignment of one particular direction at a given shape to an element of the
   argument type); this corresponds to category theory's "generalized element" of
   the argument type, which we can obtain by composing the assignment morphism
@@ -226,9 +226,8 @@ private def fixInternal {W : Skeleton} {C : Cont W W} : FamSl.Hom (Fix W C) (Fix
 The first part of the morphism component of the initial algebra of the functor
 induced by a {name}`HomSPF.Cont` -- taking a public (opaque) representation
 ({name}`HomSPF.Fix`), but returning a private (transparent) one ({name}`HomSPF.FixPriv`).
-Thus the functor in the algebra signature is applied to a public representation.
 -/
-private def FixInternal.in {W : Skeleton} {C : Cont W W} :
+private def Fix.inPriv {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Obj C (Fix W C)) (FixPriv W C) :=
   FamSl.comp (map C fixInternal) FixPriv.in
 
@@ -238,17 +237,17 @@ by a {name}`HomSPF.Cont`.
 -/
 public protected def Fix.in {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Obj C (Fix W C)) (Fix W C) :=
-  FamSl.comp FixInternal.in fixMk
+  FamSl.comp Fix.inPriv fixMk
 
 /--
-The first part of the inverse of the morphism component of the initial algebra of the functor
-induced by a {name}`HomSPF.Cont` -- taking a public (opaque) representation
-({name}`HomSPF.Fix`), but returning a private (transparent) one ({name}`HomSPF.FixPriv`).
-Thus the functor in the coalgebra signature is applied to a private representation.
+The second part of the inverse of the morphism component of the initial algebra of the functor
+induced by a {name}`HomSPF.Cont` -- taking a private (transparent) representation
+({name}`HomSPF.FixPriv`), but returning a public (opaque) one ({name}`HomSPF.Fix`).
+This is the inverse of {name}`HomSPF.Fix.inPriv`.
 -/
-private def FixInternal.out {W : Skeleton} {C : Cont W W} :
-    FamSl.Hom (Fix W C) (Obj C (FixPriv W C)) :=
-  FamSl.comp fixInternal FixPriv.out
+private def Fix.outPriv {W : Skeleton} {C : Cont W W} :
+    FamSl.Hom (FixPriv W C) (Obj C (Fix W C)) :=
+  FamSl.comp FixPriv.out (map C fixMk)
 
 /--
 The inverse of the morphism component of the initial algebra of the functor induced
@@ -256,7 +255,7 @@ by a {name}`HomSPF.Cont`.
 -/
 public protected def Fix.out {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Fix W C) (Obj C (Fix W C)) :=
-  FamSl.comp FixInternal.out (map C fixMk)
+  FamSl.comp fixInternal Fix.outPriv
 
 end HomSPF
 
@@ -387,9 +386,8 @@ private def fixInternal {W : Skeleton} {C : Cont W W} : FamSl.Hom (Fix W C) (Fix
 The first part of the morphism component of the initial algebra of the functor
 induced by a {name}`FamSPF.Cont` -- taking a public (opaque) representation
 ({name}`FamSPF.Fix`), but returning a private (transparent) one ({name}`FamSPF.FixPriv`).
-Thus the functor in the algebra signature is applied to a public representation.
 -/
-private def FixInternal.in {W : Skeleton} {C : Cont W W} :
+private def Fix.inPriv {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Obj C (Fix W C)) (FixPriv W C) :=
   FamSl.comp (map C fixInternal) FixPriv.in
 
@@ -399,17 +397,17 @@ by a {name}`FamSPF.Cont`.
 -/
 public protected def Fix.in {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Obj C (Fix W C)) (Fix W C) :=
-  FamSl.comp FixInternal.in fixMk
+  FamSl.comp Fix.inPriv fixMk
 
 /--
-The first part of the inverse of the morphism component of the initial algebra of the functor
-induced by a {name}`FamSPF.Cont` -- taking a public (opaque) representation
-({name}`FamSPF.Fix`), but returning a private (transparent) one ({name}`FamSPF.FixPriv`).
-Thus the functor in the coalgebra signature is applied to a private representation.
+The second part of the inverse of the morphism component of the initial algebra of the functor
+induced by a {name}`FamSPF.Cont` -- taking a private (transparent) representation
+({name}`FamSPF.FixPriv`), but returning a public (opaque) one ({name}`FamSPF.Fix`).
+This is the inverse of {name}`FamSPF.Fix.inPriv`.
 -/
-private def FixInternal.out {W : Skeleton} {C : Cont W W} :
-    FamSl.Hom (Fix W C) (Obj C (FixPriv W C)) :=
-  FamSl.comp fixInternal FixPriv.out
+private def Fix.outPriv {W : Skeleton} {C : Cont W W} :
+    FamSl.Hom (FixPriv W C) (Obj C (Fix W C)) :=
+  FamSl.comp FixPriv.out (map C fixMk)
 
 /--
 The inverse of the morphism component of the initial algebra of the functor induced
@@ -417,7 +415,7 @@ by a {name}`FamSPF.Cont`.
 -/
 public protected def Fix.out {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Fix W C) (Obj C (Fix W C)) :=
-  FamSl.comp FixInternal.out (map C fixMk)
+  FamSl.comp fixInternal Fix.outPriv
 
 end FamSPF
 

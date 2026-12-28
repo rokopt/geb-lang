@@ -63,7 +63,7 @@ public protected theorem assoc {F G H I : C ⥤ D} (α : Hom F G) (β : Hom G H)
   unfold ConstructiveFunctorCat.comp
   simp
 
-/-- Constructive {name}`Category` instantiation for functor categories. -/
+/-- Constructive {name}`CategoryTheory.Category` instantiation for functor categories. -/
 @[expose, instance_reducible]
 public protected def category : Category.{max u₁ v₂} (C ⥤ D) where
   Hom := Hom
