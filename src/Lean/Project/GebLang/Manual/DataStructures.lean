@@ -63,7 +63,8 @@ We use the following names for slice-polynomial-functor concepts:
 
 : *(assignment) morphism*
 
-  An arrow from a direction-type at a given shape to the argument type of the functor
+  A morphism (in the domain slice category) from a direction-type at a given
+  shape to the argument type of the functor
 
 : *element (of the polynomial functor)*
 
