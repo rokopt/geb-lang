@@ -5,6 +5,7 @@ Authors: Terence Rokop
 -/
 module
 
+import GebLang.Manual.DataStructures
 import GebLang.Manual.Index
 import GebLang.Manual.TitlePage
 
