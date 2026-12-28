@@ -12,11 +12,7 @@ import GebLang.Manual.Index
 # Manual title page
 
 Title page of Geb reference manual.
--/
 
-namespace GebLang.Manual.TitlePage
-
-/-!
 ## Data structures
 
 {module}`GebLang.Manual.DataStructures`
@@ -25,5 +21,3 @@ namespace GebLang.Manual.TitlePage
 
 {module}`GebLang.Manual.Index`
 -/
-
-end GebLang.Manual.TitlePage

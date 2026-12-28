@@ -11,8 +11,6 @@ import GebLang.Constructive.DataStructures.SlicePolyFunc.Container
 # Data structures
 -/
 
-namespace GebLang.Manual.DataStructures
-
 /-!
 Geb's data structures are founded on initial algebras of finitary slice
 polynomial functors between slices of {lean}`Type*` over finite types, in two
@@ -92,5 +90,3 @@ use the container community's "shape" and the Topos Institute's "direction".
 
 See {module}`GebLang.Constructive.DataStructures.SlicePolyFunc.Container`.
 -/
-
-end GebLang.Manual.DataStructures

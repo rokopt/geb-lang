@@ -14,8 +14,6 @@ import GebLang.Constructive.DataStructures.SlicePolyFunc.Container
 Index of Geb reference manual.
 -/
 
-namespace GebLang.Manual.Index
-
 /-!
 : *Adjunctions*
 
@@ -26,5 +24,3 @@ namespace GebLang.Manual.Index
   * Induced by diagrams: {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix`
   * Induced by type families: {name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix`
 -/
-
-end GebLang.Manual.Index
