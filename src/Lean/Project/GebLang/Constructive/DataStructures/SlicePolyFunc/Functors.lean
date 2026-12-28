@@ -83,7 +83,7 @@ public def PFExplicit {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ 
 
 /--
 Proof that the "explicit form" {name}`HomAdj.PFExplicit` does equal
-{lean}`HomAdj.pf f g h`.
+{lean}`HomAdj.pf f g h`'s object map.
 -/
 public theorem pf_obj_eq_pfExplicit {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) (z : Z) :
@@ -112,7 +112,7 @@ public def uncurryPF {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z
     (A : FamSl.Obj W) : FamSl.Hom (PFCurried f g h A) ((pf f g h).obj A) :=
   fun _ cel ↦ ⟨⟨cel.s, cel.s_prop⟩, cel.m⟩
 
-/-- {lean}`HomAdj.pf f g h` and {name}`HomAdj.PFCurried` are isomorphic. -/
+/-- {lean}`HomAdj.pf f g h` and {name}`HomAdj.PFCurried` are object-wise isomorphic. -/
 @[expose]
 public def curryPFIso {W X Y Z : Type u} (f : X ⟶ W) (g : X ⟶ Y) (h : Y ⟶ Z)
     (A : FamSl.Obj W) : (pf f g h).obj A ≅ PFCurried f g h A where
@@ -218,7 +218,7 @@ public def PFExplicit {W Z : Type u} (Shape : FamSl.Obj Z) (Dir : FamSl.El Shape
 
 /--
 Proof that the "explicit form" {name}`FamAdj.PFExplicit` does equal
-{lean}`FamAdj.pf Shape Dir`.
+{lean}`FamAdj.pf Shape Dir`'s object map.
 -/
 public theorem pf_obj_eq_pfExplicit {W Z : Type u} (Shape : FamSl.Obj Z)
     (Dir : FamSl.El Shape → FamSl.Obj W) (A : FamSl.Obj W) (z : Z) :
