@@ -157,9 +157,9 @@ public def ra {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj
   map g _ rael := FamSl.comp rael g
 
 /--
-Compose the isomorphism {name}`FamSl.elSwap` before {name}`FamAdj.dp` to flip the
-parameters of the sigma type of the domain slice object, thus making it match
-the codomain of the base change which, when composed before the composite,
+Compose the isomorphism {name}`GebLang.Category.FamSl.elSwap` before {name}`FamAdj.dp`
+to flip the parameters of the sigma type of the domain slice object, thus making it
+match the codomain of the base change which, when composed before the composite,
 produces the right-adjoint component of a polynomial functor.
 -/
 @[expose]
@@ -174,7 +174,8 @@ public def dpCompSwap {X Z : Type u} (E : Z → FamSl.Obj X) :
 
 /--
 Compose {name}`FamAdj.dp` and {name}`FamAdj.bc` (connected by an isomorphism of
-{name}`FamSl.Obj` categories given by {name}`FamSl.elSwap`).
+{name}`GebLang.Category.FamSl.Obj` categories given by
+{name}`GebLang.Category.FamSl.elSwap`).
 -/
 @[expose]
 public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ FamSl.Obj Z :=
@@ -188,7 +189,8 @@ public def dpCompBC {X Z : Type u} (E : Z → FamSl.Obj X) : FamSl.Obj X ⥤ Fam
 /--
 {name}`FamAdj.ra` is (naturally isomorphic to) a composite of
 {name}`FamAdj.dp` and {name}`FamAdj.bc` (connected by an isomorphism of
-{name}`FamSl.Obj` categories given by {name}`FamSl.elSwap`).
+{name}`GebLang.Category.FamSl.Obj` categories given by
+{name}`GebLang.Category.FamSl.elSwap`).
 -/
 @[expose]
 public def raIsoDPCompBC {X Z : Type u} (E : Z → FamSl.Obj X) :

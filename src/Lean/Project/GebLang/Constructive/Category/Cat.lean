@@ -80,7 +80,7 @@ public protected def comp {X Y Z : Cat.{v, u}} (F : Hom X Y) (G : Hom Y Z) : Hom
       (Cat.Hom.toFunctor G)
 
 /--
-{name}`LargeCategory` instantiation for the category of categories,
+{name}`CategoryTheory.LargeCategory` instantiation for the category of categories,
 without {name}`Classical.choice`.
 -/
 @[expose, instance_reducible]

@@ -41,7 +41,7 @@ public protected def comp {X : Type u} {A B C : Obj X} (f : Hom A B) (g : Hom B 
 
 /--
 Category instance for {name}`FamSl.Obj`. We show with
-{name (scope := "GebLang.Constructive.Category.TypeFam")}`piIso` below that
+{name (scope := "GebLang.Constructive.Category.TypeFam")}`FamSl.piIso` below that
 it is effectively a specialization of mathlib's {name}`CategoryTheory.pi`.
 -/
 public instance instCat (X : Type u) : LargeCategory.{u} (Obj X) where
@@ -179,7 +179,10 @@ public def elSwapIsoInv {X Z : Type u} (E : Z → Obj X) :
     ConstructiveCat.Hom (Cat.of (Obj (ElOutIn E))) (Cat.of (Obj (ElInOut E))) :=
   Cat.Hom.ofFunctor <| elSwapInv E
 
-/-- {name}`FamSl.elSwap` and {name}`FamSl.elSwapInv` form an isomorphism in {name}`Cat`. -/
+/--
+{name}`FamSl.elSwap` and {name}`FamSl.elSwapInv` form an isomorphism in
+{name}`CategoryTheory.Cat`.
+-/
 @[expose]
 public def elSwapIso {X Z : Type u} (E : Z → Obj X) :
     @CategoryTheory.Iso.{u + 1, u + 2} Cat.{u, u + 1} ConstructiveCat.category.{u, u + 1}
