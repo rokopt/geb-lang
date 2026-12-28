@@ -15,7 +15,8 @@ namespace GebLang.Manual.DataStructures
 
 /-!
 Geb's data structures are founded on initial algebras of finitary slice
-polynomial functors, in two equivalent formulations:
+polynomial functors between slices of {lean}`Type*` over finite types, in two
+categorically-equivalent formulations:
 {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix` and
 {name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix`.
 
