@@ -8,6 +8,7 @@ module
 import GebLang.Manual.Constructive
 import GebLang.Manual.DataStructures
 import GebLang.Manual.Index
+import GebLang.Manual.TypeFam
 
 /-!
 # Reference manual
@@ -23,6 +24,10 @@ a constructive analogue and exhibit whatever correspondence exists between that
 constructive version and the choice-dependent one (in a given case, that might
 be definitional equality, categorical isomorphism, or categorial equivalence,
 for example). See {module}`GebLang.Manual.Constructive`.
+
+## Type families
+
+{module}`GebLang.Manual.TypeFam`
 
 ## Data structures
 

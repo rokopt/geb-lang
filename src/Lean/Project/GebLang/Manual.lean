@@ -8,6 +8,7 @@ module
 import GebLang.Manual.DataStructures
 import GebLang.Manual.Index
 import GebLang.Manual.TitlePage
+import GebLang.Manual.TypeFam
 
 /-!
 # Manual root module

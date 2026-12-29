@@ -59,5 +59,5 @@ between our constructive and the library's choice-dependent version that we can.
 
 ## Next
 
-{module -checked}`GebLang.Manual.DataStructures`
+{module -checked}`GebLang.Manual.TypeFam`
 -/

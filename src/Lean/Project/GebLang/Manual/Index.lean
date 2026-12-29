@@ -5,17 +5,22 @@ Authors: Terence Rokop
 -/
 module
 
-import GebLang.Constructive.Category.Adjunction
-import GebLang.Constructive.DataStructures.SlicePolyFunc.Container
-
 /-!
 # Manual index
 
 Index of Geb reference manual.
 
+: *Title page*
+
+  {module -checked}`GebLang.Manual.TitlePage`
+
 : *Constructive library analogues*
 
   {module -checked}`GebLang.Manual.Constructive`
+
+: *Type families*
+
+  {module -checked}`GebLang.Manual.TypeFam`
 
 : *Data structures*
 
