@@ -5,26 +5,19 @@ Authors: Terence Rokop
 -/
 module
 
-import GebLang.Constructive.DataStructures.SlicePolyFunc.Container
+import GebLang.Manual.DataStructures
 import GebLang.Manual.Index
 
 /-!
 # Manual title page
 
 Title page of Geb reference manual.
--/
 
-namespace GebLang.Manual.TitlePage
-
-/-!
 ## Data structures
 
-Geb's data structures are founded on initial algebras of polynomial functors,
-beginning with {name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix`.
+{module}`GebLang.Manual.DataStructures`
 
 ## Index
 
 {module}`GebLang.Manual.Index`
 -/
-
-end GebLang.Manual.TitlePage

@@ -11,82 +11,28 @@ public import GebLang.Constructive.DataStructures.SlicePolyFunc.Functors
 import Batteries.Linter.Basic
 
 /-!
-# Finitary slice polynomial functors
+# Slice polynomial functors from finite containers
 
-Structures ("containers") representing a finitary sub-category of slice
-polynomial functors.
+Structures ("containers") representing a sub-category of slice
+polynomial functors between slices of {lean}`Type` over finite types,
+with finite shape-types and direction-types.
 
-The fixpoints of the induced functors are the only recursive types in
-Geb, and they wrap their recursive ({kw}`inductive`) implementations
+The carriers of the initial algebras of the induced functors are the only recursive
+types in Geb, and they wrap their recursive ({kw}`inductive`) implementations
 in private definitions so that other modules can interact with them -- and
 therefore with induction itself -- only through their universal properties.
+
+We define two equivalent formulations of these containers: one ({lit}`HomSPF.Cont`)
+using diagrams (whose morphisms are treated as fibrations), and one ({lit}`FamSPF.Cont`)
+using dependent type families.
+
+See {module -checked}`GebLang.Manual.DataStructures` for more detailed documentation.
 -/
 
 namespace GebLang.DataStructures.SlicePolyFunc
 
 /-!
-## Naming conventions
-
-We use the following names for slice-polynomial-functor concepts:
-
-: *container*
-
-  Either of the two equivalent ways of specifying a slice polynomial functor:
-
-    - the pair of a codomain-dependent type and a type family indexed by it and
-      the domain type
-      ({name (scope := "GebLang.Constructive.DataStructures.SlicePolyFunc.Container")}`FamSPF.Cont`)
-    - a diagram (in the usual category theory sense) with a type
-      corresponding to the total space of the type family in the type-family
-      formulation, a type corresponding to the index-type in the type-family
-      formulation, and morphisms from total space to domain, total space
-      to index-type, and index-type to codomain
-      ({name (scope := "GebLang.Constructive.DataStructures.SlicePolyFunc.Container")}`HomSPF.Cont`)
-
-: *shape-type*
-
-  Or "*shapes*"; the codomain-dependent index-type of a container
-
-: *shape*
-
-  A (generalized, but often global) element of the shape-type
-
-: *direction-type*
-
-  Or "*directions*"; the type family of a container
-
-: *direction*
-
-  A (generalized, but often global) element of the direction-type
-
-: *(assignment) morphism*
-
-  An arrow from a direction-type at a given shape to the argument type of the functor
-
-: *element (of the polynomial functor)*
-
-  A choice of shape and assignment morphism together; this corresponds to an
-  object of category theory's "category of elements"
-
-: *element (at a direction)*
-
-  The evaluation of an assignment morphism at a particular direction (i.e. the
-  assignment of one particular direction at a given shape to an element of the
-  argument type); this corresponds to category theory's "generalized element" of
-  the argument type, which we can obtain by composing the assignment morphism
-  after a direction
-
-In particular we avoid "position" because the Topos Institute
-polynomial-functor community tends to use it to refer to what we call "shape",
-whereas the container community tends to use it to refer to what we call
-"direction" (as noted in [Niu and Spivak's book][niu2023polynomial]). Thus we
-use the container community's "shape" and the Topos Institute's "direction".
-
-[niu2023polynomial]: https://arxiv.org/abs/2312.00990
--/
-
-/-!
-## Finitary slice polynomial functors as containers (diagram formulation)
+## Slice polynomial functors as finite containers (diagram formulation)
 -/
 
 namespace HomSPF
@@ -260,7 +206,7 @@ public protected def Fix.out {W : Skeleton} {C : Cont W W} :
 end HomSPF
 
 /-!
-## Finitary slice polynomial functors as containers (type-family formulation)
+## Slice polynomial functors as finite containers (type-family formulation)
 -/
 
 namespace FamSPF

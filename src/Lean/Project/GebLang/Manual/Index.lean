@@ -14,17 +14,13 @@ import GebLang.Constructive.DataStructures.SlicePolyFunc.Container
 Index of Geb reference manual.
 -/
 
-namespace GebLang.Manual.Index
-
 /-!
 : *Adjunctions*
 
   * Constructive: {name}`GebLang.Category.ConstructiveAdjunction`
 
-: *W-types*
+: *Data structures*
 
-  * Induced by morphisms: {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix`
+  * Induced by diagrams: {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix`
   * Induced by type families: {name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix`
 -/
-
-end GebLang.Manual.Index
