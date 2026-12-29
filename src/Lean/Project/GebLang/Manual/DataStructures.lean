@@ -16,9 +16,7 @@ finite shape-types and direction-types (see the definitions below), in two
 categorically-equivalent formulations; the algebras' carriers are
 {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix` and
 {name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix`.
--/
 
-/-!
 ## Slice-polynomial-functor and container concepts and names
 
 We use the following names for slice-polynomial-functor concepts:

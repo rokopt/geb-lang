@@ -17,19 +17,18 @@ import GebLang.Constructive.Category.Grothendieck
 /-!
 # Constructive analogues
 
+Here we catalogue the concepts which exist within Lean libraries (principally
+{lit}`mathlib`) but whose implementations there depend unnecessarily on
+{name}`Classical.choice`, and for which we define constructive (i.e.
+non-choice-dependent) analogues. In each case we exhibit whatever correspondence
+between our constructive and the library's choice-dependent version that we can.
+
 ## Implementations
 
-- See {module}`GebLang.Constructive.Category.Adjunction`
-  and {module}`GebLang.Classical.Category.Adjunction`.
+: *Adjunctions*
 
-- See {module}`GebLang.Constructive.Category.Cat`
-  and {module}`GebLang.Classical.Category.Cat`.
-
-- See {module}`GebLang.Constructive.Category.Functor`
-  and {module}`GebLang.Classical.Category.Functor`.
-
-- See {module}`GebLang.Constructive.Category.Grothendieck`
-  and {module}`GebLang.Classical.Category.Grothendieck`.
+  * Constructive: {name}`GebLang.Category.ConstructiveAdjunction`
+  * Correspondence: {name}`GebLang.Category.AdjunctionIso.iso`
 
 ## Previous
 
