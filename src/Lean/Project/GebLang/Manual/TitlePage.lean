@@ -9,9 +9,10 @@ import GebLang.Manual.DataStructures
 import GebLang.Manual.Index
 
 /-!
-# Manual title page
+# Reference manual
 
-Title page of Geb reference manual.
+A bottom-up guide to the core concepts of Geb, with links to the detailed
+documentation.
 
 ## Data structures
 
