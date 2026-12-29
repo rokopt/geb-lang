@@ -16,7 +16,7 @@ is definitionally equal to mathlib's instance (which depends unnecessarily
 on {name}`Classical.choice`).
 -/
 
-namespace GebLang.Category.ConstructiveCat
+namespace GebLang.Category.CatIso
 
 universe v u
 
@@ -28,4 +28,4 @@ public theorem category_eq_catCategory :
     ConstructiveCat.category.{v, u} = CategoryTheory.Cat.category.{v, u} :=
   rfl
 
-end GebLang.Category.ConstructiveCat
+end GebLang.Category.CatIso
