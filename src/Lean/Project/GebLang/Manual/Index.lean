@@ -23,4 +23,8 @@ Index of Geb reference manual.
 
   * Induced by diagrams: {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix`
   * Induced by type families: {name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix`
+
+## Previous
+
+{module -checked}`GebLang.Manual.DataStructures`
 -/

@@ -5,6 +5,7 @@ Authors: Terence Rokop
 -/
 module
 
+import GebLang.Manual.Constructive
 import GebLang.Manual.DataStructures
 import GebLang.Manual.Index
 
@@ -14,6 +15,10 @@ import GebLang.Manual.Index
 A bottom-up guide to the core concepts of Geb, with links to the detailed
 documentation.
 
+## Constructive analogues
+
+{module}`GebLang.Manual.Constructive`
+
 ## Data structures
 
 {module}`GebLang.Manual.DataStructures`
@@ -21,4 +26,8 @@ documentation.
 ## Index
 
 {module}`GebLang.Manual.Index`
+
+## Next
+
+{module}`GebLang.Manual.Constructive`
 -/

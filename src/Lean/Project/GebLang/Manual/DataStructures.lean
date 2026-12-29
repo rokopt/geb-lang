@@ -94,4 +94,12 @@ use the container community's "shape" and the Topos Institute's "direction".
 ## Implementation
 
 See {module}`GebLang.Constructive.DataStructures.SlicePolyFunc.Container`.
+
+## Previous
+
+{module -checked}`GebLang.Manual.Constructive`
+
+## Next
+
+{module -checked}`GebLang.Manual.Index`
 -/
