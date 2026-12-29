@@ -25,10 +25,33 @@ between our constructive and the library's choice-dependent version that we can.
 
 ## Implementations
 
+: *{lit}`Cat`*
+
+  * Constructive: {name}`GebLang.Category.ConstructiveCat.category`
+  * Correspondence: {name}`GebLang.Category.ConstructiveCat.category_eq_catCategory`
+
+: *Functor categories*
+
+  * Constructive: {name}`GebLang.Category.ConstructiveFunctorCat.category`
+  * Correspondence: {name}`GebLang.Category.ConstructiveFunctorCat.category_eq_functorCategory`
+
 : *Adjunctions*
 
   * Constructive: {name}`GebLang.Category.ConstructiveAdjunction`
   * Correspondence: {name}`GebLang.Category.AdjunctionIso.iso`
+
+: *Grothendieck constructions*
+
+  * Constructive:
+
+    * {name}`GebLang.Category.ConstructiveGrothendieck.Obj`
+    * {name}`GebLang.Category.ConstructiveGrothendieck.Hom`
+
+  * Correspondence:
+
+    * {name}`GebLang.Category.GrothendieckIso.objIso`
+    * {name}`GebLang.Category.GrothendieckIso.homIsoConstructiveObj`
+    * {name}`GebLang.Category.GrothendieckIso.homIsoClassicalObj`
 
 ## Previous
 
