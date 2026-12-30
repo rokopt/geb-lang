@@ -14,7 +14,11 @@ Utilities related to {name}`FintypeCat.Skeleton`.
 
 ## Implementation
 
-See {module}`GebLang.Constructive.Category.Fintype`.
+- The inclusion of {name}`FintypeCat.Skeleton` into {lean}`Type`:
+  {name}`GebLang.Category.SkelType.incl`
+
+- A {name}`CategoryTheory.LargeCategory` instance for {lean}`Type`
+  sliced over a {name}`Fin` type: {name}`GebLang.Category.SkelType.instSlObjCat`
 
 ## Previous
 
