@@ -16,10 +16,13 @@ categories), in two formulations: induced by diagrams, and induced by
 dependent type families.
 
 For the diagram formulation, see, for example,
-[nlab's polynomial-functor page](https://ncatlab.org/nlab/show/polynomial+functor).
+[nlab's polynomial-functor page][ncatlabPolynomialFunctor].
 For the type-family formulation, see, for example,
-[nlab's parametric right adjoint page](https://ncatlab.org/nlab/show/parametric+right+adjoint),
+[nlab's parametric right adjoint page][ncatlabParametricRight],
 treating type families as presheaves over discrete categories.
+
+[ncatlabPolynomialFunctor]: https://ncatlab.org/nlab/show/polynomial+functor
+[ncatlabParametricRight]: https://ncatlab.org/nlab/show/parametric+right+adjoint
 
 ## Implementation
 
