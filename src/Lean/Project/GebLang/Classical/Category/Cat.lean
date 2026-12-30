@@ -16,6 +16,24 @@ is definitionally equal to mathlib's instance (which depends unnecessarily
 on {name}`Classical.choice`).
 -/
 
+namespace GebLang.Category.FunctorCompIso
+
+open scoped CategoryTheory
+open CategoryTheory (Category)
+
+universe v₁ v₂ v₃ u₁ u₂ u₃
+
+variable {C : Type u₁} [Category.{v₁, u₁} C]
+variable {D : Type u₂} [Category.{v₂, u₂} D]
+variable {E : Type u₃} [Category.{v₃, u₃} E]
+
+/-- Definitional equality of constructive and classical functor composition. -/
+public theorem comp_eq_functorComp (F : C ⥤ D) (G : D ⥤ E) :
+    ConstructiveFunctor.comp F G = CategoryTheory.Functor.comp F G :=
+  rfl
+
+end GebLang.Category.FunctorCompIso
+
 namespace GebLang.Category.CatIso
 
 universe v u

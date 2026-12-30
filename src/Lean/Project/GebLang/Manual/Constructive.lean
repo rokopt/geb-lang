@@ -28,8 +28,15 @@ for example).
 
 : *{lit}`Cat`*
 
-  * Constructive: {name}`GebLang.Category.ConstructiveCat.category`
-  * Correspondence: {name}`GebLang.Category.CatIso.category_eq_catCategory`
+  * Composition of functors:
+
+    * Constructive: {name}`GebLang.Category.ConstructiveFunctor.comp`
+    * Correspondence: {name}`GebLang.Category.FunctorCompIso.comp_eq_functorComp`
+
+  * {lit}`Cat` with constructive functor composition as morphism composition
+
+    * Constructive: {name}`GebLang.Category.ConstructiveCat.category`
+    * Correspondence: {name}`GebLang.Category.CatIso.category_eq_catCategory`
 
 : *Functor categories*
 
