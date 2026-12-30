@@ -23,28 +23,38 @@ a blog, and links to other documentation formats.
 
 ## Constructive analogues
 
-We use a number of concepts for which {lit}`mathlib` has implementations that
-depend unnecessarily on {name}`Classical.choice`.  In each such case, we define
-a constructive analogue and exhibit whatever correspondence exists between that
-constructive version and the choice-dependent one (in a given case, that might
-be definitional equality, categorical isomorphism, or categorial equivalence,
-for example). See {module}`GebLang.Manual.Constructive`.
+{module}`GebLang.Manual.Constructive`
+
+Constructive analogues for a number of concepts for which {lit}`mathlib` has
+implementations that depend unnecessarily on {name}`Classical.choice`.
 
 ## Type families
 
 {module}`GebLang.Manual.TypeFam`
 
+Utilities related to the dependent-type-family formulation of slice categories.
+formulation.
+
 ## Finite types
 
 {module}`GebLang.Manual.Fintype`
+
+Utilities related to the category of finite types.
 
 ## Polynomial functor components
 
 {module}`GebLang.Manual.PolynomialFunctors`
 
+The base change functor and its adjoints -- dependent sum and dependent
+product -- between type-family (equivalently, slice or discrete-presheaf)
+categories, in two different forms: via diagrams in {lean}`Type`,
+and via dependent-type families.
+
 ## Data structures
 
 {module}`GebLang.Manual.DataStructures`
+
+Initial algebras of polynomial functors, yielding dependent inductive types.
 
 ## Index
 

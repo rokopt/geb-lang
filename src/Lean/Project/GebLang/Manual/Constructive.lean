@@ -17,11 +17,12 @@ import GebLang.Constructive.Category.Grothendieck
 /-!
 # Constructive analogues
 
-Here we catalogue the concepts which exist within Lean libraries (principally
-{lit}`mathlib`) but whose implementations there depend unnecessarily on
-{name}`Classical.choice`, and for which we define constructive (i.e.
-non-choice-dependent) analogues. In each case we exhibit whatever correspondence
-between our constructive and the library's choice-dependent version that we can.
+We use a number of concepts for which {lit}`mathlib` has implementations that
+depend unnecessarily on {name}`Classical.choice`.  In each such case, we define
+a constructive analogue and exhibit whatever correspondence exists between that
+constructive version and the choice-dependent one (in a given case, that might
+be definitional equality, categorical isomorphism, or categorial equivalence,
+for example).
 
 ## Implementations
 
