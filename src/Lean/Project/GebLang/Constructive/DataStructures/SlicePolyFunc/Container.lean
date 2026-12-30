@@ -120,7 +120,7 @@ private inductive FixPriv (W : Skeleton) (C : Cont W W) : SkelType.SlObj W where
     FixPriv W C w
 
 /--
-The private version of the morphism component of the initial algebra of the functor
+The private version of the action of the initial algebra of the functor
 induced by a {name}`HomSPF.Cont`.
 -/
 private def FixPriv.in {W : Skeleton} {C : Cont W W} :
@@ -128,7 +128,7 @@ private def FixPriv.in {W : Skeleton} {C : Cont W W} :
   fun w pfel ↦ FixPriv.mk w pfel.1.val pfel.1.property pfel.2
 
 /--
-The inverse of the private version of the morphism component of the initial algebra of
+The inverse of the private version of the action of the initial algebra of
 the functor induced by a {name}`HomSPF.Cont`.
 -/
 private def FixPriv.out {W : Skeleton} {C : Cont W W} :
@@ -169,7 +169,7 @@ private def fixInternal {W : Skeleton} {C : Cont W W} : FamSl.Hom (Fix W C) (Fix
   fun _ ↦ Fix.internal
 
 /--
-The first part of the morphism component of the initial algebra of the functor
+The first part of the action of the initial algebra of the functor
 induced by a {name}`HomSPF.Cont` -- taking a public (opaque) representation
 ({name}`HomSPF.Fix`), but returning a private (transparent) one ({name}`HomSPF.FixPriv`).
 -/
@@ -178,7 +178,7 @@ private def Fix.inPriv {W : Skeleton} {C : Cont W W} :
   FamSl.comp (map C fixInternal) FixPriv.in
 
 /--
-The morphism component of the initial algebra of the functor induced
+The action of the initial algebra of the functor induced
 by a {name}`HomSPF.Cont`.
 -/
 public protected def Fix.in {W : Skeleton} {C : Cont W W} :
@@ -186,7 +186,7 @@ public protected def Fix.in {W : Skeleton} {C : Cont W W} :
   FamSl.comp Fix.inPriv fixMk
 
 /--
-The second part of the inverse of the morphism component of the initial algebra of the functor
+The second part of the inverse of the action of the initial algebra of the functor
 induced by a {name}`HomSPF.Cont` -- taking a private (transparent) representation
 ({name}`HomSPF.FixPriv`), but returning a public (opaque) one ({name}`HomSPF.Fix`).
 This is the inverse of {name}`HomSPF.Fix.inPriv`.
@@ -196,7 +196,7 @@ private def Fix.outPriv {W : Skeleton} {C : Cont W W} :
   FamSl.comp FixPriv.out (map C fixMk)
 
 /--
-The inverse of the morphism component of the initial algebra of the functor induced
+The inverse of the action of the initial algebra of the functor induced
 by a {name}`HomSPF.Cont`.
 -/
 public protected def Fix.out {W : Skeleton} {C : Cont W W} :
@@ -281,7 +281,7 @@ private inductive FixPriv (W : Skeleton) (C : Cont W W) : SkelType.SlObj W where
     FixPriv W C w
 
 /--
-The private version of the morphism component of the initial algebra of the functor
+The private version of the action of the initial algebra of the functor
 induced by a {name}`FamSPF.Cont`.
 -/
 private def FixPriv.in {W : Skeleton} {C : Cont W W} :
@@ -289,7 +289,7 @@ private def FixPriv.in {W : Skeleton} {C : Cont W W} :
   fun w pfel ↦ FixPriv.mk w pfel.1 pfel.2
 
 /--
-The inverse of the private version of the morphism component of the initial algebra of
+The inverse of the private version of the action of the initial algebra of
 the functor induced by a {name}`FamSPF.Cont`.
 -/
 private def FixPriv.out {W : Skeleton} {C : Cont W W} :
@@ -329,7 +329,7 @@ private def fixInternal {W : Skeleton} {C : Cont W W} : FamSl.Hom (Fix W C) (Fix
   fun _ ↦ Fix.internal
 
 /--
-The first part of the morphism component of the initial algebra of the functor
+The first part of the action of the initial algebra of the functor
 induced by a {name}`FamSPF.Cont` -- taking a public (opaque) representation
 ({name}`FamSPF.Fix`), but returning a private (transparent) one ({name}`FamSPF.FixPriv`).
 -/
@@ -338,7 +338,7 @@ private def Fix.inPriv {W : Skeleton} {C : Cont W W} :
   FamSl.comp (map C fixInternal) FixPriv.in
 
 /--
-The morphism component of the initial algebra of the functor induced
+The action of the initial algebra of the functor induced
 by a {name}`FamSPF.Cont`.
 -/
 public protected def Fix.in {W : Skeleton} {C : Cont W W} :
@@ -346,7 +346,7 @@ public protected def Fix.in {W : Skeleton} {C : Cont W W} :
   FamSl.comp Fix.inPriv fixMk
 
 /--
-The second part of the inverse of the morphism component of the initial algebra of the functor
+The second part of the inverse of the action of the initial algebra of the functor
 induced by a {name}`FamSPF.Cont` -- taking a private (transparent) representation
 ({name}`FamSPF.FixPriv`), but returning a public (opaque) one ({name}`FamSPF.Fix`).
 This is the inverse of {name}`FamSPF.Fix.inPriv`.
@@ -356,7 +356,7 @@ private def Fix.outPriv {W : Skeleton} {C : Cont W W} :
   FamSl.comp FixPriv.out (map C fixMk)
 
 /--
-The inverse of the morphism component of the initial algebra of the functor induced
+The inverse of the action of the initial algebra of the functor induced
 by a {name}`FamSPF.Cont`.
 -/
 public protected def Fix.out {W : Skeleton} {C : Cont W W} :

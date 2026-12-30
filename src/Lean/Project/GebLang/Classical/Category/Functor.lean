@@ -20,7 +20,7 @@ namespace GebLang.Category
 
 open CategoryTheory (Category)
 
-namespace ConstructiveFunctorCat
+namespace FunctorCatEq
 
 universe v₁ v₂ u₁ u₂
 
@@ -35,6 +35,6 @@ public theorem category_eq_functorCategory :
     @CategoryTheory.Functor.category.{v₁, v₂, u₁, u₂} C CCat D DCat :=
   rfl
 
-end ConstructiveFunctorCat
+end FunctorCatEq
 
 end GebLang.Category

@@ -5,22 +5,42 @@ Authors: Terence Rokop
 -/
 module
 
-import GebLang.Constructive.Category.Adjunction
-import GebLang.Constructive.DataStructures.SlicePolyFunc.Container
-
 /-!
 # Manual index
 
+## Documentation hub
+
+See also the [Geb documentation hub](https://rokopt.github.io/geb-lang/).
+
+## Modules
+
 Index of Geb reference manual.
--/
 
-/-!
-: *Adjunctions*
+: *Title page*
 
-  * Constructive: {name}`GebLang.Category.ConstructiveAdjunction`
+  {module -checked}`GebLang.Manual.TitlePage`
+
+: *Constructive library analogues*
+
+  {module -checked}`GebLang.Manual.Constructive`
+
+: *Type families*
+
+  {module -checked}`GebLang.Manual.TypeFam`
+
+: *Finite types*
+
+  {module -checked}`GebLang.Manual.Fintype`
+
+: *Polynomial-functor components*
+
+  {module -checked}`GebLang.Manual.PolynomialFunctors`
 
 : *Data structures*
 
-  * Induced by diagrams: {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix`
-  * Induced by type families: {name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix`
+  {module -checked}`GebLang.Manual.DataStructures`
+
+## Previous
+
+{module -checked}`GebLang.Manual.DataStructures`
 -/
