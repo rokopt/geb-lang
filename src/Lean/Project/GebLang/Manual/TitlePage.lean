@@ -11,6 +11,7 @@ import GebLang.Manual.Fintype
 import GebLang.Manual.Index
 import GebLang.Manual.PolynomialFunctors
 import GebLang.Manual.TypeFam
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Reference manual
@@ -46,7 +47,7 @@ Utilities related to the category of finite types.
 
 The base change functor and its adjoints -- dependent sum and dependent
 product -- between type-family (equivalently, slice or discrete-presheaf)
-categories, in two different forms: via diagrams in {lean}`Type`,
+categories, in two different forms: via diagrams in {lean}`Type*`,
 and via dependent-type families.
 
 ## Data structures
