@@ -20,6 +20,11 @@ categorically-equivalent formulations; the algebras' carriers are
 {name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix.in`, and their inverses are
 {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix.out` and
 {name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix.out`.
+The functors themselves are
+{name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.pf` and
+{name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.pf`; see
+{module -checked}`GebLang.Manual.PolynomialFunctors` for details
+on how those functors are constructed.
 
 ## Slice-polynomial-functor and container concepts and names
 
