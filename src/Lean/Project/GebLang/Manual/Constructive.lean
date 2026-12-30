@@ -36,12 +36,12 @@ for example).
   * {lit}`Cat` with constructive functor composition as morphism composition
 
     * Constructive: {name}`GebLang.Category.ConstructiveCat.category`
-    * Correspondence: {name}`GebLang.Category.CatIso.category_eq_catCategory`
+    * Correspondence: {name}`GebLang.Category.CatEq.category_eq_catCategory`
 
 : *Functor categories*
 
   * Constructive: {name}`GebLang.Category.ConstructiveFunctorCat.category`
-  * Correspondence: {name}`GebLang.Category.FunctorCatIso.category_eq_functorCategory`
+  * Correspondence: {name}`GebLang.Category.FunctorCatEq.category_eq_functorCategory`
 
 : *Adjunctions*
 

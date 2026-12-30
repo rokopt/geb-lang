@@ -34,7 +34,7 @@ public theorem comp_eq_functorComp (F : C ⥤ D) (G : D ⥤ E) :
 
 end GebLang.Category.FunctorCompIso
 
-namespace GebLang.Category.CatIso
+namespace GebLang.Category.CatEq
 
 universe v u
 
@@ -46,4 +46,4 @@ public theorem category_eq_catCategory :
     ConstructiveCat.category.{v, u} = CategoryTheory.Cat.category.{v, u} :=
   rfl
 
-end GebLang.Category.CatIso
+end GebLang.Category.CatEq
