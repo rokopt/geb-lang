@@ -25,7 +25,7 @@ relating to type families in {lean}`Type*` indexed by individual types:
 
 - It defines some operations on the category of elements of a type family
   (viewed as a presheaf over a discrete category), such as an order-swapping
-  isomorphism, {name}`GebLang.Category.FamSl.elSwapIso`, between categories
+  isomorphism, {name}`GebLang.Category.FamSl.elSwap`, between categories
   of families indexed by nested dependent-sum types, which can be used in
   building slice polynomial functors (see
   {name}`GebLang.DataStructures.SlicePolyFunc.FamAdj.raIsoDPCompBC`).
