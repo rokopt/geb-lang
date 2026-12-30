@@ -33,7 +33,6 @@ implementations that depend unnecessarily on {name}`Classical.choice`.
 {module}`GebLang.Manual.TypeFam`
 
 Utilities related to the dependent-type-family formulation of slice categories.
-formulation.
 
 ## Finite types
 

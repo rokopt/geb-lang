@@ -21,7 +21,7 @@ We use a number of concepts for which {lit}`mathlib` has implementations that
 depend unnecessarily on {name}`Classical.choice`.  In each such case, we define
 a constructive analogue and exhibit whatever correspondence exists between that
 constructive version and the choice-dependent one (in a given case, that might
-be definitional equality, categorical isomorphism, or categorial equivalence,
+be definitional equality, categorical isomorphism, or categorical equivalence,
 for example).
 
 ## Implementations

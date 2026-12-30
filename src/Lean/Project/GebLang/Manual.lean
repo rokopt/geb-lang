@@ -5,6 +5,7 @@ Authors: Terence Rokop
 -/
 module
 
+import GebLang.Manual.Constructive
 import GebLang.Manual.DataStructures
 import GebLang.Manual.Fintype
 import GebLang.Manual.Index
