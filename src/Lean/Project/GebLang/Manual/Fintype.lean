@@ -14,6 +14,8 @@ Utilities related to {name}`FintypeCat.Skeleton`.
 
 ## Implementation
 
+{module}`GebLang.Constructive.Category.Fintype` defines:
+
 - The inclusion of {name}`FintypeCat.Skeleton` into {lean}`Type`:
   {name}`GebLang.Category.SkelType.incl`
 
