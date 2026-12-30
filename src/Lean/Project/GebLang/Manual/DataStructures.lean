@@ -15,7 +15,11 @@ polynomial functors between slices of {lean}`Type` over finite types, with
 finite shape-types and direction-types (see the definitions below), in two
 categorically-equivalent formulations; the algebras' carriers are
 {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix` and
-{name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix`.
+{name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix`, their actions are
+{name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix.in` and
+{name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix.in`, and their inverses are
+{name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix.out` and
+{name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix.out`.
 
 ## Slice-polynomial-functor and container concepts and names
 
