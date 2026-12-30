@@ -8,6 +8,12 @@ module
 /-!
 # Manual index
 
+## Documentation hub
+
+See also the [Geb documentation hub](https://rokopt.github.io/geb-lang/).
+
+## Modules
+
 Index of Geb reference manual.
 
 : *Title page*

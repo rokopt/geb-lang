@@ -18,6 +18,9 @@ import GebLang.Manual.TypeFam
 A bottom-up guide to the core concepts of Geb, with links to the detailed
 documentation.
 
+See the [Geb documentation hub](https://rokopt.github.io/geb-lang/) for
+a blog, and links to other documentation formats.
+
 ## Constructive analogues
 
 We use a number of concepts for which {lit}`mathlib` has implementations that
