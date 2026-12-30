@@ -21,7 +21,7 @@ documentation.
 See the [Geb documentation hub](https://rokopt.github.io/geb-lang/) for
 a blog, and links to other documentation formats.
 
-## Constructive analogues
+## Constructive library analogues
 
 {module}`GebLang.Manual.Constructive`
 

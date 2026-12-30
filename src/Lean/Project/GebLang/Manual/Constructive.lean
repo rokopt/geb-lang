@@ -15,7 +15,7 @@ import GebLang.Constructive.Category.Functor
 import GebLang.Constructive.Category.Grothendieck
 
 /-!
-# Constructive analogues
+# Constructive library analogues
 
 We use a number of concepts for which {lit}`mathlib` has implementations that
 depend unnecessarily on {name}`Classical.choice`.  In each such case, we define
