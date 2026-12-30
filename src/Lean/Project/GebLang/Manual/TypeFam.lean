@@ -35,5 +35,5 @@ relating to {lean}`Type*`-indexed type families:
 
 ## Next
 
-{module -checked}`GebLang.Manual.DataStructures`
+{module -checked}`GebLang.Manual.Fintype`
 -/

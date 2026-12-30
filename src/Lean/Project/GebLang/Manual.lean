@@ -6,7 +6,9 @@ Authors: Terence Rokop
 module
 
 import GebLang.Manual.DataStructures
+import GebLang.Manual.Fintype
 import GebLang.Manual.Index
+import GebLang.Manual.PolynomialFunctors
 import GebLang.Manual.TitlePage
 import GebLang.Manual.TypeFam
 

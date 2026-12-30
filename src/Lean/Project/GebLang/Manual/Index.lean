@@ -22,6 +22,14 @@ Index of Geb reference manual.
 
   {module -checked}`GebLang.Manual.TypeFam`
 
+: *Finite types*
+
+  {module -checked}`GebLang.Manual.Fintype`
+
+: *Polynomial-functor components*
+
+  {module -checked}`GebLang.Manual.PolynomialFunctors`
+
 : *Data structures*
 
   {module -checked}`GebLang.Manual.DataStructures`

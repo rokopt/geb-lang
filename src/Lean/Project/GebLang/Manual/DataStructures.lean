@@ -95,7 +95,7 @@ See {module}`GebLang.Constructive.DataStructures.SlicePolyFunc.Container`.
 
 ## Previous
 
-{module -checked}`GebLang.Manual.TypeFam`
+{module -checked}`GebLang.Manual.PolynomialFunctors`
 
 ## Next
 

@@ -7,7 +7,9 @@ module
 
 import GebLang.Manual.Constructive
 import GebLang.Manual.DataStructures
+import GebLang.Manual.Fintype
 import GebLang.Manual.Index
+import GebLang.Manual.PolynomialFunctors
 import GebLang.Manual.TypeFam
 
 /-!
@@ -28,6 +30,14 @@ for example). See {module}`GebLang.Manual.Constructive`.
 ## Type families
 
 {module}`GebLang.Manual.TypeFam`
+
+## Finite types
+
+{module}`GebLang.Manual.Fintype`
+
+## Polynomial functor components
+
+{module}`GebLang.Manual.PolynomialFunctors`
 
 ## Data structures
 
