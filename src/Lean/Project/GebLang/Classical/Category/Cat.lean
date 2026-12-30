@@ -13,10 +13,12 @@ public import GebLang.Constructive.Category.Cat
 We show that our constructive instantiation of {name}`CategoryTheory.Category` for
 {name}`CategoryTheory.Cat` -- exhibiting the category of categories as a category --
 is definitionally equal to mathlib's instance (which depends unnecessarily
-on {name}`Classical.choice`).
+on {name}`Classical.choice`). This builds on a constructive implementation of
+functor composition, which we also show to be definitionally equal to mathlib's
+choice-dependent version.
 -/
 
-namespace GebLang.Category.FunctorCompIso
+namespace GebLang.Category.FunctorCompEq
 
 open scoped CategoryTheory
 open CategoryTheory (Category)
@@ -32,7 +34,7 @@ public theorem comp_eq_functorComp (F : C ⥤ D) (G : D ⥤ E) :
     ConstructiveFunctor.comp F G = CategoryTheory.Functor.comp F G :=
   rfl
 
-end GebLang.Category.FunctorCompIso
+end GebLang.Category.FunctorCompEq
 
 namespace GebLang.Category.CatEq
 

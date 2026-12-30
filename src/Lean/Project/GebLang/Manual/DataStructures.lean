@@ -13,12 +13,12 @@ import GebLang.Constructive.DataStructures.SlicePolyFunc.Container
 Geb's data structures are founded on initial algebras of slice
 polynomial functors between slices of {lean}`Type` over finite types, with
 finite shape-types and direction-types (see the definitions below), in two
-categorically-equivalent formulations; the algebras' carriers are
-{name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix` and
-{name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix`, their actions are
-{name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix.in` and
-{name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix.in`, and their inverses are
-{name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix.out` and
+categorically-equivalent formulations; the algebras' carriers (object components)
+are {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix` and
+{name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix`, their actions (morphism
+components) are {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix.in` and
+{name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix.in`, and the actions'
+inverses are {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix.out` and
 {name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix.out`.
 The functors themselves are
 {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.pf` and

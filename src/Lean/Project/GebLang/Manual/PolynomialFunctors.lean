@@ -48,14 +48,16 @@ and type-family):
   - Type-family:
 
     - {name}`GebLang.DataStructures.SlicePolyFunc.FamAdj.dpCompBC`
-      A form using explicit composition, which uses
-      {name}`GebLang.Category.FamSl.elSwapIso` to connect the codomain
-      of the base change to the domain of the dependent product.
+
+        A form using explicit composition, which uses
+        {name}`GebLang.Category.FamSl.elSwap` to connect the codomain
+        of the base change to the domain of the dependent product.
 
     - {name}`GebLang.DataStructures.SlicePolyFunc.FamAdj.ra`
-      A form defined directly, shown to be naturally isomorphic to
-      {name}`GebLang.DataStructures.SlicePolyFunc.FamAdj.dpCompBC` by
-      {name}`GebLang.DataStructures.SlicePolyFunc.FamAdj.raIsoDPCompBC`.
+
+        A form defined directly, shown to be naturally isomorphic to
+        {name}`GebLang.DataStructures.SlicePolyFunc.FamAdj.dpCompBC` by
+        {name}`GebLang.DataStructures.SlicePolyFunc.FamAdj.raIsoDPCompBC`.
 
 - Dependent sum after dependent product after base change (polynomial functor):
 

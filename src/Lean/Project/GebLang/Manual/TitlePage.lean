@@ -40,7 +40,7 @@ Utilities related to the dependent-type-family formulation of slice categories.
 
 Utilities related to the category of finite types.
 
-## Polynomial functor components
+## Polynomial-functor components
 
 {module}`GebLang.Manual.PolynomialFunctors`
 

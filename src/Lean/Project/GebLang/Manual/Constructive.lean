@@ -31,9 +31,9 @@ for example).
   * Composition of functors:
 
     * Constructive: {name}`GebLang.Category.ConstructiveFunctor.comp`
-    * Correspondence: {name}`GebLang.Category.FunctorCompIso.comp_eq_functorComp`
+    * Correspondence: {name}`GebLang.Category.FunctorCompEq.comp_eq_functorComp`
 
-  * {lit}`Cat` with constructive functor composition as morphism composition
+  * {lit}`Cat` with constructive functor composition as morphism composition:
 
     * Constructive: {name}`GebLang.Category.ConstructiveCat.category`
     * Correspondence: {name}`GebLang.Category.CatEq.category_eq_catCategory`
