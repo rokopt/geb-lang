@@ -9,10 +9,12 @@ import GebLang.Classical.Category.Adjunction
 import GebLang.Classical.Category.Cat
 import GebLang.Classical.Category.Functor
 import GebLang.Classical.Category.Grothendieck
+import GebLang.Classical.Category.Isomorphism
 import GebLang.Constructive.Category.Adjunction
 import GebLang.Constructive.Category.Cat
 import GebLang.Constructive.Category.Functor
 import GebLang.Constructive.Category.Grothendieck
+import GebLang.Constructive.Category.Isomorphism
 
 /-!
 # Constructive library analogues
@@ -25,6 +27,11 @@ be definitional equality, categorical isomorphism, or categorical equivalence,
 for example).
 
 ## Implementations
+
+: *Operations on isomorphisms*
+
+  * Constructive: {module}`GebLang.Constructive.Category.Isomorphism`
+  * Correspondences: {module}`GebLang.Classical.Category.Isomorphism`
 
 : *{lit}`Cat`*
 

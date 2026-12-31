@@ -9,6 +9,7 @@ public import GebLang.Constructive.Category.Fintype
 public import GebLang.Constructive.DataStructures.SlicePolyFunc.Functors
 
 import Batteries.Linter.Basic
+import GebLang.Constructive.Category.Isomorphism
 
 /-!
 # Slice polynomial functors from finite containers
@@ -211,7 +212,8 @@ end HomSPF
 
 namespace FamSPF
 
-open GebLang.Category (SkelType.Obj SkelType.SlObj FamSl.Hom FamSl.comp)
+open GebLang.Category (ConstructiveIso.symm ConstructiveIso.trans ConstructiveIso.mapIso
+    SkelType.Obj SkelType.SlObj FamSl.Hom FamSl.id FamSl.comp)
 open scoped CategoryTheory
 open FintypeCat (Skeleton)
 
@@ -296,6 +298,13 @@ private def FixPriv.out {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (FixPriv W C) (Obj C (FixPriv W C)) :=
   fun w fel ↦ match fel with | FixPriv.mk w s m => ⟨s, m⟩
 
+/-- {name}`FamSPF.FixPriv.in` and {name}`FamSPF.FixPriv.out` are inverses. -/
+private def FixPriv.inOutIso {W : Skeleton} {C : Cont W W} :
+    Obj C (FixPriv W C) ≅ FixPriv W C where
+  hom := FixPriv.in
+  inv := FixPriv.out
+  inv_hom_id := funext <| fun w ↦ funext <| fun e ↦ match e with | mk _ _ _ => rfl
+
 /--
 A private {kw}`def` wrapper for {name}`FamSPF.FixPriv` which we use below in
 {name (scope := "GebLang.Constructive.DataStructures.SlicePolyFunc.Container")}`FamSPF.Fix`
@@ -328,6 +337,17 @@ private def fixMk {W : Skeleton} {C : Cont W W} : FamSl.Hom (FixPriv W C) (Fix W
 private def fixInternal {W : Skeleton} {C : Cont W W} : FamSl.Hom (Fix W C) (FixPriv W C) :=
   fun _ ↦ Fix.internal
 
+/-- {name}`FamSPF.fixMk` and {name}`FamSPF.fixInternal` are inverses. -/
+private def fixMkInternalIso {W : Skeleton} {C : Cont W W} :
+    FixPriv W C ≅ Fix W C where
+  hom := fixMk
+  inv := fixInternal
+
+/-- Mapping {name}`FamSPF.fixMk` and {name}`FamSPF.fixInternal` yields inverses. -/
+private def mapFixMkInternalIso {W : Skeleton} {C : Cont W W} :
+    Obj C (FixPriv W C) ≅ Obj C (Fix W C) :=
+  ConstructiveIso.mapIso (pf C) fixMkInternalIso
+
 /--
 The first part of the action of the initial algebra of the functor
 induced by a {name}`FamSPF.Cont` -- taking a public (opaque) representation
@@ -355,6 +375,11 @@ private def Fix.outPriv {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (FixPriv W C) (Obj C (Fix W C)) :=
   FamSl.comp FixPriv.out (map C fixMk)
 
+/-- {name}`FamSPF.Fix.inPriv` and {name}`FamSPF.Fix.outPriv` are inverses. -/
+private def Fix.inOutPrivIso {W : Skeleton} {C : Cont W W} :
+    Obj C (Fix W C) ≅ FixPriv W C :=
+  ConstructiveIso.trans (ConstructiveIso.symm mapFixMkInternalIso) FixPriv.inOutIso
+
 /--
 The inverse of the action of the initial algebra of the functor induced
 by a {name}`FamSPF.Cont`.
@@ -362,6 +387,25 @@ by a {name}`FamSPF.Cont`.
 public protected def Fix.out {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Fix W C) (Obj C (Fix W C)) :=
   FamSl.comp fixInternal Fix.outPriv
+
+/-- {name}`FamSPF.Fix.in` followed by {name}`FamSPF.Fix.out` is the identity. -/
+public protected theorem Fix.in_out_id {W : Skeleton} {C : Cont W W} :
+    FamSl.comp Fix.in Fix.out = FamSl.id (Obj C (Fix W C)) :=
+  funext <| fun _ ↦ rfl
+
+/-- {name}`FamSPF.Fix.out` followed by {name}`FamSPF.Fix.in` is the identity. -/
+public protected theorem Fix.out_in_id {W : Skeleton} {C : Cont W W} :
+    FamSl.comp Fix.out Fix.in = FamSl.id (Fix W C) :=
+  (ConstructiveIso.trans Fix.inOutPrivIso fixMkInternalIso).inv_hom_id
+
+/-- {name}`FamSPF.Fix.in` and {name}`FamSPF.Fix.out` are inverses. -/
+@[expose]
+public protected def Fix.inOutIso {W : Skeleton} {C : Cont W W} :
+    Obj C (Fix W C) ≅ Fix W C where
+  hom := Fix.in
+  inv := Fix.out
+  hom_inv_id := Fix.in_out_id
+  inv_hom_id := Fix.out_in_id
 
 /--
 The private version of the catamorphism of {name}`FamSPF.pf` -- the slice-morphism
