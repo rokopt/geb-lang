@@ -17,9 +17,11 @@ categorically-equivalent formulations; the algebras' carriers (object components
 are {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix` and
 {name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix`, their actions (morphism
 components) are {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix.in` and
-{name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix.in`, and the actions'
+{name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix.in`, the actions'
 inverses are {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix.out` and
-{name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix.out`.
+{name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix.out`, and
+{name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix.in`'s catamorphism is
+{name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix.cata`.
 The functors themselves are
 {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.pf` and
 {name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.pf`; see

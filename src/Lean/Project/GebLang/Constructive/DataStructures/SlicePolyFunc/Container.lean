@@ -363,6 +363,35 @@ public protected def Fix.out {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Fix W C) (Obj C (Fix W C)) :=
   FamSl.comp fixInternal Fix.outPriv
 
+/--
+The private version of the catamorphism of {name}`FamSPF.pf` -- the slice-morphism
+(between the carriers) component of the unique algebra morphism from the initial
+algebra ({name}`FamSPF.FixPriv`/{name}`FamSPF.FixPriv.in`) to an arbitrary algebra
+of it. (The other component is the commutativity condition for algebra morphisms.)
+-/
+private def FixPriv.cata {W : Skeleton} {C : Cont W W} {A : SkelType.SlObj W}
+    (a : FamSl.Hom (Obj C A) A) (w : SkelType.Obj W) (e : FixPriv W C w) : A w :=
+  match e with | FixPriv.mk w s m => a w ⟨s, fun w' d ↦ FixPriv.cata a w' (m w' d)⟩
+
+/--
+The commutativity-condition component of {name}`FamSPF.FixPriv.cata`,
+the private version of the catamorphism, as an algebra morphism.
+-/
+private theorem FixPriv.cata_commutes
+    {W : Skeleton} {C : Cont W W} {A : SkelType.SlObj W} (a : FamSl.Hom (Obj C A) A) :
+    FamSl.comp FixPriv.in (FixPriv.cata a) = FamSl.comp (map C (FixPriv.cata a)) a :=
+  rfl
+
+/--
+The catamorphism of {name}`FamSPF.pf` -- the slice-morphism (between the carriers)
+component of the unique algebra morphism from the initial algebra
+({name}`FamSPF.Fix`/{name}`FamSPF.Fix.in`) to an arbitrary algebra of it.
+(The other component is the commutativity condition for algebra morphisms.)
+-/
+public protected def Fix.cata {W : Skeleton} {C : Cont W W} {A : SkelType.SlObj W}
+    (a : FamSl.Hom (Obj C A) A) : FamSl.Hom (Fix W C) A :=
+  FamSl.comp fixInternal (FixPriv.cata (C := C) (A := A) a)
+
 end FamSPF
 
 end GebLang.DataStructures.SlicePolyFunc
