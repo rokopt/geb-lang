@@ -7,6 +7,7 @@ module
 
 public import GebLang.Constructive.Category.Fintype
 public import GebLang.Constructive.DataStructures.SlicePolyFunc.Functors
+public import Mathlib.Basic.Unique
 public import Mathlib.CategoryTheory.Endofunctor.Algebra
 
 import Batteries.Linter.Basic
@@ -199,6 +200,12 @@ private def Fix.inPriv {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Obj C (Fix W C)) (FixPriv W C) :=
   FamSl.comp (map C fixInternal) FixPriv.in
 
+/-- {name}`HomSPF.FixPriv`/{name}`HomSPF.FixPriv.in` as an algebra. -/
+private def FixPriv.alg {W : Skeleton} {C : Cont W W} :
+    Algebra (pf C) where
+  a := FixPriv W C
+  str := FixPriv.in (C := C)
+
 /--
 The action of the initial algebra of the functor induced
 by a {name}`HomSPF.Cont`.
@@ -285,6 +292,77 @@ private theorem FixPriv.cata_commutes
   rfl
 
 /--
+A pointwise formula for {name}`FixPriv.cata` which can be seen as precomposing
+{name}`FixPriv.out` to both sides of {name}`FixPriv.cata_commutes`, then
+canceling the {name}`FixPriv.out`/{name}`FixPriv.in` composition on the left side.
+-/
+private theorem FixPriv.cata_eq_out_map_cata_pointwise
+    {W : Skeleton} {C : Cont W W} {A : SkelType.SlObj W} (a : FamSl.Hom (Obj C A) A)
+    (w : SkelType.Obj W) (e : FixPriv W C w) :
+    FixPriv.cata a w e = a w (map C (FixPriv.cata a) w (FixPriv.out w e)) :=
+  match e with | mk _ _ _ _ => rfl
+
+/--
+Extensional form of {name}`FixPriv.cata_eq_out_map_cata_pointwise`, as an
+equality of {name}`FamSl.Hom`s.
+-/
+private theorem FixPriv.cata_eq_out_map_cata
+    {W : Skeleton} {C : Cont W W} {A : SkelType.SlObj W} (a : FamSl.Hom (Obj C A) A) :
+    FixPriv.cata a = FamSl.comp FixPriv.out (FamSl.comp (map C (FixPriv.cata a)) a) :=
+  funext <| fun w ↦ funext <| FixPriv.cata_eq_out_map_cata_pointwise a w
+
+/-- {name}`HomSPF.FixPriv.cata` as an algebra morphism. -/
+private def FixPriv.cataAlg {W : Skeleton} {C : Cont W W} {A : SkelType.SlObj W}
+    (a : FamSl.Hom (Obj C A) A) : Algebra.Hom (FixPriv.alg (C := C)) ⟨A, a⟩ where
+  f := FixPriv.cata (C := C) (A := A) a
+
+/--
+{name}`HomSPF.FixPriv.cataAlg` as an inhabitant of the type of algebra morphisms
+from the catamorphism into a given algebra.
+-/
+@[instance_reducible]
+private instance FixPriv.instInhabited {W : Skeleton} {C : Cont W W} {A : SkelType.SlObj W}
+    (a : FamSl.Hom (Obj C A) A) : Inhabited (Algebra.Hom (FixPriv.alg (C := C)) ⟨A, a⟩) where
+  default := FixPriv.cataAlg (C := C) a
+
+/--
+Pointwise uniqueness of {name}`HomSPF.FixPriv.cataAlg` among inhabitants of the type of
+algebra morphisms from the catamorphism into a given algebra.
+-/
+private theorem FixPriv.cataUniquePointwise {W : Skeleton} {C : Cont W W} {A : SkelType.SlObj W}
+    (a : FamSl.Hom (Obj C A) A) (α : Algebra.Hom (FixPriv.alg (C := C)) ⟨A, a⟩)
+    (w : SkelType.Obj W) (e : FixPriv W C w) :
+    α.f w e = FixPriv.cata a w e :=
+  match e with
+    | FixPriv.mk w s s_prop m =>
+      Eq.trans
+        (congrFun (congrFun α.h w) ⟨⟨s, s_prop⟩, m⟩).symm
+        (congrArg
+          (a w)
+            (Sigma.ext
+              rfl
+              (heq_of_eq <| funext <| fun d ↦ funext <| fun d_prop ↦
+                FixPriv.cataUniquePointwise a α (SkelType.map C.bc d) (m d d_prop))))
+
+/--
+Uniqueness of {name}`HomSPF.FixPriv.cata` among morphism components of inhabitants
+of the type of algebra morphisms from the catamorphism into a given algebra.
+-/
+private theorem FixPriv.cataUnique {W : Skeleton} {C : Cont W W} {A : SkelType.SlObj W}
+    (a : FamSl.Hom (Obj C A) A) (α : Algebra.Hom (FixPriv.alg (C := C)) ⟨A, a⟩) :
+    α.f = FixPriv.cata a :=
+  funext <| fun w ↦ funext <| fun e ↦ FixPriv.cataUniquePointwise a α w e
+
+/--
+Uniqueness of {name}`HomSPF.FixPriv.cataAlg` among inhabitants of the type of
+algebra morphisms from the catamorphism into a given algebra.
+-/
+@[instance_reducible]
+private instance FixPriv.instUnique {W : Skeleton} {C : Cont W W} {A : SkelType.SlObj W}
+    (a : FamSl.Hom (Obj C A) A) : Unique (Algebra.Hom (FixPriv.alg (C := C)) ⟨A, a⟩) where
+  uniq := fun m ↦ by ext ; exact FixPriv.cataUnique a m
+
+/--
 The catamorphism of {name}`HomSPF.pf` -- the slice-morphism (between the carriers)
 component of the unique algebra morphism from the initial algebra
 ({name}`HomSPF.Fix`/{name}`HomSPF.Fix.in`) to an arbitrary algebra of it.
@@ -308,6 +386,15 @@ private theorem Fix.cata_commutes
 public protected def Fix.cataAlg {W : Skeleton} {C : Cont W W} {A : SkelType.SlObj W}
     (a : FamSl.Hom (Obj C A) A) : Algebra.Hom (Fix.alg (C := C)) ⟨A, a⟩ where
   f := Fix.cata (C := C) (A := A) a
+
+/--
+{name}`HomSPF.Fix.cataAlg` as an inhabitant of the type of algebra morphisms
+from the catamorphism into a given algebra.
+-/
+@[instance_reducible]
+public protected instance Fix.instInhabited {W : Skeleton} {C : Cont W W} {A : SkelType.SlObj W}
+    (a : FamSl.Hom (Obj C A) A) : Inhabited (Algebra.Hom (Fix.alg (C := C)) ⟨A, a⟩) where
+  default := Fix.cataAlg (C := C) a
 
 end HomSPF
 
