@@ -20,7 +20,8 @@ components) are {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix.in` and
 {name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix.in`, the actions'
 inverses are {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix.out` and
 {name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix.out`, and
-{name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix.in`'s catamorphism is
+the carrier-morphism components of the catamorphisms are
+{name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.Fix.cata` and
 {name}`GebLang.DataStructures.SlicePolyFunc.FamSPF.Fix.cata`.
 The functors themselves are
 {name}`GebLang.DataStructures.SlicePolyFunc.HomSPF.pf` and

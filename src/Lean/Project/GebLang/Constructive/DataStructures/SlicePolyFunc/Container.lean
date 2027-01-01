@@ -38,7 +38,8 @@ namespace GebLang.DataStructures.SlicePolyFunc
 
 namespace HomSPF
 
-open GebLang.Category (SkelType.Obj SkelType.SlObj SkelType.map FamSl.Hom FamSl.comp)
+open GebLang.Category (ConstructiveIso.symm ConstructiveIso.trans ConstructiveIso.mapIso
+    SkelType.Obj SkelType.SlObj SkelType.map FamSl.Hom FamSl.id FamSl.comp)
 open scoped CategoryTheory
 open FintypeCat (Skeleton)
 
@@ -137,6 +138,13 @@ private def FixPriv.out {W : Skeleton} {C : Cont W W} :
   fun w fel ↦ match fel with
     | FixPriv.mk w s s_prop m => ⟨⟨s, s_prop⟩, m⟩
 
+/-- {name}`HomSPF.FixPriv.in` and {name}`HomSPF.FixPriv.out` are inverses. -/
+private def FixPriv.inOutIso {W : Skeleton} {C : Cont W W} :
+    Obj C (FixPriv W C) ≅ FixPriv W C where
+  hom := FixPriv.in
+  inv := FixPriv.out
+  inv_hom_id := funext <| fun w ↦ funext <| fun e ↦ match e with | mk _ _ _ _ => rfl
+
 /--
 A private {kw}`def` wrapper for {name}`HomSPF.FixPriv` which we use below in
 {name (scope := "GebLang.Constructive.DataStructures.SlicePolyFunc.Container")}`HomSPF.Fix`
@@ -169,6 +177,17 @@ private def fixMk {W : Skeleton} {C : Cont W W} : FamSl.Hom (FixPriv W C) (Fix W
 private def fixInternal {W : Skeleton} {C : Cont W W} : FamSl.Hom (Fix W C) (FixPriv W C) :=
   fun _ ↦ Fix.internal
 
+/-- {name}`HomSPF.fixMk` and {name}`HomSPF.fixInternal` are inverses. -/
+private def fixMkInternalIso {W : Skeleton} {C : Cont W W} :
+    FixPriv W C ≅ Fix W C where
+  hom := fixMk
+  inv := fixInternal
+
+/-- Mapping {name}`HomSPF.fixMk` and {name}`HomSPF.fixInternal` yields inverses. -/
+private def mapFixMkInternalIso {W : Skeleton} {C : Cont W W} :
+    Obj C (FixPriv W C) ≅ Obj C (Fix W C) :=
+  ConstructiveIso.mapIso (pf C) fixMkInternalIso
+
 /--
 The first part of the action of the initial algebra of the functor
 induced by a {name}`HomSPF.Cont` -- taking a public (opaque) representation
@@ -196,6 +215,11 @@ private def Fix.outPriv {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (FixPriv W C) (Obj C (Fix W C)) :=
   FamSl.comp FixPriv.out (map C fixMk)
 
+/-- {name}`HomSPF.Fix.inPriv` and {name}`HomSPF.Fix.outPriv` are inverses. -/
+private def Fix.inOutPrivIso {W : Skeleton} {C : Cont W W} :
+    Obj C (Fix W C) ≅ FixPriv W C :=
+  ConstructiveIso.trans (ConstructiveIso.symm mapFixMkInternalIso) FixPriv.inOutIso
+
 /--
 The inverse of the action of the initial algebra of the functor induced
 by a {name}`HomSPF.Cont`.
@@ -203,6 +227,56 @@ by a {name}`HomSPF.Cont`.
 public protected def Fix.out {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Fix W C) (Obj C (Fix W C)) :=
   FamSl.comp fixInternal Fix.outPriv
+
+/-- {name}`HomSPF.Fix.in` followed by {name}`HomSPF.Fix.out` is the identity. -/
+public protected theorem Fix.in_out_id {W : Skeleton} {C : Cont W W} :
+    FamSl.comp Fix.in Fix.out = FamSl.id (Obj C (Fix W C)) :=
+  funext <| fun _ ↦ rfl
+
+/-- {name}`HomSPF.Fix.out` followed by {name}`HomSPF.Fix.in` is the identity. -/
+public protected theorem Fix.out_in_id {W : Skeleton} {C : Cont W W} :
+    FamSl.comp Fix.out Fix.in = FamSl.id (Fix W C) :=
+  (ConstructiveIso.trans Fix.inOutPrivIso fixMkInternalIso).inv_hom_id
+
+/-- {name}`HomSPF.Fix.in` and {name}`HomSPF.Fix.out` are inverses. -/
+@[expose]
+public protected def Fix.inOutIso {W : Skeleton} {C : Cont W W} :
+    Obj C (Fix W C) ≅ Fix W C where
+  hom := Fix.in
+  inv := Fix.out
+  hom_inv_id := Fix.in_out_id
+  inv_hom_id := Fix.out_in_id
+
+/--
+The private version of the catamorphism of {name}`HomSPF.pf` -- the slice-morphism
+(between the carriers) component of the unique algebra morphism from the initial
+algebra ({name}`HomSPF.FixPriv`/{name}`HomSPF.FixPriv.in`) to an arbitrary algebra
+of it. (The other component is the commutativity condition for algebra morphisms.)
+-/
+private def FixPriv.cata {W : Skeleton} {C : Cont W W} {A : SkelType.SlObj W}
+    (a : FamSl.Hom (Obj C A) A) (w : SkelType.Obj W) (e : FixPriv W C w) : A w :=
+  match e with
+    | FixPriv.mk w s s_prop m =>
+      a w ⟨⟨s, s_prop⟩, fun d d_prop ↦ FixPriv.cata a (SkelType.map C.bc d) (m d d_prop)⟩
+
+/--
+The commutativity-condition component of {name}`HomSPF.FixPriv.cata`,
+the private version of the catamorphism, as an algebra morphism.
+-/
+private theorem FixPriv.cata_commutes
+    {W : Skeleton} {C : Cont W W} {A : SkelType.SlObj W} (a : FamSl.Hom (Obj C A) A) :
+    FamSl.comp FixPriv.in (FixPriv.cata a) = FamSl.comp (map C (FixPriv.cata a)) a :=
+  rfl
+
+/--
+The catamorphism of {name}`HomSPF.pf` -- the slice-morphism (between the carriers)
+component of the unique algebra morphism from the initial algebra
+({name}`HomSPF.Fix`/{name}`HomSPF.Fix.in`) to an arbitrary algebra of it.
+(The other component is the commutativity condition for algebra morphisms.)
+-/
+public protected def Fix.cata {W : Skeleton} {C : Cont W W} {A : SkelType.SlObj W}
+    (a : FamSl.Hom (Obj C A) A) : FamSl.Hom (Fix W C) A :=
+  FamSl.comp fixInternal (FixPriv.cata (C := C) (A := A) a)
 
 end HomSPF
 
