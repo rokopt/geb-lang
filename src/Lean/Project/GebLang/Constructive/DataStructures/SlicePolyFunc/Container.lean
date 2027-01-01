@@ -7,6 +7,7 @@ module
 
 public import GebLang.Constructive.Category.Fintype
 public import GebLang.Constructive.DataStructures.SlicePolyFunc.Functors
+public import Mathlib.CategoryTheory.Endofunctor.Algebra
 
 import Batteries.Linter.Basic
 import GebLang.Constructive.Category.Isomorphism
@@ -41,6 +42,7 @@ namespace HomSPF
 open GebLang.Category (ConstructiveIso.symm ConstructiveIso.trans ConstructiveIso.mapIso
     SkelType.Obj SkelType.SlObj SkelType.map FamSl.Hom FamSl.id FamSl.comp)
 open scoped CategoryTheory
+open CategoryTheory.Endofunctor (Algebra Coalgebra)
 open FintypeCat (Skeleton)
 
 /--
@@ -205,6 +207,13 @@ public protected def Fix.in {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Obj C (Fix W C)) (Fix W C) :=
   FamSl.comp Fix.inPriv fixMk
 
+/-- {name}`HomSPF.Fix`/{name}`HomSPF.Fix.in` as an algebra. -/
+@[expose]
+public protected def Fix.alg {W : Skeleton} {C : Cont W W} :
+    Algebra (pf C) where
+  a := Fix W C
+  str := Fix.in (C := C)
+
 /--
 The second part of the inverse of the action of the initial algebra of the functor
 induced by a {name}`HomSPF.Cont` -- taking a private (transparent) representation
@@ -227,6 +236,13 @@ by a {name}`HomSPF.Cont`.
 public protected def Fix.out {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Fix W C) (Obj C (Fix W C)) :=
   FamSl.comp fixInternal Fix.outPriv
+
+/-- {name}`HomSPF.Fix`/{name}`HomSPF.Fix.out` as an algebra. -/
+@[expose]
+public protected def Fix.coalg {W : Skeleton} {C : Cont W W} :
+    Coalgebra (pf C) where
+  V := Fix W C
+  str := Fix.out (C := C)
 
 /-- {name}`HomSPF.Fix.in` followed by {name}`HomSPF.Fix.out` is the identity. -/
 public protected theorem Fix.in_out_id {W : Skeleton} {C : Cont W W} :
@@ -278,6 +294,21 @@ public protected def Fix.cata {W : Skeleton} {C : Cont W W} {A : SkelType.SlObj 
     (a : FamSl.Hom (Obj C A) A) : FamSl.Hom (Fix W C) A :=
   FamSl.comp fixInternal (FixPriv.cata (C := C) (A := A) a)
 
+/--
+The commutativity-condition component of {name}`HomSPF.Fix.cata`,
+the catamorphism, as an algebra morphism.
+-/
+private theorem Fix.cata_commutes
+    {W : Skeleton} {C : Cont W W} {A : SkelType.SlObj W} (a : FamSl.Hom (Obj C A) A) :
+    FamSl.comp Fix.in (Fix.cata a) = FamSl.comp (map C (Fix.cata a)) a :=
+  rfl
+
+/-- {name}`HomSPF.Fix.cata` as an algebra morphism. -/
+@[expose]
+public protected def Fix.cataAlg {W : Skeleton} {C : Cont W W} {A : SkelType.SlObj W}
+    (a : FamSl.Hom (Obj C A) A) : Algebra.Hom (Fix.alg (C := C)) ⟨A, a⟩ where
+  f := Fix.cata (C := C) (A := A) a
+
 end HomSPF
 
 /-!
@@ -289,6 +320,7 @@ namespace FamSPF
 open GebLang.Category (ConstructiveIso.symm ConstructiveIso.trans ConstructiveIso.mapIso
     SkelType.Obj SkelType.SlObj FamSl.Hom FamSl.id FamSl.comp)
 open scoped CategoryTheory
+open CategoryTheory.Endofunctor (Algebra Coalgebra)
 open FintypeCat (Skeleton)
 
 /--
@@ -439,6 +471,13 @@ public protected def Fix.in {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Obj C (Fix W C)) (Fix W C) :=
   FamSl.comp Fix.inPriv fixMk
 
+/-- {name}`FamSPF.Fix`/{name}`FamSPF.Fix.in` as an algebra. -/
+@[expose]
+public protected def Fix.alg {W : Skeleton} {C : Cont W W} :
+    Algebra (pf C) where
+  a := Fix W C
+  str := Fix.in (C := C)
+
 /--
 The second part of the inverse of the action of the initial algebra of the functor
 induced by a {name}`FamSPF.Cont` -- taking a private (transparent) representation
@@ -461,6 +500,13 @@ by a {name}`FamSPF.Cont`.
 public protected def Fix.out {W : Skeleton} {C : Cont W W} :
     FamSl.Hom (Fix W C) (Obj C (Fix W C)) :=
   FamSl.comp fixInternal Fix.outPriv
+
+/-- {name}`FamSPF.Fix`/{name}`FamSPF.Fix.out` as an algebra. -/
+@[expose]
+public protected def Fix.coalg {W : Skeleton} {C : Cont W W} :
+    Coalgebra (pf C) where
+  V := Fix W C
+  str := Fix.out (C := C)
 
 /-- {name}`FamSPF.Fix.in` followed by {name}`FamSPF.Fix.out` is the identity. -/
 public protected theorem Fix.in_out_id {W : Skeleton} {C : Cont W W} :
@@ -509,6 +555,21 @@ component of the unique algebra morphism from the initial algebra
 public protected def Fix.cata {W : Skeleton} {C : Cont W W} {A : SkelType.SlObj W}
     (a : FamSl.Hom (Obj C A) A) : FamSl.Hom (Fix W C) A :=
   FamSl.comp fixInternal (FixPriv.cata (C := C) (A := A) a)
+
+/--
+The commutativity-condition component of {name}`FamSPF.Fix.cata`,
+the catamorphism, as an algebra morphism.
+-/
+private theorem Fix.cata_commutes
+    {W : Skeleton} {C : Cont W W} {A : SkelType.SlObj W} (a : FamSl.Hom (Obj C A) A) :
+    FamSl.comp Fix.in (Fix.cata a) = FamSl.comp (map C (Fix.cata a)) a :=
+  rfl
+
+/-- {name}`FamSPF.Fix.cata` as an algebra morphism. -/
+@[expose]
+public protected def Fix.cataAlg {W : Skeleton} {C : Cont W W} {A : SkelType.SlObj W}
+    (a : FamSl.Hom (Obj C A) A) : Algebra.Hom (Fix.alg (C := C)) ⟨A, a⟩ where
+  f := Fix.cata (C := C) (A := A) a
 
 end FamSPF
 
